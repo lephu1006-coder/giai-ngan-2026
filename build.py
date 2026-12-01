@@ -68,7 +68,7 @@ def validate(groups, rows, total):
 LABEL = [
     ("kéo dài", "Kế hoạch vốn năm 2025 kéo dài sang năm 2026", "Vốn 2025 kéo dài", "Quyết định số 1199/QĐ-UBND ngày 14/4/2026 của UBND tỉnh; thời hạn giải ngân đến hết ngày 31/12/2026 theo Quyết định số 3598/QĐ-UBND ngày 09/11/2026 của UBND tỉnh", dt.date(2026, 12, 31), "A", dt.date(2026, 4, 14)),
     ("02558", "Kế hoạch vốn năm 2026 giao mới", "KH 2026 giao mới", "Quyết định số 02558/QĐ-UBND ngày 31/12/2025", DUE_2026, "A", dt.date(2025, 12, 31)),
-    ("1133", "Kế hoạch vốn đầu tư công năm 2026, ngân sách phường", "Ngân sách phường", "Quyết định số 1133/QĐ-UBND ngày 17/6/2026 và số 1474/QĐ-UBND ngày 26/8/2026", DUE_2026, "B", dt.date(2026, 6, 17)),
+    ("1133", "Kế hoạch vốn đầu tư công năm 2026, ngân sách phường", "Ngân sách phường", "Quyết định số 1133/QĐ-UBND ngày 17/7/2026, số 1474/QĐ-UBND ngày 26/8/2026 và số 1750/QĐ-UBND ngày 13/10/2026", DUE_2026, "B", dt.date(2026, 7, 17)),
     ("2347", "Kế hoạch vốn chi đầu tư phát triển khác, ngân sách tỉnh bổ sung có mục tiêu", "Ngân sách tỉnh bổ sung", "Quyết định số 2347/QĐ-UBND ngày 24/7/2026 của UBND tỉnh; UBND phường giao đợt 1 tại Quyết định số 1385/QĐ-UBND ngày 18/8/2026", DUE_2026, "A", dt.date(2026, 8, 18)),
     ("CĐS", "Vốn chuyển đổi số, ngân sách tỉnh bổ sung có mục tiêu", "Chuyển đổi số", "Quyết định số 3164/QĐ-UBND ngày 30/9/2026 và số 3392/QĐ-UBND ngày 22/10/2026 của UBND tỉnh; UBND phường giao chi tiết chuẩn bị đầu tư tại Quyết định số 2021/QĐ-UBND ngày 05/11/2026 và số 2057/QĐ-UBND ngày 11/11/2026", DUE_2026, "A", dt.date(2026, 9, 30)),
     ("MTQG", "Vốn Chương trình mục tiêu quốc gia năm 2026 và vốn đối ứng ngân sách phường", "CT mục tiêu quốc gia", "Nghị quyết số 31/NQ-HĐND ngày 10/11/2026 của HĐND phường", DUE_2026, "A", dt.date(2026, 11, 10)),
@@ -80,6 +80,76 @@ KHOI = {"A": ("Vốn cấp trên giao", "Tính vào KPI, phải giải ngân h�
 URGENT_DAYS = 60  # vốn cấp trên giao chưa đủ 60 ngày: cấp bách, chưa đánh giá chậm
 CUT_B = dt.date(2026, 9, 30)  # tách vốn HĐND phường giao trước và bổ sung sau ngày 30/9/2026
 SUB_B = {"truoc": "Giao trước ngày 30/9/2026", "sau": "Bổ sung sau ngày 30/9/2026"}
+
+
+# Văn bản công khai đính kèm trang: nghị quyết HĐND, quyết định giao kế hoạch vốn (anh Phú chốt phạm vi ngày 01/12/2026).
+# Tệp đặt trong thư mục van-ban; văn bản chưa có tệp vẫn liệt kê để theo dõi, không có nút xem.
+VB_DIR = "van-ban"
+VB_LOAI = {"nq": "Nghị quyết HĐND phường", "qdt": "Quyết định của UBND tỉnh", "qdp": "Quyết định của UBND phường"}
+VAN_BAN = [
+    {"id": "nq-31-2026", "loai": "nq", "so": "31/NQ-HĐND", "ngay": dt.date(2026, 11, 10), "cq": "HĐND phường Tân Lập",
+     "ty": "Về việc phân bổ chi tiết kế hoạch đầu tư công năm 2026 vốn Chương trình mục tiêu quốc gia phát triển văn hóa - xã hội, nông thôn, dân tộc và miền núi, vốn đối ứng và vốn ngân sách phường",
+     "tep": "nq-31-2026.pdf", "pl": [("Phụ lục", "nq-31-2026-phu-luc.pdf")], "nguon": ["MTQG", "31/NQ", "1133"]},
+    {"id": "nq-27-2026", "loai": "nq", "so": "27/NQ-HĐND", "ngay": dt.date(2026, 10, 6), "cq": "HĐND phường Tân Lập",
+     "ty": "Về việc bổ sung Kế hoạch vốn đầu tư công năm 2026 nguồn vốn ngân sách địa phương",
+     "tep": "nq-27-2026.pdf", "pl": [("Phụ lục", "nq-27-2026-phu-luc.pdf")], "nguon": ["27/NQ"]},
+    {"id": "nq-22-2026", "loai": "nq", "so": "22/NQ-HĐND", "ngay": dt.date(2026, 6, 24), "cq": "HĐND phường Tân Lập",
+     "ty": "Về kế hoạch đầu tư công năm 2026 nguồn vốn ngân sách địa phương",
+     "tep": "nq-22-2026.pdf", "pl": [], "nguon": ["1133"]},
+    {"id": "qd-1199-2026", "loai": "qdt", "so": "1199/QĐ-UBND", "ngay": dt.date(2026, 4, 14), "cq": "UBND tỉnh Đắk Lắk",
+     "ty": "Về việc kéo dài thời gian thực hiện và giải ngân kế hoạch đầu tư công năm 2025 sang năm 2026 nguồn vốn ngân sách địa phương do tỉnh quản lý",
+     "tep": "qd-1199-2026-ubnd-tinh.pdf", "pl": [("Phụ lục (trích phần phường Tân Lập)", "qd-1199-2026-ubnd-tinh-phu-luc-trich.pdf")], "nguon": ["kéo dài"]},
+    {"id": "qd-3598-2026", "loai": "qdt", "so": "3598/QĐ-UBND", "ngay": dt.date(2026, 11, 9), "cq": "UBND tỉnh Đắk Lắk",
+     "ty": "",
+     "tep": "qd-3598-2026-ubnd-tinh.pdf", "pl": [], "nguon": ["kéo dài"]},
+    {"id": "qd-02558-2025", "loai": "qdt", "so": "02558/QĐ-UBND", "ngay": dt.date(2025, 12, 31), "cq": "UBND tỉnh Đắk Lắk",
+     "ty": "", "tep": "qd-02558-2025-ubnd-tinh.pdf", "pl": [], "nguon": ["02558"]},
+    {"id": "qd-2347-2026", "loai": "qdt", "so": "2347/QĐ-UBND", "ngay": dt.date(2026, 7, 24), "cq": "UBND tỉnh Đắk Lắk",
+     "ty": "Về việc bổ sung dự toán chi ngân sách nhà nước năm 2026 cho các cơ quan, đơn vị cấp tỉnh và bổ sung ngân sách có mục tiêu năm 2026 cho các địa phương từ nguồn tăng thu so với dự toán, dự toán chi còn lại của ngân sách cấp tỉnh năm 2025 để thực hiện nhiệm vụ, dự án cấp thiết trên địa bàn tỉnh",
+     "tep": "qd-2347-2026-ubnd-tinh.pdf", "pl": [("Phụ lục II (trích phần phường Tân Lập)", "qd-2347-2026-ubnd-tinh-phu-luc-2-trich.pdf")], "nguon": ["2347"]},
+    {"id": "qd-3164-2026", "loai": "qdt", "so": "3164/QĐ-UBND", "ngay": dt.date(2026, 9, 30), "cq": "UBND tỉnh Đắk Lắk",
+     "ty": "Về việc giao dự toán chi bổ sung có mục tiêu năm 2026 cho ngân sách các xã, phường từ nguồn tăng thu so với dự toán, dự toán chi còn lại của ngân sách cấp tỉnh năm 2025 để thực hiện các dự án, nhiệm vụ thuộc lĩnh vực khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số",
+     "tep": "qd-3164-2026-ubnd-tinh.pdf", "pl": [("Phụ lục (trích phần phường Tân Lập)", "qd-3164-2026-ubnd-tinh-phu-luc-trich.pdf")], "nguon": ["CĐS"]},
+    {"id": "qd-3392-2026", "loai": "qdt", "so": "3392/QĐ-UBND", "ngay": dt.date(2026, 10, 22), "cq": "UBND tỉnh Đắk Lắk",
+     "ty": "Về việc điều chỉnh, giao chi tiết và thông báo danh mục, mức vốn kế hoạch đầu tư công năm 2026 nguồn ngân sách địa phương (đợt 3)",
+     "tep": "qd-3392-2026-ubnd-tinh.pdf", "pl": [("Phụ lục VII (trích phần phường Tân Lập)", "qd-3392-2026-ubnd-tinh-phu-luc-trich.pdf")], "nguon": ["CĐS"]},
+    {"id": "qd-1133-2026", "loai": "qdp", "so": "1133/QĐ-UBND", "ngay": dt.date(2026, 7, 17), "cq": "UBND phường Tân Lập",
+     "ty": "Về việc giao chi tiết kế hoạch đầu tư công nguồn vốn ngân sách địa phương năm 2026 (đợt 01)",
+     "tep": "qd-1133-2026.pdf", "pl": [("Phụ lục", "qd-1133-2026-phu-luc.pdf")], "nguon": ["1133"]},
+    {"id": "qd-1474-2026", "loai": "qdp", "so": "1474/QĐ-UBND", "ngay": dt.date(2026, 8, 26), "cq": "UBND phường Tân Lập",
+     "ty": "Về việc giao chi tiết kế hoạch đầu tư công nguồn vốn ngân sách địa phương năm 2026 (đợt 02)",
+     "tep": "qd-1474-2026.pdf", "pl": [], "nguon": ["1133"]},
+    {"id": "qd-1385-2026", "loai": "qdp", "so": "1385/QĐ-UBND", "ngay": dt.date(2026, 8, 18), "cq": "UBND phường Tân Lập",
+     "ty": "Về việc giao chi tiết kế hoạch đầu tư công nguồn vốn ngân sách tỉnh bổ sung có mục tiêu năm 2026 từ nguồn tăng thu so với dự toán, dự toán chi còn lại của ngân sách cấp tỉnh năm 2025 (đợt 01)",
+     "tep": "qd-1385-2026.pdf", "pl": [], "nguon": ["2347"]},
+    {"id": "qd-1750-2026", "loai": "qdp", "so": "1750/QĐ-UBND", "ngay": dt.date(2026, 10, 13), "cq": "UBND phường Tân Lập",
+     "ty": "Về việc giao chi tiết kế hoạch đầu tư công nguồn vốn ngân sách địa phương năm 2026 (đợt 03)",
+     "tep": "qd-1750-2026.pdf", "pl": [("Phụ lục", "qd-1750-2026-phu-luc.pdf")], "nguon": ["1133"]},
+    {"id": "qd-1994-2026", "loai": "qdp", "so": "1994/QĐ-UBND", "ngay": dt.date(2026, 11, 3), "cq": "UBND phường Tân Lập",
+     "ty": "Về việc giao chi tiết kế hoạch vốn đầu tư công bổ sung năm 2026 (đợt 1) nguồn vốn ngân sách địa phương",
+     "tep": "qd-1994-2026.pdf", "pl": [("Phụ lục", "qd-1994-2026-phu-luc.pdf")], "nguon": ["27/NQ"]},
+    {"id": "qd-2021-2026", "loai": "qdp", "so": "2021/QĐ-UBND", "ngay": dt.date(2026, 11, 5), "cq": "UBND phường Tân Lập",
+     "ty": "", "tep": "qd-2021-2026.pdf", "pl": [], "nguon": ["CĐS"]},
+    {"id": "qd-2057-2026", "loai": "qdp", "so": "2057/QĐ-UBND", "ngay": dt.date(2026, 11, 11), "cq": "UBND phường Tân Lập",
+     "ty": "", "tep": "qd-2057-2026.pdf", "pl": [], "nguon": ["CĐS"]},
+]
+VB_SO = {v["so"]: v for v in VAN_BAN}
+MODEL_INFO = {}
+
+
+def vb_co_tep(v):
+    return (ROOT / VB_DIR / v["tep"]).exists()
+
+
+def vb_link(text_html):
+    """Gắn liên kết tới mục Văn bản cho số hiệu nghị quyết, quyết định có trong danh mục (văn bản đã có tệp)."""
+    def sub(m):
+        so = m.group(2)
+        v = VB_SO.get(so)
+        if not v or not vb_co_tep(v):
+            return m.group(0)
+        return f'{m.group(1)}<a class="vb-a" href="#vb-{v["id"]}">{so}</a>'
+    return re.sub(r"((?:Nghị quyết|Quyết định) số |, số |và số )(\d{2,5}/(?:NQ-HĐND|QĐ-UBND))", sub, text_html)
 
 
 def label(nguon):
@@ -494,6 +564,7 @@ def model(th, nq, cds=None, today=None):
                     sys.exit(2)
                 p["kh_sheet"], p["kh"], p["chua_giao"] = p["kh"], float(hit[0]["ke_hoach"]), True
             g["kh"] = sum(p["kh"] for p in ps)
+            MODEL_INFO["nq27"] = (g["kh"], sum(float(x["ke_hoach"]) for x in nq), sum(p["kh_sheet"] for p in ps), len(ps))
     if cds:
         extra, errs2 = parse_cds(cds["values"])
         if errs2:
@@ -518,6 +589,8 @@ def model(th, nq, cds=None, today=None):
         g1133 = [g["nhom"] for g in keep if "1133" in g["nguon"]]
         rows_1133 = [p for p in projects if p["nhom"] in g1133]
         con = [(ten, k) for ten, k in NQ31_NSP if not nq31_da_giao(ten, k, rows_1133)]
+        MODEL_INFO["nq31_gop"] = len(NQ31_NSP) - len(con)
+        MODEL_INFO["nq31_con"] = len(con)
         if len(con) < len(NQ31_NSP):
             for g in keep:
                 if g["nhom"] in g1133:
@@ -853,6 +926,21 @@ HEADER_PATTERN = '''<svg class="hero-pattern" viewBox="0 0 1200 460" preserveAsp
 </g></svg>'''
 
 
+# Bản nháp xem trong khung artifact: trình xem không mở thẳng tệp PDF, nên tải tệp qua capability downloads
+NHAP_JS = """<script>
+(function(){var dl=null;
+try{if(window.claude&&claude.use){claude.use("downloads").then(function(d){dl=d;}).catch(function(){});}}catch(e){}
+document.addEventListener("click",function(ev){
+ var a=ev.target&&ev.target.closest?ev.target.closest('a[href$=".pdf"]'):null;
+ if(!a||!dl)return; ev.preventDefault();
+ var h=a.getAttribute("href"), t=a.innerHTML; a.style.opacity=".6";
+ fetch(h).then(function(r){if(!r.ok)throw {code:"fetch"};return r.blob();})
+  .then(function(b){return dl.save({filename:h.split("/").pop(),data:b});})
+  .catch(function(e){if(!e||e.code!=="declined"){a.title="Không tải được tệp ("+((e&&e.code)||"lỗi")+")";}})
+  .then(function(){a.style.opacity="";});
+},true);})();
+</script>"""
+
 def render(groups, projects, t, hist, fetched):
     today = fetched.astimezone(TZ).date()
     upd = today.strftime("%d/%m/%Y")
@@ -1002,7 +1090,7 @@ def render(groups, projects, t, hist, fetched):
             src.append(f'''<div class="src">
   <div class="src-top"><span class="src-name"><span class="src-no">{e(g["ma"])}</span>{e(g["long"])}</span><span class="src-right"><span class="badge badge-{b}">{e(g["xl"])}</span><span class="src-pct">{pct(g["tl"])}</span></span></div>
   <div class="bar" role="img" aria-label="{e(g['long'])}: {pct(g['tl'])}"><i class="{FILL[b]}" style="width:{min(100, g['tl']*100):.2f}%"></i>{mark}</div>
-  <p class="src-meta">{e(val)} · {n} dự án · {e(g["basis"])}</p>{plan}
+  <p class="src-meta">{e(val)} · {n} dự án · {vb_link(e(g["basis"]))}</p>{plan}
 </div>''')
 
     # thẻ dự án
@@ -1047,6 +1135,46 @@ def render(groups, projects, t, hist, fetched):
         grp = " + ".join(gmap[q["nhom"]]["ma"] for q in ps) + " · " + KHOI["B"][0]
         tag = f'{len(ps)} nguồn vốn' + (f' · chờ giao chi tiết {ty(p["chua"])}' if p.get("chua") else "")
         return grp, f'<span class="tile-multi">{e(tag)}</span>', dd
+    da_hist = hist.get("du_an", {})
+    da_days = sorted(da_hist)
+
+    def ho_so(p):
+        keys = [pid(q) for q in p["parts"]]
+        pts, last = [], None
+        for d in da_days:
+            v = sum(da_hist[d].get(k, 0) for k in keys)
+            if v != last:
+                pts.append((dt.date.fromisoformat(d), v))
+                last = v
+        out = ""
+        if len(pts) >= 2 and pts[-1][1] > 0:
+            d0, d1 = dt.date(2026, 1, 1), max(today, pts[-1][0])
+            span = max(1, (d1 - d0).days)
+            top = max(p["kh"], pts[-1][1]) or 1
+            W, H = 300, 64
+            X = lambda d: (d - d0).days / span * W
+            Y = lambda v: H - 4 - v / top * (H - 10)
+            path = f"M0,{Y(0):.1f}"
+            prev = 0
+            for d, v in pts:
+                path += f" H{X(d):.1f} V{Y(v):.1f}"
+                prev = v
+            path += f" H{X(d1):.1f}"
+            ticks = "".join(f'<line x1="{X(dt.date(2026, m, 1)):.1f}" x2="{X(dt.date(2026, m, 1)):.1f}" y1="{H - 4}" y2="{H}" class="sp-t"/>' for m in (4, 7, 10))
+            first = next((d for d, v in pts if v > 0), pts[-1][0])
+            out += (f'<div class="wide hs"><dt>Diễn biến giải ngân lũy kế</dt><dd>'
+                    f'<svg class="spark" viewBox="0 0 {W} {H}" preserveAspectRatio="none" role="img" aria-label="Lũy kế giải ngân của dự án theo ngày">'
+                    f'<line x1="0" x2="{W}" y1="{Y(p["kh"]):.1f}" y2="{Y(p["kh"]):.1f}" class="sp-kh"/>{ticks}'
+                    f'<path d="{path} V{Y(0):.1f} H0 Z" class="sp-a"/><path d="{path}" class="sp-l"/></svg>'
+                    f'<span class="sp-n">Giải ngân lần đầu ngày {first:%d/%m/%Y}, gần nhất ngày {pts[-1][0]:%d/%m/%Y}; đường chấm là kế hoạch vốn {ty(p["kh"])}.</span></dd></div>')
+        vbs = [v for v in VAN_BAN if any(k in gmap[n]["nguon"] for n in p["nhoms"] for k in v["nguon"])]
+        if vbs:
+            vbs.sort(key=lambda v: v["ngay"])
+            li = "".join(f'<a class="vb-ln{"" if vb_co_tep(v) else " vb-ln0"}" href="#vb-{v["id"]}">Số {e(v["so"])}</a>' for v in vbs)
+            out += f'<div class="wide hs"><dt>Văn bản căn cứ của nguồn vốn</dt><dd class="vb-lns">{li}</dd></div>'
+        return out
+
+    hoi_cards = []
     for p in cards:
         g = gmap[p["nhom"]]
         grp, multi, xdd = gop(p)
@@ -1064,6 +1192,12 @@ def render(groups, projects, t, hist, fetched):
         th = " tile-th th-cds" if "CĐS" in g["nguon"] else (" tile-th th-mtqg" if "MTQG" in g["nguon"] else "")
         ti = thong_tin(p["du_an"])
         tt_dd = (f'<div class="wide"><dt>Chủ đầu tư</dt><dd>{e(ti["cdt"])}</dd></div><div class="wide"><dt>{LOAI_TM[ti["loai"]]}</dt><dd>{vi(ti["tm"])} đ<span class="cc">{e(ti["cc"])}.</span></dd></div>') if ti else ""
+        hoi_cards.append({"id": tid[id(p)], "ten": p["du_an"], "khoi": p["khoi"], "grp": grp, "xl": p["xl"], "b": b,
+                          "cdt": CDT_MA.get((ti or {}).get("cdt"), ""), "cdtn": (ti or {}).get("cdt", ""),
+                          "kh": round(p["kh"]), "gn": round(p["gn"]), "tl": pct(p["tl"]), "chua": round(p.get("chua", 0) or 0), "du": round(p.get("du", 0) or 0),
+                          "giao": f'{p["giao"]:%d/%m/%Y}', "due": f'{p["due"]:%d/%m/%Y}', "od": "" if p["chua_giao"] else pct(od), "pb": p["chua_giao"],
+                          "note": p.get("note") or "",
+                          "parts": [{"ma": gmap[q["nhom"]]["ma"], "kh": round(q["kh"]), "gn": round(q["gn"])} for q in p["parts"]]})
         tiles.append(f'''<details class="tile tile-{b}{th}" id="{tid[id(p)]}" data-khoi="{p["khoi"]}" data-nhom="{e(" ".join(p["nhoms"]))}" data-xl="{e(p["xl"])}" data-cdt="{CDT_MA.get((thong_tin(p["du_an"]) or {}).get("cdt"), "")}">
   <summary>
     <span class="tile-top"><span class="tile-grp">{e(grp)}</span><span class="badge badge-{b}">{e(p["xl"])}</span></span>
@@ -1071,7 +1205,7 @@ def render(groups, projects, t, hist, fetched):
     <span class="tile-big">{e(big)}</span>{sub}
     <span class="bar bar-sm"><i class="{FILL[b]}" style="width:{min(100,p['tl']*100):.2f}%"></i>{mark}</span>
   </summary>
-  <dl class="tile-dl">{tt_dd}<div><dt>Kế hoạch vốn</dt><dd>{vi(p["kh"])} đ</dd></div><div><dt>Đã giải ngân</dt><dd>{vi(p["gn"])} đ</dd></div><div><dt>{"Vốn dư đề nghị giảm" if p["du"] else "Còn lại"}</dt><dd>{vi(p["kh"]-p["gn"])} đ</dd></div>{('<div><dt>Chờ UBND giao chi tiết</dt><dd>' + vi(p["chua"]) + ' đ</dd></div>') if len(p["parts"]) > 1 and p.get("chua") else ''}{('<div><dt>Đã giao chi tiết</dt><dd>' + vi(p["kh_gct"]) + ' đ</dd></div>') if p["kh_gct"] else ''}<div><dt>{"Ngày phân bổ" if p["chua_giao"] else "Ngày giao vốn"}</dt><dd>{p["giao"]:%d/%m/%Y}</dd></div><div><dt>Hạn giải ngân</dt><dd>{p["due"]:%d/%m/%Y}</dd></div><div><dt>Tiến độ thời gian</dt><dd>{"" if p["chua_giao"] else pct(od)}</dd></div>{xdd}{so_do(p["du_an"])}{('<div class="wide"><dt>Tình hình thực hiện</dt><dd>' + e(p["note"]) + '</dd></div>') if p.get("note") else ''}</dl>
+  <dl class="tile-dl">{tt_dd}<div><dt>Kế hoạch vốn</dt><dd>{vi(p["kh"])} đ</dd></div><div><dt>Đã giải ngân</dt><dd>{vi(p["gn"])} đ</dd></div><div><dt>{"Vốn dư đề nghị giảm" if p["du"] else "Còn lại"}</dt><dd>{vi(p["kh"]-p["gn"])} đ</dd></div>{('<div><dt>Chờ UBND giao chi tiết</dt><dd>' + vi(p["chua"]) + ' đ</dd></div>') if len(p["parts"]) > 1 and p.get("chua") else ''}{('<div><dt>Đã giao chi tiết</dt><dd>' + vi(p["kh_gct"]) + ' đ</dd></div>') if p["kh_gct"] else ''}<div><dt>{"Ngày phân bổ" if p["chua_giao"] else "Ngày giao vốn"}</dt><dd>{p["giao"]:%d/%m/%Y}</dd></div><div><dt>Hạn giải ngân</dt><dd>{p["due"]:%d/%m/%Y}</dd></div><div><dt>Tiến độ thời gian</dt><dd>{"" if p["chua_giao"] else pct(od)}</dd></div>{xdd}{so_do(p["du_an"])}{('<div class="wide"><dt>Tình hình thực hiện</dt><dd>' + e(p["note"]) + '</dd></div>') if p.get("note") else ''}{ho_so(p)}</dl>
 </details>''')
 
     chips_khoi = "".join(f'<button type="button" class="chip" data-f="khoi" data-v="{k}">{k}. {e(KHOI[k][0])}</button>' for k in ("A", "B"))
@@ -1106,6 +1240,56 @@ def render(groups, projects, t, hist, fetched):
     n_da = len({pkey(p["du_an"]) for p in projects})
     cdt_rows.append(f'<tr class="sub"><td></td><td>Tổng cộng</td><td class="center">{n_da}</td><td class="num">{vi(t["kh"] / 1e6)}</td><td class="num">{vi(t["gn"] / 1e6)}</td><td class="num">{pct(t["gn"] / t["kh"] if t["kh"] else 0)}</td><td class="num">{vi((t["kh"] - t["gn"]) / 1e6)}</td>'
                     f'<td class="num">{vi(blk["A"]["kh"] / 1e6)}</td><td class="num">{vi(blk["A"]["gn"] / 1e6)}</td><td class="num">{vi(blk["B"]["kh"] / 1e6)}</td><td class="num">{vi(blk["B"]["gn"] / 1e6)}</td></tr>')
+    CDT_NGAN = {CDT_TT: "Trung tâm Cung ứng dịch vụ sự nghiệp công", CDT_VH: "Phòng Văn hóa - Xã hội"}
+    mx_cols = [c for c, _ in cdt_list]
+    mx = {}
+    for p in projects:
+        ti = thong_tin(p["du_an"])
+        c = ti["cdt"] if ti else "Chưa xác định chủ đầu tư"
+        d = mx.setdefault((p["nhom"], c), {"kh": 0.0, "gn": 0.0, "n": 0, "chua": True, "done": True})
+        d["kh"] += p["kh"]; d["gn"] += p["gn"]; d["n"] += 1
+        d["chua"] = d["chua"] and p["chua_giao"]; d["done"] = d["done"] and bool(p.get("done"))
+
+    def mx_cell(d, g, extra=""):
+        if not d or not d["kh"]:
+            return '<td class="mx mx-0" aria-label="Không có vốn"></td>'
+        tl = d["gn"] / d["kh"]
+        if g is None:
+            b = "tot"
+        else:
+            xl = status(tl, g["khoi"], g["giao"], g["due"], today, d["chua"], d["done"])
+            b = BADGE[xl]
+        return (f'<td class="mx badge-{b}"{extra} title="{d["n"]} dự án · đã giải ngân {vi(d["gn"])} / {vi(d["kh"])} đồng">'
+                f'<b>{pct(tl)}</b><small>{ty(d["gn"], False)} / {ty(d["kh"], False)}</small></td>')
+    mx_rows = []
+    for k in ("A", "B"):
+        gs = [g for g in groups if g["khoi"] == k and g["kh"]]
+        if not gs:
+            continue
+        sums = {c: {"kh": 0.0, "gn": 0.0, "n": 0} for c in mx_cols}
+        for g in gs:
+            for c in mx_cols:
+                d = mx.get((g["nhom"], c))
+                if d:
+                    sums[c]["kh"] += d["kh"]; sums[c]["gn"] += d["gn"]; sums[c]["n"] += d["n"]
+        kt = {"kh": sum(v["kh"] for v in sums.values()), "gn": sum(v["gn"] for v in sums.values()), "n": sum(v["n"] for v in sums.values())}
+        mx_rows.append(f'<tr class="mx-k"><th scope="row">{k}. {e(KHOI[k][0])}</th>' + "".join(mx_cell(sums[c], None) for c in mx_cols) + mx_cell(kt, None) + '</tr>')
+        for g in gs:
+            row_t = {"kh": 0.0, "gn": 0.0, "n": 0, "chua": True, "done": True}
+            cells = ""
+            for c in mx_cols:
+                d = mx.get((g["nhom"], c))
+                if d:
+                    row_t["kh"] += d["kh"]; row_t["gn"] += d["gn"]; row_t["n"] += d["n"]
+                    row_t["chua"] = row_t["chua"] and d["chua"]; row_t["done"] = row_t["done"] and d["done"]
+                cells += mx_cell(d, g, f' data-nhom="{e(g["nhom"])}" data-cdt="{CDT_MA.get(c, "")}"' if d and d["kh"] else "")
+            dn = ' data-nhom="' + e(g["nhom"]) + '"'
+            mx_rows.append(f'<tr><th scope="row"><span class="src-no">{e(g["ma"])}</span>{e(g["short"])}</th>{cells}{mx_cell(row_t, g, dn)}</tr>')
+    tot_mx = {c: {"kh": sum(v["kh"] for (n, cc), v in mx.items() if cc == c), "gn": sum(v["gn"] for (n, cc), v in mx.items() if cc == c), "n": sum(v["n"] for (n, cc), v in mx.items() if cc == c)} for c in mx_cols}
+    mx_rows.append('<tr class="mx-t"><th scope="row">Tổng cộng</th>' + "".join(mx_cell(tot_mx[c], None, f' data-cdt="{CDT_MA.get(c, "")}"') for c in mx_cols)
+                   + mx_cell({"kh": t["kh"], "gn": t["gn"], "n": len(projects)}, None) + '</tr>')
+    ma_tran = ('<div class="table-wrap"><table class="mxt"><thead><tr><th>Nguồn vốn</th>' + "".join(f'<th>{e(CDT_NGAN.get(c, c))}</th>' for c in mx_cols)
+               + '<th>Cộng</th></tr></thead><tbody>' + "".join(mx_rows) + '</tbody></table></div>')
     chips_cdt = "".join(f'<button type="button" class="chip" data-f="cdt" data-v="{CDT_MA[c]}">{e(c)}</button>' for c, _ in cdt_list if c in CDT_MA)
 
     chips_xl = "".join(f'<button type="button" class="chip" data-f="xl" data-v="{k}">{k} · {cnt[k]}</button>' for k in BADGE if cnt[k])
@@ -1153,7 +1337,128 @@ def render(groups, projects, t, hist, fetched):
             body_rows.append(sub_row("Cộng " + SUB_B[last_sub].lower(), subs[last_sub]))
         body_rows.append(sub_row(f"Cộng khối {k}", blk[k]))
 
+    # ---------- bản tin điều hành: dải đầu trang và chuỗi vốn ----------
+    du_all = sum(g["du"] for g in groups)
+    chua_all = sum(g["chua"] for g in groups)
+    gct_all = kh_all - chua_all
+    con_lai = max(kh_all - gn_now - du_all, 0)
+
+    def seg_bar(parts):
+        tot = sum(v for _, v in parts) or 1
+        return '<span class="cbar">' + "".join(f'<i class="{c}" style="width:{v / tot * 100:.2f}%"></i>' for c, v in parts if v > 0) + "</span>"
+
+    def kv(k):
+        gs = [g for g in groups if g["khoi"] == k]
+        return {"kh": sum(g["kh"] for g in gs), "gn": sum(g["gn"] for g in gs), "chua": sum(g["chua"] for g in gs),
+                "du": sum(g["du"] for g in gs)}
+    ka, kb = kv("A"), kv("B")
+    chain = [
+        ("VỐN", "Kế hoạch vốn", ty(kh_all, False), "tỷ đồng", seg_bar([("ca", ka["kh"]), ("cb", kb["kh"])]),
+         f'A {ty(ka["kh"], False)} · B {ty(kb["kh"], False)}'),
+        ("VỐN", "Đã giao chi tiết", ty(gct_all, False), "tỷ đồng", seg_bar([("ca", ka["kh"] - ka["chua"]), ("cb", kb["kh"] - kb["chua"]), ("cn", chua_all)]),
+         f'Chờ UBND giao chi tiết {ty(chua_all, False)}'),
+        ("GIẢI NGÂN", "Đã giải ngân", ty(gn_now, False), "tỷ đồng", seg_bar([("ca", ka["gn"]), ("cb", kb["gn"]), ("cn", kh_all - gn_now)]),
+         f'Đạt {pct(rate)} kế hoạch · tiến độ thời gian {pct(tg)}'),
+        ("GIẢI NGÂN", "Còn phải giải ngân", ty(con_lai, False), "tỷ đồng", seg_bar([("ca", max(ka["kh"] - ka["gn"] - ka["du"], 0)), ("cb", max(kb["kh"] - kb["gn"] - kb["du"], 0))]),
+         f'A {ty(max(ka["kh"] - ka["gn"] - ka["du"], 0), False)} · B {ty(max(kb["kh"] - kb["gn"] - kb["du"], 0), False)}'),
+        ("TUẦN NÀY", "Cần giải ngân", ty(per_day, False), "tỷ đồng", f'<span class="cbar"><i class="cg" style="width:{min(100, w_in_all / per_day * 100) if per_day else 0:.1f}%"></i></span>',
+         f'Đã giải ngân {ty(w_in_all, False)} ({wpct(w_in_all, per_day)})'),
+    ]
+    heads = []
+    for grp in ("VỐN", "GIẢI NGÂN", "TUẦN NÀY"):
+        n = sum(1 for c in chain if c[0] == grp)
+        heads.append(f'<p class="ch-h ch-{len(heads)}" style="grid-column:span {n * 2 - (1 if grp == "TUẦN NÀY" else 0)}">{grp}</p>')
+    cells = []
+    for i, (grp, lab, val, unit, bar, note) in enumerate(chain):
+        if i:
+            cells.append('<span class="ch-ar" aria-hidden="true">→</span>')
+        tag, attr = ("a", ' href="#moi-ngay" title="Xem mức cần giải ngân theo từng nguồn"') if grp == "TUẦN NÀY" else ("div", "")
+        cells.append(f'<{tag} class="ch-c{" ch-go" if tag == "a" else ""}"{attr}><p class="ch-l">{e(lab)}</p><p class="ch-v">{val}<small>{unit}</small></p>{bar}<p class="ch-n">{e(note)}</p></{tag}>')
+    def meter(cls, lab, frac, sub, go):
+        return (f'<a class="bt-mt {cls}" href="{go}"><span class="mt-l">{e(lab)}</span><span class="mt-v">{pct(frac)}</span>'
+                f'<span class="bt-bar"><i style="width:{min(frac, 1) * 100:.1f}%"></i><em style="left:{tg * 100:.1f}%" title="Tiến độ thời gian {pct(tg)}"></em></span>'
+                f'<span class="mt-s">{sub}</span></a>')
+    ban_tin = (f'<div class="bt-band"><div class="bt-head"><p class="bt-k">BẢN TIN ĐIỀU HÀNH</p>'
+               f'<p class="bt-time"><i></i>Tiến độ thời gian <b>{pct(tg)}</b> · còn {max(0, (DUE_2026 - today).days)} ngày đến 31/01/2027</p></div>'
+               f'<div class="bt-mts">'
+               + meter("mt-all", "Tổng cộng đã giải ngân", rate, f"{ty(gn_now, False)} / {ty(kh_all, False)} tỷ đồng", "#cap-giao")
+               + meter("mt-a", "A. Vốn cấp trên giao", blk["A"]["tl"], f'{ty(blk["A"]["gn"], False)} / {ty(blk["A"]["kh"], False)} tỷ đồng', "#du-an?khoi=A")
+               + meter("mt-b", "B. Vốn HĐND phường giao", blk["B"]["tl"], f'{ty(blk["B"]["gn"], False)} / {ty(blk["B"]["kh"], False)} tỷ đồng', "#du-an?khoi=B")
+               + '</div></div>'
+               f'<div class="chain"><div class="ch-heads">{"".join(heads)}</div><div class="ch-row">{"".join(cells)}</div>'
+               f'<p class="ch-leg"><span><i class="ca"></i>Khối A, vốn cấp trên giao</span><span><i class="cb"></i>Khối B, vốn HĐND phường giao</span><span><i class="cn"></i>Chưa giao chi tiết hoặc chưa giải ngân</span></p></div>')
+
+    # ---------- kiểm tra số liệu ----------
+    checks = []
+    n_sheet = len([g for g in groups if g["nhom"] in {"I", "II", "III", "IV", "V"}])
+    checks.append((True, "Cộng dự án khớp dòng nhóm nguồn", "Khớp", "Từng nhóm nguồn trên bảng theo dõi: cộng kế hoạch và giải ngân của các dự án bằng dòng nhóm. Lệch thì trang dừng cập nhật."))
+    checks.append((True, "Cộng các nhóm khớp dòng Tổng cộng", "Khớp", "Tổng kế hoạch và giải ngân của các nhóm nguồn bằng dòng Tổng cộng của bảng theo dõi. Lệch thì trang dừng cập nhật, giữ số liệu lần trước."))
+    last_daily = daily[max(daily)] if daily else {}
+    cur_g = {g["nhom"]: round(g["gn"]) for g in groups if g["gn"]}
+    ok_h = all(abs(last_daily.get(k, 0) - v) < 1 for k, v in cur_g.items())
+    checks.append((ok_h, "Lịch sử giải ngân khớp số hiện tại", "Khớp" if ok_h else "Lệch", f"Lũy kế ngày {dt.date.fromisoformat(max(daily)):%d/%m/%Y} của lịch sử bằng số giải ngân trên bảng theo dõi." if daily else ""))
+    da = hist.get("du_an", {})
+    n_d, n_ok = 0, 0
+    for k in daily:
+        if k in da:
+            n_d += 1
+            sums = {}
+            for pk, v in da[k].items():
+                sums[pk.split("|")[0]] = sums.get(pk.split("|")[0], 0) + v
+            n_ok += all(abs(sums.get(g, 0) - v) < 1 for g, v in daily[k].items())
+    checks.append((n_ok == n_d, "Lịch sử theo dự án khớp theo nguồn", f"{n_ok}/{n_d} ngày", "Cộng lũy kế các dự án bằng lũy kế nhóm nguồn tại mọi ngày có số liệu."))
+    if MODEL_INFO.get("nq31_gop") is not None:
+        checks.append((True, "Không tính trùng vốn bổ sung Nghị quyết 31", f'{MODEL_INFO["nq31_gop"]} dự án',
+                       f'Phần vốn bổ sung của {MODEL_INFO["nq31_gop"]} dự án đã giao chi tiết, đã gộp vào nguồn ngân sách phường; {MODEL_INFO["nq31_con"]} dự án còn chờ giao chi tiết.'))
+    if MODEL_INFO.get("nq27"):
+        a, b, c, n27 = MODEL_INFO["nq27"]
+        ok27 = abs(a - b) < 1
+        checks.append((ok27, "Kế hoạch 10 dự án khớp Nghị quyết 27", "Khớp" if ok27 else "Lệch",
+                       f"{vi(a / 1e6)} triệu đồng theo Nghị quyết; bảng theo dõi ghi {vi(c / 1e6)} triệu đồng đã giao chi tiết."))
+    sheet_p = [p for p in projects if p["nhom"] in {"I", "II", "III", "IV", "V"}]
+    n_ma = sum(1 for p in sheet_p if p.get("ma_da"))
+    checks.append((n_ma == len(sheet_p), "Dự án có mã dự án", f"{n_ma}/{len(sheet_p)}", "Mã dự án dùng để ghép số liệu giữa các lần cập nhật."))
+    over = [p for p in projects if p["gn"] > p["kh"] + 1e3]
+    checks.append((not over, "Không dự án nào giải ngân vượt kế hoạch", "Đạt" if not over else f"{len(over)} dự án", ""))
+    age_h = (dt.datetime.now(dt.timezone.utc) - fetched).total_seconds() / 3600
+    checks.append((age_h < 30, "Số liệu mới", f'{fetched.astimezone(TZ):%H:%M %d/%m}', "Lấy từ bảng theo dõi thanh toán của Trung tâm Cung ứng dịch vụ sự nghiệp công."))
+    n_vb_ok = sum(1 for v in VAN_BAN if vb_co_tep(v))
+    checks.append((n_vb_ok == len(VAN_BAN), "Văn bản căn cứ đã có bản ký", f"{n_vb_ok}/{len(VAN_BAN)}", "Nghị quyết, quyết định giao kế hoạch vốn đính tại mục Văn bản."))
+    n_pass = sum(1 for c in checks if c[0])
+    kiem_tra = "".join(f'<div class="kt-c{" kt-bad" if not ok else ""}"><p class="kt-l">{e(lab)}</p><p class="kt-v">{e(val)}</p><p class="kt-n">{e(note)}</p></div>'
+                       for ok, lab, val, note in checks)
+    kt_sum = f"{n_pass}/{len(checks)}"
+
+    # ---------- văn bản ----------
+    vb_rows = []
+    nmap_k = {}
+    for g in groups:
+        for v in VAN_BAN:
+            if any(k in g["nguon"] for k in v["nguon"]):
+                nmap_k.setdefault(v["id"], []).append(g["ma"])
+    for v in sorted(VAN_BAN, key=lambda v: (["nq", "qdt", "qdp"].index(v["loai"]), -v["ngay"].toordinal())):
+        co = vb_co_tep(v)
+        btn = (f'<a class="vb-b" href="{VB_DIR}/{v["tep"]}" target="_blank" rel="noopener">Xem văn bản</a>'
+               + "".join(f'<a class="vb-b vb-b2" href="{VB_DIR}/{f}" target="_blank" rel="noopener">{e(lb)}</a>' for lb, f in v["pl"] if (ROOT / VB_DIR / f).exists())) if co else '<span class="vb-x">Chưa đính bản ký</span>'
+        tags = "".join(f'<span class="mtag">{e(m)}</span>' for m in sorted(set(nmap_k.get(v["id"], []))))
+        vb_rows.append(f'<li class="vb-i{"" if co else " vb-0"}" id="vb-{v["id"]}" data-loai="{v["loai"]}" data-q="{e((v["so"] + " " + v["ty"] + " " + v["cq"]).lower())}">'
+                       f'<div class="vb-m"><span class="vb-t vb-{v["loai"]}">{e(VB_LOAI[v["loai"]])}</span><b>Số {e(v["so"])}</b> ngày {v["ngay"]:%d/%m/%Y}{tags}</div>'
+                       + (f'<p class="vb-y">{e(v["ty"])}</p>' if v["ty"] else '<p class="vb-y vb-yx">Trích yếu cập nhật khi đính bản ký.</p>')+f'<div class="vb-f">{btn}</div></li>')
+    n_vb, n_vb_tep = len(VAN_BAN), sum(1 for v in VAN_BAN if vb_co_tep(v))
+    ban_nhap = os.environ.get("BAN_NHAP", "") == "1"
+
+    hoi = {"upd": upd, "tg": pct(tg), "con_ngay": max(0, (DUE_2026 - today).days),
+           "kh": round(t["kh"]), "gn": round(t["gn"]), "can_tuan": round(per_day), "tuan_gn": round(w_in_all),
+           "tuan": f"{monday:%d/%m} đến {monday + dt.timedelta(days=6):%d/%m}",
+           "groups": [{"ma": g["ma"], "nhom": g["nhom"], "khoi": g["khoi"], "short": g["short"], "long": g["long"], "kh": round(g["kh"]), "gn": round(g["gn"]),
+                       "xl": g["xl"], "due": f'{g["due"]:%d/%m/%Y}'} for g in groups if g["kh"]],
+           "cards": hoi_cards}
+    hoi_json = json.dumps(hoi, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+
     vals = dict(
+        hoi_json=hoi_json,
+        ban_tin=ban_tin, ma_tran=ma_tran, kiem_tra=kiem_tra, kt_sum=kt_sum, vb_rows="\n".join(vb_rows), n_vb=n_vb, n_vb_tep=n_vb_tep,
+        nhap_bar=('<div class="nhap">BẢN NHÁP · chỉ để xem trước, chưa đưa lên trang chính thức</div>' + NHAP_JS) if ban_nhap else "",
         upd=upd, take=e(take), site=SITE_URL, ogv=today.strftime("%Y%m%d"),
         og_desc=e(f"Đến {upd}: đã giải ngân {ty(gn_now)}, đạt {pct(rate)} kế hoạch vốn năm 2026; vốn cấp trên giao đạt {pct(blk['A']['tl'])}; tiến độ thời gian {pct(tg)}."),
         pattern=HEADER_PATTERN,
