@@ -142,7 +142,7 @@ h2::before{content:"";flex:none;width:6px;height:26px;background:var(--brand-red
 .chart .val-time{fill:var(--status-warn-text)}
 .chart .line-gn{fill:none;stroke:var(--accent-green-text);stroke-width:3;stroke-linejoin:round}
 .chart .area-gn{fill:var(--brand-green);opacity:.16}
-.chart .line-time{stroke:var(--rule-gold-deep);stroke-width:2;stroke-dasharray:6 5}
+.chart .line-time{fill:none;stroke:var(--rule-gold-deep);stroke-width:2;stroke-dasharray:6 5;stroke-linejoin:round}.chart .dot-giao{fill:var(--rule-gold-deep)}
 .chart .line-plan{stroke:var(--brand-brown);stroke-width:1.5}
 .chart .line-need{stroke:var(--brand-red);stroke-width:2;stroke-dasharray:3 4}
 .chart .dot-gn{fill:var(--accent-green-text);stroke:#fff;stroke-width:2}
@@ -500,7 +500,16 @@ a.ch-go .ch-n::after{content:" \203A";font-weight:800;color:var(--brand-red)}
 .nd-k{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
 .nd .lead{padding:0 0 var(--s3);font-size:15px;line-height:25px;max-width:none}
 .nd .kt-chip{margin:0}
-@media (max-width:760px){.nd{padding:var(--s4)}.ch-row>.ch-c:last-child{grid-column:1/-1}.mh-meta small{display:none}}
+.kn{padding:var(--s4) var(--s6) var(--s5);border-top:1px solid var(--line)}
+.kn ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14.5px;line-height:23px}
+.kn li::marker{font-weight:800;color:var(--ink-muted)}
+.kn li b{color:var(--ink)}
+.kn a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.kn a:hover{text-decoration-color:currentColor}
+.kn-s{margin:10px 0 0;font-size:12.5px;color:var(--ink-muted)}
+.src-kn{margin:6px 0 0;font-size:13px;line-height:20px;color:var(--ink-soft,var(--ink));padding:6px 10px;border-left:3px solid var(--rule-gold-deep);background:color-mix(in srgb,var(--rule-gold-deep) 7%,transparent);border-radius:0 6px 6px 0}
+.kn-da dd{border-left:3px solid var(--rule-gold-deep);padding-left:10px}
+@media (max-width:760px){.nd,.kn{padding:var(--s4)}.ch-row>.ch-c:last-child{grid-column:1/-1}.mh-meta small{display:none}}
 .h3{margin:var(--s6) 0 var(--s2);font-size:17px;line-height:24px;font-weight:800;color:var(--ink-strong)}
 .mxt{width:100%;border-collapse:separate;border-spacing:4px;font-size:13px}
 .mxt th{padding:6px 8px;text-align:left;font-size:12px;font-weight:700;color:var(--ink-muted)}
@@ -575,6 +584,7 @@ body.ask-on{overflow:hidden}
 .ar-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 16px;margin:0;padding:0;list-style:none;font-size:13px}
 .ar-l .w{grid-column:1/-1}
 .ar-note{margin:8px 0 0;font-size:13px;line-height:20px;color:var(--ink-muted)}
+.ar-kn{border-left:3px solid var(--rule-gold-deep);padding-left:8px;color:var(--ink)}
 .ar-go{margin-top:8px;padding:5px 12px;border:1px solid var(--brand-red);border-radius:9999px;background:none;font:inherit;font-size:12px;font-weight:700;color:var(--brand-red);cursor:pointer}
 .ar-go:hover{background:var(--brand-red);color:#fff}
 .ar-w{overflow-x:auto}
@@ -740,6 +750,7 @@ body.printing:not(.print-table) .tile-big{font-size:18px;line-height:22px}
     <button type="button" class="ask-open" aria-haspopup="dialog" aria-controls="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Hỏi nhanh: tiến độ dự án Cao Đạt, vốn tỉnh giao chậm tiến độ, tuần này cần giải ngân bao nhiêu...</span></button>
     %%ban_tin%%
     <div class="nd"><p class="nd-k">Nhận định</p><p class="lead">%%take%%</p><a class="kt-chip" href="#kiem-tra"><i></i>Kiểm tra số liệu: %%kt_sum%% nội dung đạt</a></div>
+    %%kien_nghi%%
   </section>
 
   <section data-tab="theo-nguon" aria-labelledby="cap-giao">
@@ -771,10 +782,10 @@ body.printing:not(.print-table) .tile-big{font-size:18px;line-height:22px}
 
   <section data-tab="dien-bien" aria-labelledby="dien-bien">
     <h2 id="dien-bien">Diễn biến lũy kế</h2>
-    <p class="sub">Đường xanh là số đã giải ngân cộng dồn theo ngày. Đường vàng là mức cần đạt nếu giải ngân đều theo thời gian. Đường đỏ chấm là quãng còn lại phải đi để hết kế hoạch đúng hạn 31/01/2027. Biểu đồ tính trên %%kh_ref%% kế hoạch vốn có hạn giải ngân đến 31/01/2027; vốn HĐND phường bổ sung sau ngày %%b_cut%% có hạn đến 31/12/2027 nên không đưa vào.</p>
+    <p class="sub">Đường xanh là số đã giải ngân cộng dồn theo ngày. Đường vàng là mức cần đạt: mỗi nguồn vốn tính từ ngày được giao (Tỉnh, HĐND phường giao) và giải ngân đều đến hạn của nguồn đó, nên đường gãy khúc, dốc lên tại các ngày giao vốn (chấm vàng nhỏ). Đường đỏ chấm là quãng còn lại phải đi để hết kế hoạch đúng hạn 31/01/2027. Biểu đồ tính trên %%kh_ref%% kế hoạch vốn có hạn giải ngân đến 31/01/2027; vốn HĐND phường bổ sung sau ngày %%b_cut%% có hạn đến 31/12/2027 nên không đưa vào.</p>
     <div class="card">
       %%trend%%
-      <div class="legend"><span><i class="lg-gn"></i>Đã giải ngân lũy kế</span><span><i class="lg-time"></i>Theo tiến độ thời gian</span><span><i class="lg-need"></i>Cần đạt đến hạn</span><span><i class="lg-plan"></i>Kế hoạch vốn có hạn đến 31/01/2027</span></div>
+      <div class="legend"><span><i class="lg-gn"></i>Đã giải ngân lũy kế</span><span><i class="lg-time"></i>Cần đạt tính từ ngày giao vốn</span><span><i class="lg-need"></i>Cần đạt đến hạn</span><span><i class="lg-plan"></i>Kế hoạch vốn có hạn đến 31/01/2027</span></div>
     </div>
   </section>
 
@@ -1184,12 +1195,14 @@ function proj(P,f){var rs=srcs(P,f),n=rs.length,K=P.kh,g=P.gn,con=Math.max(K-g-P
   var s='<div class="ar-c"><p class="ar-n">'+es(P.ten)+'</p><p class="ar-v"><b>'+pc(g,K)+'</b>đã giải ngân '+ty(g)+' / '+ty(K)+' kế hoạch vốn</p>';
   s+='<p class="ar-a">'+(n>1?'Dự án được bố trí <b>'+ty(K)+'</b> từ '+n+' nguồn vốn ('+rs.map(function(r){return r.ma+' '+es(r.sh)+' '+ty(r.kh);}).join('; ')+')':'Dự án được bố trí <b>'+ty(K)+'</b> từ nguồn '+rs[0].ma+' '+es(rs[0].sh))+
      '; đã giải ngân <b>'+ty(g)+'</b>, đạt <b>'+pc(g,K)+'</b>; còn phải giải ngân <b>'+ty(con)+'</b>'+(P.du?' (vốn dư '+ty(P.du)+' đã đề nghị điều chỉnh giảm)':'')+'.</p>';
-  s+='<p class="ar-s">'+rs.map(function(r){return (n>1?'Nguồn '+r.ma+': ':'')+'đạt '+pc(r.gn,r.kh)+', hạn giải ngân '+r.due+(r.od?', tiến độ thời gian '+r.od:'')+', '+r.xl.toLowerCase();}).join('; ').replace(/^./,function(x){return x.toUpperCase();})+'.'+(P.cdtn?' Chủ đầu tư: '+es(P.cdtn)+'.':'')+'</p>';
+  s+='<p class="ar-s">'+rs.map(function(r){return (n>1?'Nguồn '+r.ma+': ':'')+'đạt '+pc(r.gn,r.kh)+', hạn giải ngân '+r.due+(r.od?', mức cần đạt tính từ ngày giao vốn '+r.od:'')+', '+r.xl.toLowerCase();}).join('; ').replace(/^./,function(x){return x.toUpperCase();})+'.'+(P.cdtn?' Chủ đầu tư: '+es(P.cdtn)+'.':'')+'</p>';
   if(n>1)s+='<div class="ar-w"><table class="ar-t"><thead><tr><th>Nguồn vốn</th><th class="num">Kế hoạch</th><th class="num">Đã giải ngân</th><th class="num">Tỷ lệ</th><th>Đánh giá</th></tr></thead><tbody>'+
      rs.map(function(r){return '<tr><td>'+r.ma+'<small>'+es(r.sh)+' · hạn '+r.due+'</small></td><td class="num">'+vi(r.kh/1e9,2)+'</td><td class="num">'+vi(r.gn/1e9,2)+'</td><td class="num">'+pc(r.gn,r.kh)+'</td><td><span class="badge badge-'+r.b+'">'+es(r.xl)+'</span></td></tr>';}).join('')+
      '</tbody><tfoot><tr><td>Cộng</td><td class="num">'+vi(K/1e9,2)+'</td><td class="num">'+vi(g/1e9,2)+'</td><td class="num">'+pc(g,K)+'</td><td></td></tr></tfoot></table></div><p class="ar-s">Đơn vị: tỷ đồng.</p>';
   var ns=[];P.cs.forEach(function(c){if(c.note&&ns.indexOf(c.note)<0)ns.push(c.note);});var nt=ns.join(" ");
   if(nt)s+='<p class="ar-note"><b>Tình hình thực hiện:</b> '+es(nt.length>480?nt.slice(0,480).replace(/\s+\S*$/,"")+"…":nt)+'</p>';
+  var ks=P.cs.filter(function(c){return c.kn;}).map(function(c){return (P.cs.length>1?'Nguồn '+c.parts.map(function(x){return x.ma;}).join(' + ')+': ':'')+c.kn;});
+  if(ks.length)s+='<p class="ar-note ar-kn"><b>Kiến nghị, đôn đốc:</b> '+es(ks.join(' '))+'</p>';
   return s+'<button type="button" class="ar-go" data-id="'+P.cs[0].id+'">Mở thẻ dự án ›</button></div>';}
 function run(raw){var qn=nd(raw),f={ma:[],khoi:"",xl:"",cdt:"",week:0,zero:0},rest=qn;
   if(!qn.trim()){out.innerHTML="";return;}
@@ -1200,7 +1213,7 @@ function run(raw){var qn=nd(raw),f={ma:[],khoi:"",xl:"",cdt:"",week:0,zero:0},re
   var filt=f.ma.length||f.khoi||f.xl||f.cdt||f.zero,h="";
   if(f.week&&!filt&&!toks.length){
     h='<p class="ar-a">Tuần này ('+es(D.tuan)+') cần giải ngân <b>'+ty(D.can_tuan)+'</b>; đã giải ngân <b>'+ty(D.tuan_gn)+'</b>, đạt <b>'+pc(D.tuan_gn,D.can_tuan)+'</b> mức cần.</p>'+
-      '<p class="ar-s">Mức cần của tuần là số vốn còn lại của từng nguồn chia cho số tuần còn đến hạn giải ngân của nguồn đó. Lũy kế đến '+es(D.upd)+': đã giải ngân '+ty(D.gn)+' / '+ty(D.kh)+', đạt '+pc(D.gn,D.kh)+'; tiến độ thời gian '+es(D.tg)+'.</p>'+
+      '<p class="ar-s">Mức cần của tuần là số vốn còn lại của từng nguồn chia cho số tuần còn đến hạn giải ngân của nguồn đó. Lũy kế đến '+es(D.upd)+': đã giải ngân '+ty(D.gn)+' / '+ty(D.kh)+', đạt '+pc(D.gn,D.kh)+'; mức cần đạt tính từ ngày giao vốn '+es(D.tg)+'.</p>'+
       '<button type="button" class="ar-go" data-goto="moi-ngay">Xem chi tiết theo từng nguồn ›</button>';
     out.innerHTML=h;return;}
   var cs=D.cards.filter(function(c){if(f.khoi&&c.khoi!==f.khoi)return false;if(f.ma.length&&!c.parts.some(function(p){return f.ma.indexOf(p.ma)>=0;}))return false;
@@ -1217,7 +1230,7 @@ function run(raw){var qn=nd(raw),f={ma:[],khoi:"",xl:"",cdt:"",week:0,zero:0},re
     h=(PG.length>1?'<p class="ar-s">Có '+PG.length+' dự án khớp'+(lab?' ('+es(lab)+')':'')+'; cộng đã giải ngân '+ty(Gn)+' / '+ty(K)+', đạt '+pc(Gn,K)+'.</p>':'')+PG.map(function(P){return proj(P,f);}).join("");
   }else{
     h='<p class="ar-a"><b>'+es(lab||"Các dự án khớp")+'</b>: '+PG.length+' dự án, kế hoạch vốn <b>'+ty(K)+'</b>, đã giải ngân <b>'+ty(Gn)+'</b>, đạt <b>'+pc(Gn,K)+'</b>; còn phải giải ngân '+ty(Math.max(K-Gn,0))+'.</p>'+
-      '<p class="ar-s">Đánh giá theo nguồn vốn: '+es(xlTxt)+'. Tiến độ thời gian chung đến hạn 31/01/2027: '+es(D.tg)+' (còn '+D.con_ngay+' ngày).</p>'+
+      '<p class="ar-s">Đánh giá theo nguồn vốn: '+es(xlTxt)+'. Mức cần đạt chung'+(f.khoi?' của khối '+f.khoi:'')+' tính từ ngày giao vốn: '+es(f.khoi==="A"?D.tgA:f.khoi==="B"?D.tgB:D.tg)+' (còn '+D.con_ngay+' ngày đến hạn 31/01/2027).</p>'+knG(cs)+
       '<div class="ar-w"><table class="ar-t"><thead><tr><th>Dự án</th><th class="num">Kế hoạch</th><th class="num">Đã giải ngân</th><th class="num">Tỷ lệ</th><th>Đánh giá</th></tr></thead><tbody>'+
       PG.map(function(P){var rs=srcs(P,f),bs={};rs.forEach(function(r){bs[r.xl]=r.b;});return '<tr><td><button type="button" data-id="'+P.cs[0].id+'">'+es(P.ten)+'</button><small>'+rs.map(function(r){return r.ma+' · '+es(r.sh);}).join('; ')+'</small></td><td class="num">'+vi(P.kh/1e9,2)+'</td><td class="num">'+vi(P.gn/1e9,2)+'</td><td class="num">'+pc(P.gn,P.kh)+'</td><td>'+Object.keys(bs).map(function(x){return '<span class="badge badge-'+bs[x]+'">'+es(x)+'</span>';}).join(' ')+'</td></tr>';}).join("")+
       '</tbody><tfoot><tr><td>Cộng '+PG.length+' dự án</td><td class="num">'+vi(K/1e9,2)+'</td><td class="num">'+vi(Gn/1e9,2)+'</td><td class="num">'+pc(Gn,K)+'</td><td></td></tr></tfoot></table></div><p class="ar-s">Đơn vị: tỷ đồng. Dự án được bố trí từ nhiều nguồn vốn gộp thành một dòng. Bấm tên dự án để mở thẻ dự án.</p>';
@@ -1225,6 +1238,9 @@ function run(raw){var qn=nd(raw),f={ma:[],khoi:"",xl:"",cdt:"",week:0,zero:0},re
     if(!toks.length&&(f.ma.length<=1)&&!f.zero&&filt)h+='<button type="button" class="ar-go" data-f=\''+es(JSON.stringify({khoi:f.ma.length?"":f.khoi,nhom:one,xl:f.xl,cdt:f.cdt}))+'\'>Xem các thẻ này ở mục Dự án ›</button>';
   }
   out.innerHTML=h;}
+function knG(cs){var n=0,g=0,m=0,c0=0;cs.forEach(function(c){if(c.gap>0){n++;g+=c.gap;}if(c.moi)m++;if(c.cho)c0++;});
+  var a=[];if(n)a.push(n+' dự án chậm tiến độ cần giải ngân thêm '+ty(g)+' để bắt kịp mức cần đạt');if(m)a.push(m+' dự án mới giao vốn chưa giải ngân cần khẩn trương ký hợp đồng, tạm ứng');if(c0)a.push(c0+' dự án có vốn chờ giao chi tiết cần hoàn thiện hồ sơ để UBND phường giao sớm');
+  return a.length?'<p class="ar-note ar-kn"><b>Kiến nghị, đôn đốc:</b> '+es(a.join('; '))+'.</p>':'';}
 function open(){back=document.activeElement;box.hidden=false;document.body.classList.add("ask-on");setTimeout(function(){q.focus();q.select();},30);}
 function close(){box.hidden=true;document.body.classList.remove("ask-on");if(back&&back.focus)try{back.focus();}catch(e){}}
 document.querySelectorAll(".ask-btn,.ask-open").forEach(function(b){b.addEventListener("click",open);});
