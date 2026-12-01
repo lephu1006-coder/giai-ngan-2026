@@ -1,8 +1,16 @@
 name: Cập nhật số liệu giải ngân
 
 on:
+  # Lịch hẹn giờ của GitHub hay chạy trễ vài giờ hoặc bỏ lượt khi máy chủ đông,
+  # nên đặt nhiều mốc trong ngày (giờ Việt Nam: 06:17, 07:47, 10:17, 13:17, 16:47, 19:17).
+  # Lượt nào số liệu không đổi thì không ghi gì.
   schedule:
-    - cron: "40 23 * * *"   # 06:40 sáng giờ Việt Nam, hằng ngày
+    - cron: "17 23 * * *"
+    - cron: "47 0 * * *"
+    - cron: "17 3 * * *"
+    - cron: "17 6 * * *"
+    - cron: "47 9 * * *"
+    - cron: "17 12 * * *"
   workflow_dispatch: {}      # cho phép bấm chạy tay trong tab Actions
 
 permissions:
