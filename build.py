@@ -1378,17 +1378,24 @@ def render(groups, projects, t, hist, fetched):
     def pr_note(p):
         return f'<td class="pr pr-note">{e(p.get("note") or nmap.get(pkey(p["du_an"]), ""))}</td>'
 
+    def hd_cells(x, xl=None):
+        """Số cộng trên dòng tiêu đề khối, nhóm, nguồn vốn: kế hoạch vốn, đã giải ngân, tỷ lệ, đánh giá."""
+        tl = x["gn"] / x["kh"] if x["kh"] else 0
+        bd = f'<span class="badge badge-{BADGE[xl]}">{e(xl)}</span>' if xl else ""
+        return (f'<td class="cdt"></td><td></td><td class="num" data-v="{x["kh"]:.0f}">{tr(x["kh"])}</td><td class="num" data-v="{x["gn"]:.0f}">{tr(x["gn"])}</td>'
+                f'<td class="num" data-v="{tl:.6f}">{pct(tl)}</td><td>{bd}</td><td class="pr"></td>')
+
     body_rows = []
     for k in ("A", "B"):
-        body_rows.append(f'<tr class="khoi"><td colspan="9">{k}. {e(KHOI[k][0]).upper()}</td></tr>')
+        body_rows.append(f'<tr class="khoi"><td colspan="2" class="gl">{k}. {e(KHOI[k][0]).upper()}</td>{hd_cells(blk[k])}</tr>')
         last_sub = None
         for g in blk[k]["gs"]:
             if g["sub"] and g["sub"] != last_sub:
                 if last_sub:
                     body_rows.append(sub_row("Cộng " + SUB_B[last_sub].lower(), subs[last_sub]))
-                body_rows.append(f'<tr class="grp2"><td colspan="9">{e(SUB_B[g["sub"]])}</td></tr>')
+                body_rows.append(f'<tr class="grp2"><td colspan="2" class="gl">{e(SUB_B[g["sub"]])}</td>{hd_cells(subs[g["sub"]])}</tr>')
                 last_sub = g["sub"]
-            body_rows.append(f'<tr class="grp"><td colspan="9">{e(g["ma"])}. {e(g["long"])}<span class="pr"> (hạn giải ngân {g["due"]:%d/%m/%Y})</span></td></tr>')
+            body_rows.append(f'<tr class="grp"><td colspan="2" class="gl">{e(g["ma"])}. {e(g["long"])}<span class="pr"> (hạn giải ngân {g["due"]:%d/%m/%Y})</span></td>{hd_cells(g, g["xl"])}</tr>')
             for p in [p for p in projects if p["nhom"] == g["nhom"]]:
                 body_rows.append(f'<tr><td class="center">{p["stt"]}</td><td>{e(p["du_an"])}{pr_sub(p["du_an"])}</td>{tm_cells(p["du_an"])}<td class="num" data-v="{p["kh"]:.0f}">{tr(p["kh"])}</td><td class="num" data-v="{p["gn"]:.0f}">{tr(p["gn"])}</td><td class="num" data-v="{p["tl"]:.6f}">{pct(p["tl"])}</td><td><span class="badge badge-{BADGE[p["xl"]]}">{e(p["xl"])}</span></td>{pr_note(p)}</tr>')
         if last_sub:
