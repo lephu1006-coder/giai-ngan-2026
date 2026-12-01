@@ -681,6 +681,32 @@ def update_history(hist, groups, today, projects=()):
     last_p = da[max(da)] if da else {}
     if cur_p and cur_p != last_p:
         da[today.isoformat()] = cur_p
+    # Chủ đầu tư đính chính giảm số đã giải ngân (khoản đã ghi nhưng chưa hoàn thành thanh toán):
+    # lũy kế các ngày trước không được cao hơn số hiện tại, để số theo kỳ không âm.
+    keys_now = {pid(p) for p in projects}
+    tk = today.isoformat()
+    if cur_p:
+        for d in sorted(da):
+            if d >= tk:
+                continue
+            row, sua = da[d], False
+            for k in list(row):
+                if k in keys_now and row[k] > cur_p.get(k, 0):
+                    sua = True
+                    if cur_p.get(k, 0):
+                        row[k] = cur_p[k]
+                    else:
+                        del row[k]
+            if sua and d in daily:
+                sums = {}
+                for k, v in row.items():
+                    sums[k.split("|")[0]] = sums.get(k.split("|")[0], 0) + v
+                daily[d] = {n: v for n, v in sums.items() if v and (n in daily[d] or n in cur)}
+    for d in sorted(daily):
+        if d < tk:
+            for n in list(daily[d]):
+                if n in cur and daily[d][n] > cur[n]:
+                    daily[d][n] = cur[n]
     ten = hist.setdefault("ten_du_an", {})
     for p in projects:
         ten[pid(p)] = p["du_an"]
@@ -697,7 +723,7 @@ def period_projects(hist, p):
     da = hist.get("du_an", {})
     a = row_on(da, p["start"] - dt.timedelta(days=1))
     b = row_on(da, p["end"])
-    return {k: b.get(k, 0) - a.get(k, 0) for k in set(a) | set(b) if b.get(k, 0) != a.get(k, 0)}
+    return {k: b.get(k, 0) - a.get(k, 0) for k in set(a) | set(b) if b.get(k, 0) > a.get(k, 0)}
 
 
 def cum_on(daily, d, nhoms=None):
@@ -713,7 +739,7 @@ def periods(daily, today, kh_ref):
         end = min(end, today)
         a = cum_on(daily, start - dt.timedelta(days=1))
         b = cum_on(daily, end)
-        return {"label": label, "start": start, "end": end, "in": b - a, "cum": b, "pct": b / kh_ref if kh_ref else 0}
+        return {"label": label, "start": start, "end": end, "in": max(b - a, 0), "cum": b, "pct": b / kh_ref if kh_ref else 0}
 
     weeks, d = [], today - dt.timedelta(days=today.weekday())
     for _ in range(12):
@@ -926,18 +952,49 @@ HEADER_PATTERN = '''<svg class="hero-pattern" viewBox="0 0 1200 460" preserveAsp
 </g></svg>'''
 
 
-# Bản nháp xem trong khung artifact: trình xem không mở thẳng tệp PDF, nên tải tệp qua capability downloads
-NHAP_JS = """<script>
-(function(){var dl=null;
+# Bản nháp xem trong khung artifact: trình xem không mở thẳng tệp PDF, nên hiện ảnh từng trang ngay trên trang
+# (ảnh dựng sẵn trong thư mục van-ban-xem, chỉ dùng cho bản nháp); nút Tải về dùng capability downloads.
+VB_XEM = "van-ban-xem"
+
+
+def nhap_js():
+    pages = {}
+    d = ROOT / VB_XEM
+    if d.exists():
+        for sub in sorted(d.iterdir()):
+            if sub.is_dir():
+                fs = sorted((f.name for f in sub.glob("*.jpg")), key=lambda n: int(re.sub(r"\D", "", n) or 0))
+                if fs:
+                    pages[sub.name] = fs
+    data = json.dumps(pages, ensure_ascii=False).replace("<", "\\u003c")
+    return """<style>
+.vx{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;background:rgba(20,14,10,.82)}
+.vx[hidden]{display:none}
+.vx-h{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.vx-t{flex:1;min-width:0;margin:0;font-size:14px;font-weight:800;color:#3b2a20;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vx-h button{padding:6px 14px;border:1px solid #A62422;border-radius:9999px;background:#fff;color:#A62422;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.vx-h .vx-c{border:0;font-size:24px;line-height:1;color:#6b5648;padding:2px 8px}
+.vx-b{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.vx-b img{display:block;width:min(980px,100%);height:auto;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.vx-n{margin:0;color:#eee;font-size:12px}
+body.vx-on{overflow:hidden}
+</style>
+<div class="vx" id="vx" hidden role="dialog" aria-modal="true" aria-labelledby="vx-t"><div class="vx-h"><p class="vx-t" id="vx-t"></p><button type="button" class="vx-d">Tải về</button><button type="button" class="vx-c" aria-label="Đóng">&#215;</button></div><div class="vx-b"></div></div>
+<script>
+(function(){var P=""" + data + """,dl=null,cur=null,vx=document.getElementById("vx"),body=vx.querySelector(".vx-b"),tt=vx.querySelector(".vx-t"),bd=vx.querySelector(".vx-d");
 try{if(window.claude&&claude.use){claude.use("downloads").then(function(d){dl=d;}).catch(function(){});}}catch(e){}
+function close(){vx.hidden=true;document.body.classList.remove("vx-on");body.innerHTML="";}
+vx.querySelector(".vx-c").addEventListener("click",close);
+document.addEventListener("keydown",function(e){if(!vx.hidden&&e.key==="Escape")close();});
+bd.addEventListener("click",function(){if(!cur||!dl){bd.textContent="Không tải được ở đây";return;}
+ fetch(cur).then(function(r){if(!r.ok)throw {code:"fetch"};return r.blob();}).then(function(b){return dl.save({filename:cur.split("/").pop(),data:b});}).catch(function(){});});
 document.addEventListener("click",function(ev){
- var a=ev.target&&ev.target.closest?ev.target.closest('a[href$=".pdf"]'):null;
- if(!a||!dl)return; ev.preventDefault();
- var h=a.getAttribute("href"), t=a.innerHTML; a.style.opacity=".6";
- fetch(h).then(function(r){if(!r.ok)throw {code:"fetch"};return r.blob();})
-  .then(function(b){return dl.save({filename:h.split("/").pop(),data:b});})
-  .catch(function(e){if(!e||e.code!=="declined"){a.title="Không tải được tệp ("+((e&&e.code)||"lỗi")+")";}})
-  .then(function(){a.style.opacity="";});
+ var a=ev.target&&ev.target.closest?ev.target.closest('a[href$=".pdf"]'):null;if(!a)return;
+ var h=a.getAttribute("href"),stem=h.split("/").pop().replace(/\\.pdf$/,""),ps=P[stem];if(!ps)return;ev.preventDefault();
+ var li=a.closest(".vb-i"),so=li?li.querySelector("b"):null;cur=h;bd.textContent="Tải về";
+ var lb=a.textContent.trim();tt.textContent=(so?so.textContent:"")+(lb&&lb!=="Xem văn bản"?" · "+lb:"");
+ body.innerHTML=ps.map(function(f,i){return '<img loading="lazy" alt="Trang '+(i+1)+'" src=\"""" + VB_XEM + """/'+stem+'/'+f+'"><p class="vx-n">Trang '+(i+1)+'/'+ps.length+'</p>';}).join("");
+ vx.hidden=false;document.body.classList.add("vx-on");body.scrollTop=0;
 },true);})();
 </script>"""
 
@@ -973,11 +1030,11 @@ def render(groups, projects, t, hist, fetched):
         return gn0, left0, nw, left0 / max(nw, 1)
     for g in groups:
         gn0, left0, nw, per = wneed(g, monday)
-        g["w_left0"], g["w_n"], g["w_need"], g["w_in"] = left0, nw, per, g["gn"] - gn0
+        g["w_left0"], g["w_n"], g["w_need"], g["w_in"] = left0, nw, per, max(g["gn"] - gn0, 0)
         pm = monday - dt.timedelta(days=7)
         if g["giao"] <= pm + dt.timedelta(days=6):
             p0, pl, pn, pp = wneed(g, pm)
-            g["p_need"], g["p_in"] = pp, gn0 - p0
+            g["p_need"], g["p_in"] = pp, max(gn0 - p0, 0)
         else:
             g["p_need"], g["p_in"] = 0.0, 0.0
 
@@ -1167,7 +1224,8 @@ def render(groups, projects, t, hist, fetched):
                     f'<line x1="0" x2="{W}" y1="{Y(p["kh"]):.1f}" y2="{Y(p["kh"]):.1f}" class="sp-kh"/>{ticks}'
                     f'<path d="{path} V{Y(0):.1f} H0 Z" class="sp-a"/><path d="{path}" class="sp-l"/></svg>'
                     f'<span class="sp-n">Giải ngân lần đầu ngày {first:%d/%m/%Y}, gần nhất ngày {pts[-1][0]:%d/%m/%Y}; đường chấm là kế hoạch vốn {ty(p["kh"])}.</span></dd></div>')
-        vbs = [v for v in VAN_BAN if any(k in gmap[n]["nguon"] for n in p["nhoms"] for k in v["nguon"])]
+        vbs = [v for v in VAN_BAN if any(k in gmap[n]["nguon"] for n in p["nhoms"] for k in v["nguon"])
+               and (vb_co_tep(v) or os.environ.get("BAN_NHAP", "") == "1")]
         if vbs:
             vbs.sort(key=lambda v: v["ngay"])
             li = "".join(f'<a class="vb-ln{"" if vb_co_tep(v) else " vb-ln0"}" href="#vb-{v["id"]}">Số {e(v["so"])}</a>' for v in vbs)
@@ -1197,7 +1255,7 @@ def render(groups, projects, t, hist, fetched):
                           "kh": round(p["kh"]), "gn": round(p["gn"]), "tl": pct(p["tl"]), "chua": round(p.get("chua", 0) or 0), "du": round(p.get("du", 0) or 0),
                           "giao": f'{p["giao"]:%d/%m/%Y}', "due": f'{p["due"]:%d/%m/%Y}', "od": "" if p["chua_giao"] else pct(od), "pb": p["chua_giao"],
                           "note": p.get("note") or "",
-                          "parts": [{"ma": gmap[q["nhom"]]["ma"], "kh": round(q["kh"]), "gn": round(q["gn"])} for q in p["parts"]]})
+                          "parts": [{"ma": gmap[q["nhom"]]["ma"], "kh": round(q["kh"]), "gn": round(q["gn"]), "due": f'{q["due"]:%d/%m/%Y}'} for q in p["parts"]]})
         tiles.append(f'''<details class="tile tile-{b}{th}" id="{tid[id(p)]}" data-khoi="{p["khoi"]}" data-nhom="{e(" ".join(p["nhoms"]))}" data-xl="{e(p["xl"])}" data-cdt="{CDT_MA.get((thong_tin(p["du_an"]) or {}).get("cdt"), "")}">
   <summary>
     <span class="tile-top"><span class="tile-grp">{e(grp)}</span><span class="badge badge-{b}">{e(p["xl"])}</span></span>
@@ -1425,9 +1483,14 @@ def render(groups, projects, t, hist, fetched):
     n_vb_ok = sum(1 for v in VAN_BAN if vb_co_tep(v))
     checks.append((n_vb_ok == len(VAN_BAN), "Văn bản căn cứ đã có bản ký", f"{n_vb_ok}/{len(VAN_BAN)}", "Nghị quyết, quyết định giao kế hoạch vốn đính tại mục Văn bản."))
     n_pass = sum(1 for c in checks if c[0])
+    if os.environ.get("BAN_NHAP", "") != "1":
+        for c in checks:
+            if not c[0]:
+                print("Kiểm tra chưa đạt (không đăng):", c[1], c[2], file=sys.stderr)
+        checks = [c for c in checks if c[0]]
     kiem_tra = "".join(f'<div class="kt-c{" kt-bad" if not ok else ""}"><p class="kt-l">{e(lab)}</p><p class="kt-v">{e(val)}</p><p class="kt-n">{e(note)}</p></div>'
                        for ok, lab, val, note in checks)
-    kt_sum = f"{n_pass}/{len(checks)}"
+    kt_sum = f"{n_pass}/{len(checks)}" if os.environ.get("BAN_NHAP", "") == "1" else str(n_pass)
 
     # ---------- văn bản ----------
     vb_rows = []
@@ -1436,8 +1499,11 @@ def render(groups, projects, t, hist, fetched):
         for v in VAN_BAN:
             if any(k in g["nguon"] for k in v["nguon"]):
                 nmap_k.setdefault(v["id"], []).append(g["ma"])
+    nhap = os.environ.get("BAN_NHAP", "") == "1"
     for v in sorted(VAN_BAN, key=lambda v: (["nq", "qdt", "qdp"].index(v["loai"]), -v["ngay"].toordinal())):
         co = vb_co_tep(v)
+        if not co and not nhap:
+            continue
         btn = (f'<a class="vb-b" href="{VB_DIR}/{v["tep"]}" target="_blank" rel="noopener">Xem văn bản</a>'
                + "".join(f'<a class="vb-b vb-b2" href="{VB_DIR}/{f}" target="_blank" rel="noopener">{e(lb)}</a>' for lb, f in v["pl"] if (ROOT / VB_DIR / f).exists())) if co else '<span class="vb-x">Chưa đính bản ký</span>'
         tags = "".join(f'<span class="mtag">{e(m)}</span>' for m in sorted(set(nmap_k.get(v["id"], []))))
@@ -1445,6 +1511,8 @@ def render(groups, projects, t, hist, fetched):
                        f'<div class="vb-m"><span class="vb-t vb-{v["loai"]}">{e(VB_LOAI[v["loai"]])}</span><b>Số {e(v["so"])}</b> ngày {v["ngay"]:%d/%m/%Y}{tags}</div>'
                        + (f'<p class="vb-y">{e(v["ty"])}</p>' if v["ty"] else '<p class="vb-y vb-yx">Trích yếu cập nhật khi đính bản ký.</p>')+f'<div class="vb-f">{btn}</div></li>')
     n_vb, n_vb_tep = len(VAN_BAN), sum(1 for v in VAN_BAN if vb_co_tep(v))
+    vb_an = "" if (n_vb_tep or nhap) else '<style>.toc a[data-t="van-ban"],section[data-tab="van-ban"]{display:none!important}</style>'
+    vb_dem = f"{n_vb_tep}/{n_vb} văn bản đã có bản ký" if nhap else f"{n_vb_tep} văn bản"
     ban_nhap = os.environ.get("BAN_NHAP", "") == "1"
 
     hoi = {"upd": upd, "tg": pct(tg), "con_ngay": max(0, (DUE_2026 - today).days),
@@ -1457,8 +1525,9 @@ def render(groups, projects, t, hist, fetched):
 
     vals = dict(
         hoi_json=hoi_json,
+        vb_an=vb_an, vb_dem=vb_dem,
         ban_tin=ban_tin, ma_tran=ma_tran, kiem_tra=kiem_tra, kt_sum=kt_sum, vb_rows="\n".join(vb_rows), n_vb=n_vb, n_vb_tep=n_vb_tep,
-        nhap_bar=('<div class="nhap">BẢN NHÁP · chỉ để xem trước, chưa đưa lên trang chính thức</div>' + NHAP_JS) if ban_nhap else "",
+        nhap_bar=('<div class="nhap">BẢN NHÁP · chỉ để xem trước, chưa đưa lên trang chính thức</div>' + nhap_js()) if ban_nhap else "",
         upd=upd, take=e(take), site=SITE_URL, ogv=today.strftime("%Y%m%d"),
         og_desc=e(f"Đến {upd}: đã giải ngân {ty(gn_now)}, đạt {pct(rate)} kế hoạch vốn năm 2026; vốn cấp trên giao đạt {pct(blk['A']['tl'])}; tiến độ thời gian {pct(tg)}."),
         pattern=HEADER_PATTERN,
