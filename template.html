@@ -395,9 +395,224 @@ th{background:#3b2b22}
 tr.khoi td{background:#3a1b1b}
 }
 @media print{html,main{background:#fff}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.fbar,.fpanel,.filters,.seg{display:none!important}.pp{display:block!important}.tile{break-inside:avoid}details.fold{display:block}details.fold>*{display:block}details.fold>summary{display:none}h2{break-after:avoid}}
+
+/* bản nháp */
+.nhap{background:#b45309;color:#fff;text-align:center;font-size:13px;font-weight:700;padding:6px 12px;letter-spacing:.02em}
+/* bản tin điều hành */
+.bt{margin-top:var(--s6);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--surface)}
+.bt-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:var(--s5);align-items:center;padding:var(--s5) var(--s6);background:linear-gradient(110deg,#7a1513,var(--brand-red) 60%,#8f1d1b);color:#fff}
+.bt-k{margin:0;font-size:12px;font-weight:800;letter-spacing:.08em;opacity:.85}
+.bt-t{margin:2px 0 0;font-size:24px;line-height:30px;font-weight:800}
+.bt-d{margin:2px 0 0;font-size:13px;opacity:.85}
+.bt-m{border-left:1px solid rgba(255,255,255,.3);padding-left:var(--s5)}
+.bt-big{display:flex;align-items:baseline;gap:8px;margin:2px 0 6px;font-size:26px;line-height:32px;font-weight:800;font-variant-numeric:tabular-nums}
+.bt-big small{font-size:13px;font-weight:600;opacity:.85}.bt-big b{margin-left:auto;font-size:20px}
+.bt-bar{position:relative;display:block;height:10px;border-radius:9999px;background:rgba(255,255,255,.25)}
+.bt-bar i{display:block;height:100%;border-radius:9999px;background:#fff}
+.bt-bar em{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:var(--cover-gold);border-radius:2px}
+.bt-s{margin:6px 0 0;font-size:12px;opacity:.85}
+.bt-r{display:grid;gap:6px;justify-items:stretch;min-width:180px}
+.bt-pill{display:flex;justify-content:space-between;gap:12px;margin:0;padding:4px 12px;border-radius:9999px;background:rgba(0,0,0,.22);font-size:13px}
+.bt-pill b{font-variant-numeric:tabular-nums}
+.bt-btn{margin-top:4px;display:inline-block;text-align:center;padding:8px 14px;border-radius:9999px;background:#fff;color:var(--brand-red);font-weight:800;font-size:14px;text-decoration:none}
+.chain{padding:var(--s4) var(--s6) var(--s5)}
+.ch-heads,.ch-row{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr);column-gap:0}
+.ch-h{margin:0 0 8px;padding-bottom:4px;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--ink-muted);border-bottom:2px solid}
+.ch-0{border-color:var(--brand-brown)}.ch-1{border-color:var(--brand-green)}.ch-2{border-color:var(--brand-red)}
+.ch-heads .ch-h:not(:first-child){margin-left:22px}
+.ch-c{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s3)}
+.ch-l{margin:0;font-size:13px;color:var(--ink-muted)}
+.ch-v{margin:2px 0 8px;font-size:24px;line-height:30px;font-weight:800;color:var(--ink-strong);font-variant-numeric:tabular-nums}
+.ch-v small{margin-left:4px;font-size:12px;font-weight:600;color:var(--ink-muted)}
+.ch-n{margin:6px 0 0;font-size:12px;line-height:17px;color:var(--ink-muted)}
+.ch-ar{display:flex;align-items:center;justify-content:center;color:var(--line-strong);font-weight:700}
+.cbar{display:flex;height:6px;border-radius:9999px;overflow:hidden;background:var(--surface-sunken)}
+.cbar i{display:block;height:100%}
+.ca,.ch-leg .ca{background:#b8860b}.cb{background:var(--brand-brown)}.cn{background:var(--surface-sunken)}.cg{background:var(--brand-red)}
+.ch-leg{display:flex;flex-wrap:wrap;gap:4px 16px;margin:var(--s3) 0 0;font-size:12px;color:var(--ink-muted)}
+.ch-leg span{display:inline-flex;align-items:center;gap:6px}.ch-leg i{display:inline-block;width:14px;height:6px;border-radius:3px;border:1px solid var(--line)}
+.kt-chip{display:inline-flex;align-items:center;gap:8px;margin:0 var(--s6) var(--s4);font-size:13px;font-weight:700;color:var(--accent-green-text,#2e7d32);text-decoration:none}
+.kt-chip i{width:8px;height:8px;border-radius:50%;background:var(--brand-green)}
+@media (max-width:900px){.bt-band{grid-template-columns:minmax(0,1fr);padding:var(--s4)}.bt-m{border-left:0;padding-left:0}.bt-r{grid-template-columns:1fr 1fr;min-width:0}.bt-btn{grid-column:1/-1}
+.chain{padding:var(--s4)}.ch-heads{display:none}.ch-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s3)}.ch-ar{display:none}.kt-chip{margin:0 var(--s4) var(--s4)}}
+/* văn bản */
+.vb-bar{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin-bottom:var(--s4)}
+.seg-f{display:flex;flex-wrap:wrap;gap:6px}
+.vbf{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9999px;padding:6px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.vbf.on{background:var(--brand-red);border-color:var(--brand-red);color:#fff}
+#vb-q{flex:1;min-width:200px;border:1px solid var(--line);border-radius:9999px;padding:8px 14px;font:inherit;font-size:14px;background:var(--surface);color:var(--ink)}
+.vb-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3)}
+.vb-i{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s3) var(--s4);background:var(--surface);scroll-margin-top:90px}
+.vb-i:target{outline:3px solid var(--cover-gold)}
+.vb-0{background:var(--surface-muted)}
+.vb-m{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14px;color:var(--ink-strong)}
+.vb-t{font-size:11px;font-weight:800;padding:2px 8px;border-radius:4px;color:#fff}
+.vb-nq{background:var(--brand-red)}.vb-qdt{background:#8a6d1d}.vb-qdp{background:var(--brand-brown)}
+.vb-y{margin:6px 0 8px;font-size:14px;line-height:21px;color:var(--ink)}
+.vb-f{display:flex;flex-wrap:wrap;gap:8px}
+.vb-b{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:6px;background:var(--brand-red);color:#fff;font-size:13px;font-weight:700;text-decoration:none}
+.vb-b::before{content:"";width:12px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'%3E%3Cpath d='M1 0h7l4 4v10H1z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'%3E%3Cpath d='M1 0h7l4 4v10H1z'/%3E%3C/svg%3E") center/contain no-repeat}
+.vb-b2{background:var(--surface);color:var(--brand-red);border:1px solid var(--brand-red)}
+.vb-yx{font-style:italic;color:var(--ink-muted)}
+.vb-x{font-size:13px;color:var(--ink-muted);font-style:italic}
+a.vb-a{color:inherit;text-decoration:underline;text-decoration-color:var(--brand-red);text-underline-offset:2px}
+/* kiểm tra số liệu */
+.kt{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:var(--s3)}
+.kt-c{position:relative;border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s3) var(--s4) var(--s3) calc(var(--s4) + 6px);background:var(--surface)}
+.kt-c::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;border-radius:var(--r-md) 0 0 var(--r-md);background:var(--brand-green)}
+.kt-bad::before{background:#d97706}
+.kt-l{margin:0;font-size:13px;color:var(--ink-muted)}
+.kt-v{margin:2px 0;font-size:20px;font-weight:800;color:var(--ink-strong)}
+.kt-n{margin:0;font-size:12px;line-height:17px;color:var(--ink-muted)}
+@media print{.nhap,.bt,.vb-bar,#van-ban,#kiem-tra{display:none!important}}
+/* ===== bản nháp 12/2026: thẻ, đầu trang gọn, bản tin, ma trận, hồ sơ dự án, bảng dạng cây ===== */
+@media screen{body.tabbed:not(.printing) main [data-tab]:not(.act){display:none!important}}
+main [data-tab] h2,main [id]{scroll-margin-top:64px}
+main [data-tab]>h2:first-child{margin-top:0}
+main section[data-tab]{padding-top:var(--s6)}
+main section[data-tab]+section[data-tab]{padding-top:0}
+.toc .wrap{padding-left:0}
+.toc a.toc-home{position:sticky;left:0;z-index:2;padding-left:max(16px,calc((100vw - 1120px)/2));background:#fff;box-shadow:12px 0 12px -12px rgba(59,42,32,.45)}
+@media (min-width:1180px){.toc .wrap{padding-left:inherit}.toc a.toc-home{padding-left:12px;box-shadow:none}}
+.hero-in{gap:var(--s3);padding-top:var(--s4);padding-bottom:var(--s5)}
+.masthead{padding-bottom:var(--s3)}
+.hero h1{font-size:32px;line-height:40px}
+@media (max-width:640px){.hero h1{font-size:22px;line-height:28px}.hero-in{padding-bottom:var(--s4)}}
+.bt{margin-top:0}
+.bt-band{display:block;padding:var(--s5) var(--s6)}
+.bt-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-bottom:var(--s4)}
+.bt-time{margin:0;font-size:13px;opacity:.92}
+.bt-time i{display:inline-block;width:3px;height:12px;margin-right:6px;border-radius:2px;background:var(--cover-gold);vertical-align:-1px}
+.bt-time b{font-variant-numeric:tabular-nums}
+.bt-mts{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:var(--s4)}
+.bt-mt{display:block;padding:var(--s3) var(--s4) var(--s4);border-radius:var(--r-md);background:rgba(0,0,0,.18);color:#fff;text-decoration:none;transition:background .15s}
+.bt-mt:hover,.bt-mt:focus-visible{background:rgba(0,0,0,.3)}
+.mt-l{display:block;font-size:13px;font-weight:700;opacity:.92}
+.mt-v{display:block;margin:2px 0 10px;font-size:30px;line-height:36px;font-weight:800;font-variant-numeric:tabular-nums}
+.mt-all .mt-v{font-size:38px;line-height:44px}
+.mt-s{display:block;margin-top:8px;font-size:12px;opacity:.9;font-variant-numeric:tabular-nums}
+.bt-mt .bt-bar em{top:-5px;bottom:-5px}
+@media (max-width:760px){.bt-band{padding:var(--s4)}.bt-mts{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s3)}.mt-all{grid-column:1/-1}.mt-v{font-size:24px;line-height:30px}.mt-all .mt-v{font-size:32px;line-height:38px}}
+a.ch-go{color:inherit;text-decoration:none;border-color:rgba(176,30,28,.45);transition:background .15s}
+a.ch-go:hover{background:var(--surface-sunken)}
+a.ch-go .ch-n::after{content:" \203A";font-weight:800;color:var(--brand-red)}
+.nd{padding:var(--s4) var(--s6) var(--s5);border-top:1px solid var(--line)}
+.nd-k{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
+.nd .lead{padding:0 0 var(--s3);font-size:15px;line-height:25px;max-width:none}
+.nd .kt-chip{margin:0}
+@media (max-width:760px){.nd{padding:var(--s4)}.ch-row>.ch-c:last-child{grid-column:1/-1}.mh-meta small{display:none}}
+.h3{margin:var(--s6) 0 var(--s2);font-size:17px;line-height:24px;font-weight:800;color:var(--ink-strong)}
+.mxt{width:100%;border-collapse:separate;border-spacing:4px;font-size:13px}
+.mxt th{padding:6px 8px;text-align:left;font-size:12px;font-weight:700;color:var(--ink-muted)}
+.mxt thead th:not(:first-child){text-align:center}
+.mxt tbody th{min-width:220px;font-size:13px;font-weight:600;color:var(--ink-strong)}
+.mxt tbody th .src-no{margin-right:6px}
+.mxt th,.mxt thead th,.mxt tbody th{background:none!important;border:0!important;position:static}
+.mxt thead th{color:var(--ink-muted)!important;font-size:12px;text-transform:none;letter-spacing:0}
+.mxt tbody th{color:var(--ink-strong)!important}
+.mxt .mx-k th,.mxt .mx-t th{font-weight:800}
+.mxt .mx-k th{padding-top:14px}
+.mxt .mx-t th,.mxt .mx-t td{border-top:2px solid var(--line-strong,#ccc)}
+.mxt .mx{min-width:118px;padding:8px;border-radius:8px;text-align:center}
+.mxt .mx b{display:block;font-size:16px;line-height:20px;font-variant-numeric:tabular-nums}
+.mxt .mx small{display:block;font-size:11px;line-height:15px;opacity:.85;font-variant-numeric:tabular-nums}
+.mxt .mx-0{border:1px dashed var(--line);background:none}
+.badge-tot{background:var(--surface-sunken);color:var(--ink-strong)}
+.mxt td.drill{cursor:pointer}
+.mxt td.drill:hover,.mxt td.drill:focus-visible{outline:2px solid var(--brand-red);outline-offset:-2px}
+.tile-dl .hs dd{margin:0}
+.spark{display:block;width:100%;height:64px;margin:4px 0 2px}
+.sp-a{fill:rgba(46,158,71,.14)}
+.sp-l{fill:none;stroke:#2e9e47;stroke-width:2;vector-effect:non-scaling-stroke}
+.sp-kh{stroke:var(--ink-muted);stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}
+.sp-t{stroke:var(--line-strong,#bbb);stroke-width:1;vector-effect:non-scaling-stroke}
+.sp-n{display:block;font-size:12px;line-height:17px;color:var(--ink-muted)}
+.vb-lns{display:flex;flex-wrap:wrap;gap:6px}
+.vb-ln{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:9999px;font-size:12px;font-weight:700;color:var(--brand-red);text-decoration:none}
+.vb-ln:hover{background:var(--surface-sunken)}
+.vb-ln0{color:var(--ink-muted);font-weight:600}
+[data-tab="bang"] #bang>summary{display:none}
+[data-tab="bang"] #bang{margin-top:0}
+.tree-t{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 var(--s3)}
+.full tr.tg{cursor:pointer}
+.full tr.tg>td:first-child::before{content:"\25BE";display:inline-block;width:16px;color:var(--ink-muted)}
+.full tr.tg.col>td:first-child::before{content:"\25B8"}
+.notes>summary{cursor:pointer;font-weight:700;color:var(--ink-strong)}
+.notes[open]>summary{margin-bottom:var(--s3)}
+@media print{.full tr[hidden]{display:table-row!important}.full tr.tg>td:first-child::before{content:none}.tree-t{display:none!important}}
+@media screen and (prefers-color-scheme:dark){.toc a.toc-home{background:#12181b}.sp-a{fill:rgba(111,208,122,.16)}.sp-l{stroke:#6fd07a}}
+.ask-btn{position:sticky;right:0;flex:none;display:inline-flex;align-items:center;gap:6px;margin:0 0 0 auto;padding:7px 14px;border:1px solid var(--line);border-radius:9999px;background:#fff;font:inherit;font-size:13px;font-weight:700;color:var(--brand-red);cursor:pointer;box-shadow:-14px 0 12px -8px rgba(255,255,255,.95)}
+.ask-btn:hover{border-color:var(--brand-red)}
+.ask-btn svg,.ask-open svg,.ask-f svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+@media (max-width:640px){.ask-btn{padding:7px 10px}.ask-btn span{display:none}}
+.ask-open{display:flex;align-items:center;gap:10px;width:calc(100% - 2 * var(--s6));margin:var(--s4) var(--s6);padding:11px 16px;border:1px solid var(--line);border-radius:9999px;background:var(--surface-sunken);font:inherit;font-size:14px;color:var(--ink-muted);text-align:left;cursor:text}
+.ask-open span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ask-open:hover{border-color:var(--brand-red)}
+@media (max-width:760px){.ask-open{width:calc(100% - 2 * var(--s4));margin:var(--s3) var(--s4)}}
+.ask{position:fixed;inset:0;z-index:80;display:flex;justify-content:center;align-items:flex-start;padding:7vh 14px 14px;background:rgba(20,14,10,.5)}
+.ask[hidden]{display:none}
+body.ask-on{overflow:hidden}
+.ask-box{display:flex;flex-direction:column;width:min(780px,100%);max-height:86vh;overflow:hidden;border-radius:16px;background:var(--surface,#fff);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.ask-hd{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 4px}
+.ask-hd p{margin:0;font-size:15px;font-weight:800;color:var(--ink-strong)}
+.ask-x{border:0;background:none;font-size:26px;line-height:1;color:var(--ink-muted);cursor:pointer}
+.ask-f{display:flex;gap:8px;padding:6px 18px}
+.ask-f input{flex:1;min-width:0;padding:11px 16px;border:1.5px solid var(--line-strong,#ccc);border-radius:9999px;background:var(--surface,#fff);font:inherit;font-size:15px;color:var(--ink-strong)}
+.ask-f input:focus{outline:none;border-color:var(--brand-red)}
+.ask-f button{display:grid;place-items:center;width:44px;border:0;border-radius:9999px;background:var(--brand-red);color:#fff;cursor:pointer}
+.ask-sg{display:flex;flex-wrap:wrap;gap:6px;padding:6px 18px 6px}
+.ask-sg button{padding:5px 12px;border:1px solid var(--line);border-radius:9999px;background:none;font:inherit;font-size:12px;font-weight:600;color:var(--ink);cursor:pointer}
+.ask-sg button:hover{border-color:var(--brand-red);color:var(--brand-red)}
+.ask-r{overflow:auto;padding:4px 18px 12px;font-size:14px;line-height:22px;color:var(--ink)}
+.ask-r:empty{display:none}
+.ask-ft{margin:0;padding:8px 18px 12px;border-top:1px solid var(--line);font-size:11.5px;line-height:16px;color:var(--ink-muted)}
+.ar-a{margin:8px 0 6px;font-size:15px;line-height:24px;color:var(--ink-strong)}
+.ar-s{margin:0 0 10px;font-size:13px;line-height:20px;color:var(--ink-muted)}
+.ar-c{margin:0 0 10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+.ar-g{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;font-size:12px;font-weight:700;color:var(--ink-muted)}
+.ar-n{margin:4px 0;font-weight:700;color:var(--ink-strong)}
+.ar-v{margin:0 0 6px}.ar-v b{margin-right:6px;font-size:20px;color:var(--ink-strong)}
+.ar-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 16px;margin:0;padding:0;list-style:none;font-size:13px}
+.ar-l .w{grid-column:1/-1}
+.ar-note{margin:8px 0 0;font-size:13px;line-height:20px;color:var(--ink-muted)}
+.ar-go{margin-top:8px;padding:5px 12px;border:1px solid var(--brand-red);border-radius:9999px;background:none;font:inherit;font-size:12px;font-weight:700;color:var(--brand-red);cursor:pointer}
+.ar-go:hover{background:var(--brand-red);color:#fff}
+.ar-w{overflow-x:auto}
+.ar-t{width:100%;border-collapse:collapse;font-size:13px}
+.ar-t th,.ar-t td{padding:6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ar-t th{position:static;background:none!important;color:var(--ink-muted)!important;font-size:12px;font-weight:700}
+.ar-t .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ar-t tfoot td{font-weight:800;color:var(--ink-strong)}
+.ar-t td button{padding:0;border:0;background:none;font:inherit;font-weight:600;color:var(--ink-strong);text-align:left;cursor:pointer}
+.ar-t td button:hover{color:var(--brand-red);text-decoration:underline}
+.ar-t small{display:block;font-size:11.5px;color:var(--ink-muted)}
+@media print{.ask,.ask-btn,.ask-open{display:none!important}}
+@media screen and (prefers-color-scheme:dark){.ask-btn{background:#12181b;box-shadow:-14px 0 12px -8px rgba(18,24,27,.95)}}
+/* bản tin điều hành: nền sáng, đồng bộ màu với chuỗi vốn (xanh: tổng, vàng đồng: khối A, nâu: khối B) */
+.bt{background:linear-gradient(180deg,var(--surface-muted),var(--surface) 340px)}
+.bt-band{background:none;padding-top:var(--s2);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:none}
+.bt-band .bt-k{position:relative;padding-left:12px;color:var(--brand-red);opacity:1}
+.bt-band .bt-k::before{content:"";position:absolute;left:0;top:1px;bottom:1px;width:4px;border-radius:2px;background:var(--brand-red)}
+.bt-time{color:var(--ink-muted);opacity:1}.bt-time b{color:var(--ink-strong)}
+.bt-time i,.bt-mt .bt-bar em{background:#e0533f}
+.bt-mt{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);color:var(--ink);box-shadow:0 1px 2px rgba(59,42,32,.05)}
+.bt-mt::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--mt,#2e9e47)}
+.bt-mt:hover,.bt-mt:focus-visible{background:var(--surface);border-color:var(--mt,#2e9e47);box-shadow:0 4px 14px rgba(59,42,32,.1)}
+.mt-all{--mt:#2e9e47}.mt-a{--mt:#b8860b}.mt-b{--mt:var(--brand-brown)}
+.bt-mt .mt-l{color:var(--ink-muted);opacity:1}
+.bt-mt .mt-v{color:var(--mt)}
+.bt-mt .mt-s{color:var(--ink-muted);opacity:1}
+.bt-mt .bt-bar{background:var(--surface-sunken)}
+.bt-mt .bt-bar i{background:var(--mt)}
+.bt-mt::after{content:"\203A";position:absolute;right:14px;top:12px;font-size:18px;font-weight:800;color:var(--line-strong)}
+.bt-mt:hover::after{color:var(--mt)}
+@media screen and (prefers-color-scheme:dark){.mt-all{--mt:#4cc35d}.mt-a{--mt:#d8a933}.mt-b{--mt:#d39a6a}}
+@media (max-width:640px){.ask{padding:4vh 8px 8px}.ask-sg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ask-sg::-webkit-scrollbar{display:none}.ask-sg button{flex:none}
+.ar-t th:nth-child(5),.ar-t td:nth-child(5){display:none}.ar-t td:first-child{min-width:150px}.ar-t th,.ar-t td{padding:6px 4px}}
 </style>
 </head>
 <body>
+%%nhap_bar%%
 <header class="hero" id="top">
   %%pattern%%
   <div class="wrap hero-in">
@@ -412,38 +627,38 @@ tr.khoi td{background:#3a1b1b}
       <p class="mh-meta"><span><span class="live"></span>Theo dõi công khai</span><small>Cập nhật tự động hằng ngày</small></p>
     </div>
     <div class="hero-main">
-      <h1>Tình hình giải ngân<br>vốn đầu tư năm 2026</h1>
+      <h1>Tình hình giải ngân vốn đầu tư năm 2026</h1>
       <p class="upd">Số liệu cập nhật đến ngày <b>%%upd%%</b></p>
-      <div class="rings glass">
-        %%ring1%%
-        %%ring_a%%
-        %%ring_b%%
-        %%ring2%%
-      </div>
-      <p class="rings-note"><i></i>Vạch đỏ trên mỗi vòng là tiến độ thời gian đến hôm nay (%%tg_pct%%); vòng tỷ lệ càng cách xa vạch đỏ thì giải ngân càng chậm so với thời gian.</p>
+
     </div>
   </div>
   <div class="rule" role="presentation"></div>
 </header>
-<nav class="toc" aria-label="Mục lục trang">
-  <div class="wrap">
-    <a href="#top" class="toc-home"><img src="emblem.webp" alt="" width="22" height="23">Tổng quan</a>
-    <a href="#cap-giao">Cấp giao vốn</a>
-    <a href="#luy-ke">Theo kỳ</a>
-    <a href="#dien-bien">Diễn biến</a>
-    <a href="#moi-ngay">Mỗi tuần cần</a>
-    <a href="#theo-nguon">Nguồn vốn</a>
-    <a href="#chu-dau-tu">Chủ đầu tư</a>
-    <a href="#du-an">Dự án</a>
-    <a href="#bang" data-open="1">Bảng chi tiết</a>
+<nav class="toc" aria-label="Các mục của trang">
+  <div class="wrap" role="tablist">
+    <a href="#tong-quan" class="toc-home" data-t="tong-quan"><img src="emblem.webp" alt="" width="22" height="23">Tổng quan</a>
+    <a href="#luy-ke" data-t="luy-ke">Theo kỳ</a>
+    <a href="#dien-bien" data-t="dien-bien">Diễn biến</a>
+    <a href="#moi-ngay" data-t="moi-ngay">Mỗi tuần cần</a>
+    <a href="#cap-giao" data-t="theo-nguon">Nguồn vốn</a>
+    <a href="#chu-dau-tu" data-t="chu-dau-tu">Chủ đầu tư</a>
+    <a href="#du-an" data-t="du-an">Dự án</a>
+    <a href="#bang-h" data-t="bang">Bảng chi tiết</a>
+    <a href="#van-ban" data-t="van-ban">Văn bản</a>
+    <a href="#kiem-tra" data-t="kiem-tra">Kiểm tra số liệu</a>
+    <button type="button" class="ask-btn" aria-haspopup="dialog" aria-controls="ask" title="Hỏi nhanh về số liệu (phím /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Hỏi nhanh</span></button>
   </div>
 </nav>
 
 <main>
 <div class="wrap">
-  <p class="lead">%%take%%</p>
+  <section class="bt" id="tong-quan" data-tab="tong-quan" aria-label="Tổng quan">
+    <button type="button" class="ask-open" aria-haspopup="dialog" aria-controls="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Hỏi nhanh: tiến độ dự án Cao Đạt, vốn tỉnh giao chậm tiến độ, tuần này cần giải ngân bao nhiêu...</span></button>
+    %%ban_tin%%
+    <div class="nd"><p class="nd-k">Nhận định</p><p class="lead">%%take%%</p><a class="kt-chip" href="#kiem-tra"><i></i>Kiểm tra số liệu: %%kt_sum%% đạt</a></div>
+  </section>
 
-  <section aria-labelledby="cap-giao">
+  <section data-tab="theo-nguon" aria-labelledby="cap-giao">
     <h2 id="cap-giao">Theo cấp giao vốn</h2>
     <p class="sub">Kế hoạch năm 2026 gồm nhiều nguồn, giao ở nhiều thời điểm, nên tách theo cấp giao vốn. Khối A là vốn cấp trên giao, tính vào KPI và phải giải ngân hết trong năm 2026. Khối B là ngân sách phường, tính theo các nghị quyết HĐND phường đã phân bổ chi tiết cho dự án, tách phần giao trước và bổ sung sau ngày %%b_cut%%; phần HĐND đã phân bổ nhưng UBND phường chưa giao chi tiết vẫn tính vào kế hoạch, được đánh dấu "Chờ UBND giao chi tiết".</p>
     <div class="kpis kpis-3">
@@ -451,7 +666,7 @@ tr.khoi td{background:#3a1b1b}
     </div>
   </section>
 
-  <section aria-labelledby="luy-ke">
+  <section data-tab="luy-ke" aria-labelledby="luy-ke">
     <h2 id="luy-ke">Giải ngân theo kỳ</h2>
     <p class="sub">Số giải ngân trong tuần, tháng, quý hiện tại và lũy kế từ đầu năm. Tỷ lệ lũy kế tính trên tổng kế hoạch vốn %%k_kh%% (trong đó %%k_chua%% chờ UBND giao chi tiết).</p>
     <div class="kpis">
@@ -470,7 +685,7 @@ tr.khoi td{background:#3a1b1b}
     </div>
   </section>
 
-  <section aria-labelledby="dien-bien">
+  <section data-tab="dien-bien" aria-labelledby="dien-bien">
     <h2 id="dien-bien">Diễn biến lũy kế</h2>
     <p class="sub">Đường xanh là số đã giải ngân cộng dồn theo ngày. Đường vàng là mức cần đạt nếu giải ngân đều theo thời gian. Đường đỏ chấm là quãng còn lại phải đi để hết kế hoạch đúng hạn 31/01/2027. Biểu đồ tính trên %%kh_ref%% kế hoạch vốn có hạn giải ngân đến 31/01/2027; vốn HĐND phường bổ sung sau ngày %%b_cut%% có hạn đến 31/12/2027 nên không đưa vào.</p>
     <div class="card">
@@ -479,7 +694,7 @@ tr.khoi td{background:#3a1b1b}
     </div>
   </section>
 
-  <section aria-labelledby="moi-ngay">
+  <section data-tab="moi-ngay" aria-labelledby="moi-ngay">
     <h2 id="moi-ngay">Mỗi tuần cần giải ngân</h2>
     <p class="sub">Tuần tính từ thứ Hai đến hết Chủ nhật. Mức cần của tuần được chốt từ đầu tuần: số vốn còn lại của từng nguồn (đến hết Chủ nhật tuần trước) chia cho số tuần còn đến hạn giải ngân của nguồn đó (quy đổi theo ngày làm việc, chưa trừ ngày lễ), nên có thể so sánh với số đã giải ngân trong tuần.</p>
     <div class="need">
@@ -492,7 +707,7 @@ tr.khoi td{background:#3a1b1b}
     </div>
   </section>
 
-  <section aria-labelledby="theo-nguon">
+  <section data-tab="theo-nguon" aria-labelledby="theo-nguon">
     <h2 id="theo-nguon">Theo nguồn vốn</h2>
     <details class="leg"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Chú giải màu thanh và vạch tiến độ</summary>
       <div class="blegend"><span><i class="fill-ok"></i>Đạt tiến độ</span><span><i class="fill-warn"></i>Chậm tiến độ</span><span><i class="fill-late"></i>Cấp bách (vốn cấp trên giao chưa đủ %%urgent_days%% ngày)</span><span><i class="fill-new"></i>Mới giao chi tiết (vốn HĐND phường, UBND phường giao chưa đủ %%urgent_days%% ngày)</span><span><i class="fill-neutral"></i>Chờ UBND giao chi tiết</span><span><i class="fill-done"></i>Đã quyết toán (vốn dư đã đề nghị điều chỉnh giảm)</span><span><em></em>Tiến độ thời gian tính từ ngày giao vốn đến hạn</span></div>
@@ -502,15 +717,18 @@ tr.khoi td{background:#3a1b1b}
     </div>
   </section>
 
-  <section aria-labelledby="chu-dau-tu">
+  <section data-tab="chu-dau-tu" aria-labelledby="chu-dau-tu">
     <h2 id="chu-dau-tu">Theo chủ đầu tư</h2>
     <p class="sub">Tổng hợp kế hoạch vốn và giải ngân của %%n_cdt%% chủ đầu tư; bấm vào từng chủ đầu tư để xem các dự án.</p>
     <div class="sources">
 %%cdt_cards%%
     </div>
+    <h3 class="h3">Nguồn vốn theo chủ đầu tư</h3>
+    <p class="sub">Mỗi ô là tỷ lệ giải ngân và số đã giải ngân trên kế hoạch vốn (tỷ đồng) của một chủ đầu tư trong một nguồn vốn; màu ô theo đánh giá tiến độ như ở mục Nguồn vốn. Bấm vào ô để xem các dự án.</p>
+    %%ma_tran%%
   </section>
 
-  <section class="tbl" aria-labelledby="du-an">
+  <section data-tab="du-an" aria-labelledby="du-an">
     <h2 id="du-an">Theo dự án</h2>
     <p class="sub">Bấm vào từng thẻ để xem số chi tiết. Có %%cnt_dat%% dự án đạt tiến độ, %%cnt_cham%% chậm tiến độ, %%cnt_cb%% cấp bách, %%cnt_new%% mới giao chi tiết, %%cnt_qt%% đã quyết toán và %%cnt_chua%% dự án chờ UBND giao chi tiết kế hoạch vốn.</p>
     <div class="fbar">
@@ -528,8 +746,14 @@ tr.khoi td{background:#3a1b1b}
     <div class="tiles">
 %%tiles%%
     </div>
-    <details class="more fold" id="bang">
+  </section>
+
+  <section class="tbl" data-tab="bang" aria-labelledby="bang-h">
+    <h2 id="bang-h">Bảng chi tiết</h2>
+    <p class="sub">Bảng xếp theo cấp giao vốn, nguồn vốn và dự án. Bấm vào dòng cấp giao vốn hoặc nguồn vốn để thu gọn, mở rộng các dòng bên dưới.</p>
+    <details class="more fold" id="bang" open>
       <summary><span class="f-c">Xem bảng chi tiết toàn bộ dự án</span><span class="f-o">Thu gọn bảng</span></summary>
+      <div class="tree-t" role="toolbar" aria-label="Thu gọn bảng"><button type="button" class="tool" data-tree="nguon">Chỉ hiện dòng nguồn vốn</button><button type="button" class="tool" data-tree="all">Mở rộng tất cả</button></div>
       <div class="tools" role="toolbar" aria-label="Công cụ bảng chi tiết">
         <button type="button" class="tool" data-act="print-table"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6h-3M7 14h10v7H7z"/></svg>In bảng chi tiết</button>
         <button type="button" class="tool" data-act="print-page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"/></svg>In toàn trang</button>
@@ -559,17 +783,43 @@ tr.khoi td{background:#3a1b1b}
     </details>
   </section>
 
-  <section class="notes" aria-label="Ghi chú">
-    <p>Đánh giá: so tỷ lệ giải ngân với tiến độ thời gian riêng của từng nguồn, dự án, tính từ ngày giao vốn đến hạn giải ngân. Bằng hoặc cao hơn là đạt tiến độ; thấp hơn là chậm tiến độ. Vốn cấp trên giao chưa đủ %%urgent_days%% ngày kể từ ngày giao mà chưa giải ngân hết được xếp cấp bách (mới giao, không đánh giá chậm, nhưng phải giải ngân hết trong năm 2026). Vốn ngân sách phường tính theo các nghị quyết HĐND phường đã phân bổ chi tiết cho dự án; phần UBND phường chưa giao chi tiết vẫn tính vào kế hoạch và tỷ lệ, được đánh dấu chờ UBND giao chi tiết; phần UBND phường đã giao chi tiết (như vốn chuẩn bị đầu tư) được đánh giá trên số đã giao, trong %%urgent_days%% ngày đầu ghi là mới giao chi tiết. Dự án đã phê duyệt quyết toán được đánh dấu đã quyết toán; số vốn dư sau quyết toán mà UBND phường đã đề nghị cấp có thẩm quyền điều chỉnh giảm vẫn giữ trong kế hoạch vốn cho đến khi có quyết định điều chỉnh, nhưng không tính vào số vốn còn phải giải ngân và mức cần giải ngân mỗi ngày. Hạn giải ngân: vốn năm 2025 kéo dài đến 31/12/2026; kế hoạch năm 2026 đến 31/01/2027; vốn bổ sung theo Nghị quyết số 27/NQ-HĐND và số 31/NQ-HĐND đến 31/12/2027 (khoản 1 Điều 72 Luật Đầu tư công số 58/2024/QH15).</p>
-    <p>Số giải ngân theo kỳ: đến ngày 14/11/2026 tính theo ngày hoàn thành thanh toán; từ ngày 15/11/2026 tính theo ngày số liệu được cập nhật trên bảng theo dõi. Tỷ lệ lũy kế tính trên tổng kế hoạch vốn hiện hành. Danh mục 10 dự án bổ sung theo Biểu 02 kèm theo Nghị quyết số 27/NQ-HĐND ngày 06/10/2026; 06 dự án phân bổ vốn ngân sách phường và kế hoạch vốn năm 2026 của 02 dự án nhà văn hóa cộng đồng theo Biểu 02 kèm theo Nghị quyết số 31/NQ-HĐND ngày 10/11/2026 của HĐND phường.</p>
-    <p>Vốn chuyển đổi số và chương trình mục tiêu quốc gia chỉ gồm các dự án đầu tư; các khoản chi thường xuyên không đưa vào trang này. Tổng mức đầu tư, chủ đầu tư theo quyết định phê duyệt dự án, quyết định chủ trương đầu tư hoặc quyết định phê duyệt quyết toán của UBND phường.</p>
+  <section data-tab="van-ban" aria-labelledby="van-ban">
+    <h2 id="van-ban">Văn bản</h2>
+    <p class="sub">Nghị quyết của HĐND phường và quyết định giao kế hoạch vốn làm căn cứ cho số liệu trên trang (%%n_vb_tep%%/%%n_vb%% văn bản đã có bản ký). Bấm số văn bản ở mục Theo nguồn vốn để chuyển tới văn bản tương ứng.</p>
+    <div class="vb-bar"><div class="seg-f" role="group" aria-label="Lọc loại văn bản"><button type="button" class="vbf on" data-l="">Tất cả</button><button type="button" class="vbf" data-l="nq">Nghị quyết HĐND phường</button><button type="button" class="vbf" data-l="qdt">Quyết định UBND tỉnh</button><button type="button" class="vbf" data-l="qdp">Quyết định UBND phường</button></div><input type="search" id="vb-q" placeholder="Tìm số, trích yếu..." aria-label="Tìm văn bản"></div>
+    <ul class="vb-list">
+%%vb_rows%%
+    </ul>
   </section>
+
+  <section data-tab="kiem-tra" aria-labelledby="kiem-tra">
+    <h2 id="kiem-tra">Kiểm tra số liệu</h2>
+    <p class="sub">Mỗi lần cập nhật, trang tự đối chiếu số liệu trước khi đăng. Kết quả lần cập nhật này: %%kt_sum%% nội dung đạt.</p>
+    <div class="kt">%%kiem_tra%%</div>
+  </section>
+
+  <details class="notes fold" aria-label="Ghi chú">
+    <summary><span class="f-c">Cách tính và ghi chú</span><span class="f-o">Thu gọn ghi chú</span></summary>
+    <p>Đánh giá: so tỷ lệ giải ngân với tiến độ thời gian riêng của từng nguồn, dự án, tính từ ngày giao vốn đến hạn giải ngân. Bằng hoặc cao hơn là đạt tiến độ; thấp hơn là chậm tiến độ. Vốn cấp trên giao chưa đủ %%urgent_days%% ngày kể từ ngày giao mà chưa giải ngân hết được xếp cấp bách (mới giao, không đánh giá chậm, nhưng phải giải ngân hết trong năm 2026). Vốn ngân sách phường tính theo các nghị quyết HĐND phường đã phân bổ chi tiết cho dự án; phần UBND phường chưa giao chi tiết vẫn tính vào kế hoạch và tỷ lệ, được đánh dấu chờ UBND giao chi tiết; phần UBND phường đã giao chi tiết (như vốn chuẩn bị đầu tư) được đánh giá trên số đã giao, trong %%urgent_days%% ngày đầu ghi là mới giao chi tiết. Dự án đã phê duyệt quyết toán được đánh dấu đã quyết toán; số vốn dư sau quyết toán mà UBND phường đã đề nghị cấp có thẩm quyền điều chỉnh giảm vẫn giữ trong kế hoạch vốn cho đến khi có quyết định điều chỉnh, nhưng không tính vào số vốn còn phải giải ngân và mức cần giải ngân mỗi ngày. Hạn giải ngân: vốn năm 2025 kéo dài đến 31/12/2026; kế hoạch năm 2026 đến 31/01/2027; vốn bổ sung theo Nghị quyết số 27/NQ-HĐND và số 31/NQ-HĐND đến 31/12/2027 (khoản 1 Điều 72 Luật Đầu tư công số 58/2024/QH15).</p>
+    <p>Số giải ngân theo kỳ: đến ngày 30/11/2026 tính theo ngày hoàn thành thanh toán; từ ngày 01/12/2026 tính theo ngày số liệu được cập nhật trên bảng theo dõi. Tỷ lệ lũy kế tính trên tổng kế hoạch vốn hiện hành. Danh mục 10 dự án bổ sung theo Biểu 02 kèm theo Nghị quyết số 27/NQ-HĐND ngày 06/10/2026; 06 dự án phân bổ vốn ngân sách phường và kế hoạch vốn năm 2026 của 02 dự án nhà văn hóa cộng đồng theo Biểu 02 kèm theo Nghị quyết số 31/NQ-HĐND ngày 10/11/2026 của HĐND phường.</p>
+    <p>Vốn chuyển đổi số và chương trình mục tiêu quốc gia chỉ gồm các dự án đầu tư; các khoản chi thường xuyên không đưa vào trang này. Tổng mức đầu tư, chủ đầu tư theo quyết định phê duyệt dự án, quyết định chủ trương đầu tư hoặc quyết định phê duyệt quyết toán của UBND phường.</p>
+  </details>
 </div>
 </main>
 <div class="rule" role="presentation"></div>
 <footer><div class="wrap"><span>UBND PHƯỜNG TÂN LẬP</span><span class="slogan">XANH - SINH THÁI - THÔNG MINH - BẢN SẮC</span></div></footer>
 
 <button type="button" class="totop" aria-label="Về đầu trang">&#8593;</button>
+<div class="ask" id="ask" role="dialog" aria-modal="true" aria-labelledby="ask-t" hidden>
+  <div class="ask-box">
+    <div class="ask-hd"><p id="ask-t">Hỏi nhanh về số liệu giải ngân</p><button type="button" class="ask-x" aria-label="Đóng">&#215;</button></div>
+    <form class="ask-f" role="search"><input type="search" id="ask-q" autocomplete="off" placeholder="Ví dụ: tiến độ dự án Cao Đạt; vốn tỉnh giao chậm tiến độ" aria-label="Câu hỏi"><button type="submit" aria-label="Tìm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></form>
+    <div class="ask-sg" aria-label="Câu hỏi gợi ý"></div>
+    <div class="ask-r" aria-live="polite"></div>
+    <p class="ask-ft">Trả lời tự động từ số liệu trên trang (đến %%upd%%), không dùng trí tuệ nhân tạo. Tìm theo tên dự án, nguồn vốn (vốn tỉnh giao, kéo dài, chuyển đổi số, NQ 27...), chủ đầu tư, đánh giá (chậm tiến độ, cấp bách...).</p>
+  </div>
+</div>
+<script type="application/json" id="hoi-data">%%hoi_json%%</script>
 <script>
 (function(){
   var f={khoi:"",nhom:"",xl:"",cdt:""},tiles=[].slice.call(document.querySelectorAll(".tile")),cnt=document.querySelector(".count");
@@ -583,20 +833,31 @@ tr.khoi td{background:#3a1b1b}
   if(fbtn)fbtn.addEventListener("click",function(){var o=fpanel.hidden;fpanel.hidden=!o;fbtn.setAttribute("aria-expanded",String(o));});
   var fcl=document.querySelector(".fclear");if(fcl)fcl.addEventListener("click",function(){f={khoi:"",nhom:"",xl:"",cdt:""};sync();apply();});
   apply();
-  function to(id){var el=document.getElementById(id);if(el)el.scrollIntoView({block:"start"});}
-  function go(o){f={khoi:o.khoi||"",nhom:o.nhom||"",xl:o.xl||"",cdt:o.cdt||""};sync();apply();to("du-an");}
+  function go(o){f={khoi:o.khoi||"",nhom:o.nhom||"",xl:o.xl||"",cdt:o.cdt||""};sync();apply();goto("du-an",{top:1});}
+  var tlinks=[].slice.call(document.querySelectorAll(".toc a[data-t]")),tbar=document.querySelector(".toc .wrap"),hero=document.querySelector(".hero");
+  var panes=[].slice.call(document.querySelectorAll("main [data-tab]"));
+  function tabOf(el){var s=el&&el.closest?el.closest("[data-tab]"):null;return s?s.getAttribute("data-tab"):null;}
+  function navTop(){return hero?hero.offsetTop+hero.offsetHeight:0;}
+  function show(t){document.body.classList.add("tabbed");
+    panes.forEach(function(p){p.classList.toggle("act",p.getAttribute("data-tab")===t);});
+    tlinks.forEach(function(a){var on=a.getAttribute("data-t")===t;a.classList.toggle("on",on);a.setAttribute("aria-selected",on?"true":"false");
+      if(on&&tbar&&!a.classList.contains("toc-home")){var hm=tbar.querySelector(".toc-home"),hw=hm?hm.offsetWidth:0,L=a.offsetLeft-hw-16,R=a.offsetLeft+a.offsetWidth-tbar.clientWidth+16;
+        if(tbar.scrollLeft>L)tbar.scrollTo({left:Math.max(0,L),behavior:"smooth"});else if(tbar.scrollLeft<R)tbar.scrollTo({left:R,behavior:"smooth"});}});
+    if(t==="bang"){var d=document.getElementById("bang");if(d)d.open=true;}}
+  function goto(id,o){o=o||{};var el=document.getElementById(id);if(!el)return false;var t=tabOf(el);if(!t)return false;show(t);
+    var pane=el.closest("[data-tab]"),head=el===pane||el===pane.querySelector("h2");
+    if(head){var y=navTop();if(!o.load&&(window.scrollY>y||o.top))window.scrollTo({top:y});}
+    else{if(el.tagName==="DETAILS")el.open=true;el.scrollIntoView({block:o.center?"center":"start"});}
+    if(!o.nohash){try{history.replaceState(null,"","#"+id);}catch(x){}}
+    return true;}
+  window.__goto=goto;window.__go=function(o){go(o);};
+  window.__tile=function(id){f={khoi:"",nhom:"",xl:"",cdt:""};sync();apply();goto(id,{center:1});};
   function drill(el,fn,label){if(!el)return;el.classList.add("drill");el.setAttribute("tabindex","0");el.setAttribute("role","link");if(label)el.setAttribute("title",label);
     el.addEventListener("click",function(e){if(e.target.closest("a,button:not(.go)"))return;fn();});
     el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();fn();}});}
   function addGo(el,text){var b=document.createElement("button");b.type="button";b.className="go";b.tabIndex=-1;b.textContent=text+" \u203A";el.appendChild(b);}
   var nhomOf={};document.querySelectorAll('.fpanel select[data-f="nhom"] option').forEach(function(c){var m=(c.textContent||"").match(/^([AB]\d+)\./);if(m)nhomOf[m[1]]=c.value;});
   function nTiles(o){return tiles.filter(function(t){return(!o.khoi||t.dataset.khoi===o.khoi)&&(!o.nhom||(" "+t.dataset.nhom+" ").indexOf(" "+o.nhom+" ")>=0)&&(!o.cdt||t.dataset.cdt===o.cdt);}).length;}
-  // vòng tròn đầu trang
-  var rings=document.querySelectorAll(".rings .ring");
-  drill(rings[0],function(){to("cap-giao");},"Xem theo cấp giao vốn");
-  drill(rings[1],function(){go({khoi:"A"});},"Xem các dự án vốn cấp trên giao");
-  drill(rings[2],function(){go({khoi:"B"});},"Xem các dự án vốn HĐND phường giao");
-  drill(rings[3],function(){to("dien-bien");},"Xem diễn biến lũy kế");
   // thẻ theo cấp giao vốn
   var kc=document.querySelectorAll(".kpis-3 > .kpi"),ko=[{},{khoi:"A"},{khoi:"B"}];
   [].forEach.call(kc,function(k,i){var o=ko[i]||{};addGo(k,"Xem "+nTiles(o)+" dự án");drill(k,function(){go(o);});});
@@ -606,7 +867,8 @@ tr.khoi td{background:#3a1b1b}
   document.querySelectorAll(".cdt-card").forEach(function(s){var v=s.dataset.cdt;if(!v)return;addGo(s,"Xem "+nTiles({cdt:v})+" thẻ dự án");drill(s,function(){go({cdt:v});});});
   // bảng mỗi ngày cần giải ngân
   document.querySelectorAll("#moi-ngay tbody tr").forEach(function(r){var b=r.querySelector("td b"),m=b&&b.textContent.match(/^([AB]\d+)/),v=m&&nhomOf[m[1]];if(v)drill(r,function(){go({nhom:v});},"Xem các dự án của nguồn "+m[1]);});
-  // mục lục: mở bảng chi tiết, đánh dấu mục đang xem
+  // ma trận nguồn vốn × chủ đầu tư
+  document.querySelectorAll(".mxt td[data-nhom],.mxt td[data-cdt]").forEach(function(td){drill(td,function(){go({nhom:td.getAttribute("data-nhom")||"",cdt:td.getAttribute("data-cdt")||""});},"Xem các dự án");});
   /* chân trang bản in: thời điểm in và thông tin biểu */
   var pg=document.createElement("style");document.head.appendChild(pg);
   function pad(n){return (n<10?"0":"")+n;}
@@ -748,19 +1010,127 @@ tr.khoi td{background:#3a1b1b}
     var cdl=0;cd.forEach(function(x){cdl+=x.length;});
     var end=new Uint8Array([].concat([0x50,0x4b,5,6],u16(0),u16(0),u16(files.length),u16(files.length),u32(cdl),u32(off),u16(0)));
     return new Blob(parts.concat(cd,[end]),{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});}
-  var links=[].slice.call(document.querySelectorAll(".toc a"));
-  links.forEach(function(a){if(a.dataset.open)a.addEventListener("click",function(){var d=document.getElementById("bang");if(d)d.open=true;});});
-  var secs=links.map(function(a){return document.getElementById(a.getAttribute("href").slice(1));});
-  var top=document.querySelector(".totop"),bar=document.querySelector(".toc .wrap");
-  function spy(){var y=window.scrollY+90,cur=0;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top+window.scrollY<=y)cur=i;});
-    links.forEach(function(a,i){var on=i===cur;if(on&&!a.classList.contains("on")&&bar)bar.scrollTo({left:a.offsetLeft-bar.clientWidth/2+a.clientWidth/2,behavior:"smooth"});a.classList.toggle("on",on);});
-    if(top)top.classList.toggle("show",window.scrollY>600);}
-  window.addEventListener("scroll",spy,{passive:true});spy();
+  /* thẻ (tab): mỗi lần chỉ hiện các mục của một thẻ */
+  var top=document.querySelector(".totop");
+  window.addEventListener("scroll",function(){if(top)top.classList.toggle("show",window.scrollY>600);},{passive:true});
   if(top)top.addEventListener("click",function(){window.scrollTo({top:0});});
+  window.addEventListener("beforeprint",function(){document.body.classList.add("printing");});
+  window.addEventListener("afterprint",function(){document.body.classList.remove("printing");});
+  var h0=decodeURIComponent(location.hash.slice(1));
+  if(!(h0&&goto(h0,{nohash:1,load:1})))show("tong-quan");
+  window.addEventListener("hashchange",function(){var h=decodeURIComponent(location.hash.slice(1));if(h)goto(h,{nohash:1});});
+  document.addEventListener("click",function(e){if(e.defaultPrevented||e.button)return;var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var h=decodeURIComponent(a.getAttribute("href").slice(1));
+    if(h.indexOf("du-an?")===0){e.preventDefault();var q={};h.slice(6).split("&").forEach(function(kv){var x=kv.split("=");q[x[0]]=x[1]||"";});go(q);return;}
+    if(!h||h==="top")return;if(goto(h))e.preventDefault();});
   document.querySelectorAll(".xref-a").forEach(function(a){a.addEventListener("click",function(e){var d=document.getElementById(a.getAttribute("href").slice(1));if(!d)return;e.preventDefault();
     if(d.hidden){f={khoi:"",nhom:"",xl:""};sync();apply();}d.open=true;d.scrollIntoView({block:"center"});d.classList.add("flash");setTimeout(function(){d.classList.remove("flash");},2200);});});
 })();
 (function(){document.querySelectorAll(".pp").forEach(function(pp){var bars=pp.querySelectorAll(".chart .bar"),ps=pp.querySelectorAll(".pda-p");if(!bars.length||!ps.length)return;function pick(i){ps.forEach(function(p){p.hidden=p.getAttribute("data-i")!==i});bars.forEach(function(b){var r=b.querySelector(".col");if(r)r.classList.toggle("col-sel",b.getAttribute("data-i")===i)})}bars.forEach(function(b){b.addEventListener("click",function(){pick(b.getAttribute("data-i"))});b.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();pick(b.getAttribute("data-i"))}})})})})();
+(function(){
+var el=document.getElementById("hoi-data"),box=document.getElementById("ask");if(!el||!box)return;
+var D=JSON.parse(el.textContent),q=document.getElementById("ask-q"),out=box.querySelector(".ask-r"),sg=box.querySelector(".ask-sg"),tm=null,back=null;
+function nd(s){return (" "+String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9]+/g," ")+" ").replace(/\s+/g," ");}
+function vi(x,d){var s=Math.abs(x).toFixed(d).split(".");s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (x<0?"-":"")+s[0]+(d?","+s[1]:"");}
+function ty(x){return vi(x/1e9,Math.abs(x)>=1e11?1:2)+" tỷ đồng";}
+function pc(a,b){return b?vi(a/b*100,1)+"%":"0,0%";}
+function es(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var G={};D.groups.forEach(function(g){G[g.ma]=g;});
+
+var BD={"Đạt tiến độ":"ok","Chậm tiến độ":"warn","Cấp bách":"late","Mới giao chi tiết":"new","Chờ UBND giao chi tiết":"neutral","Đã quyết toán":"done"};
+var R=[
+ [/ (von )?(nam )?(2025 )?keo dai /,{ma:["A1"]}],
+ [/ (kh |ke hoach )?(2026 )?giao moi /,{ma:["A2"]}],
+ [/ chuyen doi so | cds /,{ma:["A4"]}],
+ [/ (chuong trinh )?muc tieu quoc gia | c?t?mtqg /,{ma:["A5"]}],
+ [/ (nghi quyet|nq)( so)? ?27 /,{ma:["B2"]}],
+ [/ (nghi quyet|nq)( so)? ?31 /,{ma:["B3"]}],
+ [/ (ngan sach |von )?tinh bo sung /,{ma:["A3"]}],
+ [/ (von )?(do )?(tinh|cap tren) giao | von (cua )?tinh | von cap tren | ngan sach tinh | khoi a /,{khoi:"A"}],
+ [/ (von )?(hdnd )?phuong giao | ngan sach phuong | von (cua )?phuong | khoi b | hdnd /,{khoi:"B"}],
+ [/ chua giai ngan /,{zero:1}],
+ [/ cham( tien do)? /,{xl:"Chậm tiến độ"}],
+ [/ cap bach /,{xl:"Cấp bách"}],
+ [/ (dat|dung) tien do /,{xl:"Đạt tiến độ"}],
+ [/ (cho|chua) (ubnd )?(phuong )?giao( chi tiet)? /,{xl:"Chờ UBND giao chi tiết"}],
+ [/ (da )?quyet toan /,{xl:"Đã quyết toán"}],
+ [/ moi giao( chi tiet)? /,{xl:"Mới giao chi tiết"}],
+ [/ trung tam( cung ung)?( dich vu)?( su nghiep cong)? | cung ung | cudvsnc /,{cdt:"tt"}],
+ [/ (phong )?van hoa xa hoi | vh xh | vhxh /,{cdt:"vh"}],
+ [/ (tuan nay|moi tuan|hang tuan|trong tuan|tuan) /,{week:1}]
+];
+var PH=["du an","tien do","giai ngan","tong hop","bao nhieu","ty le","ke hoach","hien nay","tinh hinh","liet ke","danh sach","con lai","thuc hien","so tien","toan bo","tat ca","thong tin","cai tao","nang cap","sua chua","xay dung","tan lap","truc chinh","hang muc","dau tu","cong trinh","phan tram","trieu dong","tong muc","hom nay","hien tai","bao gio","the nao","ra sao"];
+D.cards.forEach(function(c){var n=nd(c.ten);PH.forEach(function(x){n=n.split(" "+x+" ").join(" ");});c.nt=n.trim().split(" ");});
+var STOP=" von chi cac nhung nao the cua va dat nam 2026 xem cho toi nhu la gi o dau duoc da co khong may sao hoi nguon giao tinh phuong voi theo can bang ty cong tong den ngay nhat luc duong muc ";
+var CDTN={tt:"Trung tâm Cung ứng dịch vụ sự nghiệp công phường Tân Lập",vh:"Phòng Văn hóa - Xã hội phường Tân Lập"};
+var SG=["Tiến độ dự án Cao Đạt","Vốn tỉnh giao chậm tiến độ","Tuần này cần giải ngân bao nhiêu","Dự án cấp bách","Dự án chưa giải ngân","Vốn chuyển đổi số","Dự án của Phòng Văn hóa - Xã hội","Nghị quyết 27"];
+sg.innerHTML=SG.map(function(t){return '<button type="button">'+es(t)+'</button>';}).join("");
+function amt(c,f){if(!f.ma.length)return [c.kh,c.gn];var k=0,g=0;c.parts.forEach(function(p){if(f.ma.indexOf(p.ma)>=0){k+=p.kh;g+=p.gn;}});return [k,g];}
+function label(f){var a=[];if(f.ma.length)a.push(f.ma.map(function(m){return G[m]?m+". "+G[m].long:m;}).join("; "));else if(f.khoi)a.push(f.khoi==="A"?"Vốn cấp trên giao":"Vốn HĐND phường giao");
+  if(f.cdt)a.push("chủ đầu tư "+CDTN[f.cdt]);if(f.xl)a.push("đánh giá "+f.xl.toLowerCase());if(f.zero)a.push("chưa giải ngân");return a.join(", ");}
+function card(c,f){var v=amt(c,f),k=v[0],g=v[1];
+  return '<div class="ar-c"><p class="ar-g">'+es(c.grp)+' <span class="badge badge-'+c.b+'">'+es(c.xl)+'</span></p><p class="ar-n">'+es(c.ten)+'</p>'+
+  '<p class="ar-v"><b>'+pc(g,k)+'</b>đã giải ngân '+ty(g)+' / '+ty(k)+' kế hoạch vốn</p><ul class="ar-l">'+
+  '<li>'+(c.du?'Vốn dư đề nghị giảm':'Còn phải giải ngân')+': <b>'+ty(k-g)+'</b></li>'+(c.chua?'<li>Chờ UBND giao chi tiết: <b>'+ty(c.chua)+'</b></li>':'')+
+  '<li>'+(c.pb?'Ngày phân bổ':'Ngày giao vốn')+': <b>'+c.giao+'</b></li><li>Hạn giải ngân: <b>'+c.due+'</b></li>'+(c.od?'<li>Tiến độ thời gian: <b>'+c.od+'</b></li>':'')+
+  (c.cdtn?'<li class="w">Chủ đầu tư: <b>'+es(c.cdtn)+'</b></li>':'')+'</ul>'+
+  (c.note?'<p class="ar-note"><b>Tình hình thực hiện:</b> '+es(c.note.length>360?c.note.slice(0,360).replace(/\s+\S*$/,"")+"…":c.note)+'</p>':'')+
+  '<button type="button" class="ar-go" data-id="'+c.id+'">Mở thẻ dự án ›</button></div>';}
+function run(raw){var qn=nd(raw),f={ma:[],khoi:"",xl:"",cdt:"",week:0,zero:0},rest=qn;
+  if(!qn.trim()){out.innerHTML="";return;}
+  rest=rest.replace(/ ([ab]) ?([1-9]) /g,function(m,a,b){f.ma.push((a+b).toUpperCase());return " ";});
+  R.forEach(function(r){if(r[0].test(rest)){var e=r[1];if(e.ma)f.ma=f.ma.concat(e.ma);if(e.khoi)f.khoi=e.khoi;if(e.xl)f.xl=e.xl;if(e.cdt)f.cdt=e.cdt;if(e.week)f.week=1;if(e.zero)f.zero=1;rest=rest.replace(r[0]," ");}});
+  PH.forEach(function(x){rest=rest.split(" "+x+" ").join(" ");});
+  var toks=rest.trim().split(" ").filter(function(t){return t&&(t.length>=2||/\d/.test(t))&&STOP.indexOf(" "+t+" ")<0;});
+  var filt=f.ma.length||f.khoi||f.xl||f.cdt||f.zero,h="";
+  if(f.week&&!filt&&!toks.length){
+    h='<p class="ar-a">Tuần này ('+es(D.tuan)+') cần giải ngân <b>'+ty(D.can_tuan)+'</b>; đã giải ngân <b>'+ty(D.tuan_gn)+'</b>, đạt <b>'+pc(D.tuan_gn,D.can_tuan)+'</b> mức cần.</p>'+
+      '<p class="ar-s">Mức cần của tuần là số vốn còn lại của từng nguồn chia cho số tuần còn đến hạn giải ngân của nguồn đó. Lũy kế đến '+es(D.upd)+': đã giải ngân '+ty(D.gn)+' / '+ty(D.kh)+', đạt '+pc(D.gn,D.kh)+'; tiến độ thời gian '+es(D.tg)+'.</p>'+
+      '<button type="button" class="ar-go" data-goto="moi-ngay">Xem chi tiết theo từng nguồn ›</button>';
+    out.innerHTML=h;return;}
+  var cs=D.cards.filter(function(c){if(f.khoi&&c.khoi!==f.khoi)return false;if(f.ma.length&&!c.parts.some(function(p){return f.ma.indexOf(p.ma)>=0;}))return false;
+    if(f.xl&&c.xl!==f.xl)return false;if(f.cdt&&c.cdt!==f.cdt)return false;if(f.zero&&amt(c,f)[1]>0)return false;return true;});
+  if(toks.length){var best=0;cs.forEach(function(c){c.sc=toks.filter(function(t){return c.nt.indexOf(t)>=0||(t.length>=4&&c.nt.some(function(w){return w.indexOf(t)===0;}));}).length;if(c.sc>best)best=c.sc;});
+    cs=best?cs.filter(function(c){return c.sc===best;}):[];
+    if(!cs.length){out.innerHTML='<p class="ar-a">Không tìm thấy dự án có tên gần với “'+es(toks.join(" "))+'”'+(filt?' trong nhóm '+es(label(f)):'')+'.</p><p class="ar-s">Thử gõ một vài chữ trong tên dự án (ví dụ: Kom Leo, Đam San, TDP 5B, Nguyễn Du) hoặc chọn câu hỏi gợi ý.</p>';return;}}
+  if(!cs.length){out.innerHTML='<p class="ar-a">Không có dự án nào thuộc: '+es(label(f))+'.</p>';return;}
+  var K=0,Gn=0,cnt={};cs.forEach(function(c){var v=amt(c,f);K+=v[0];Gn+=v[1];cnt[c.xl]=(cnt[c.xl]||0)+1;});
+  var lab=label(f)||(toks.length?"":"Toàn phường");if(lab)lab=lab.charAt(0).toUpperCase()+lab.slice(1);
+  var xlTxt=Object.keys(BD).filter(function(k){return cnt[k];}).map(function(k){return cnt[k]+" "+k.toLowerCase();}).join(", ");
+  if(toks.length&&cs.length<=4){
+    h=(cs.length>1?'<p class="ar-a">Có '+cs.length+' thẻ dự án khớp'+(lab?' ('+es(lab)+')':'')+'. Cộng: đã giải ngân <b>'+ty(Gn)+'</b> / '+ty(K)+', đạt <b>'+pc(Gn,K)+'</b>.</p>':'')+cs.map(function(c){return card(c,f);}).join("");
+  }else{
+    h='<p class="ar-a"><b>'+es(lab||"Các dự án khớp")+'</b>: '+cs.length+' thẻ dự án, kế hoạch vốn <b>'+ty(K)+'</b>, đã giải ngân <b>'+ty(Gn)+'</b>, đạt <b>'+pc(Gn,K)+'</b>; còn phải giải ngân '+ty(K-Gn)+'.</p>'+
+      '<p class="ar-s">Đánh giá: '+es(xlTxt)+'. Tiến độ thời gian chung đến hạn 31/01/2027: '+es(D.tg)+' (còn '+D.con_ngay+' ngày).</p>'+
+      '<div class="ar-w"><table class="ar-t"><thead><tr><th>Dự án</th><th class="num">Kế hoạch</th><th class="num">Đã giải ngân</th><th class="num">Tỷ lệ</th><th>Đánh giá</th></tr></thead><tbody>'+
+      cs.map(function(c){var v=amt(c,f);return '<tr><td><button type="button" data-id="'+c.id+'">'+es(c.ten)+'</button><small>'+es(c.grp)+'</small></td><td class="num">'+vi(v[0]/1e9,2)+'</td><td class="num">'+vi(v[1]/1e9,2)+'</td><td class="num">'+pc(v[1],v[0])+'</td><td><span class="badge badge-'+c.b+'">'+es(c.xl)+'</span></td></tr>';}).join("")+
+      '</tbody><tfoot><tr><td>Cộng '+cs.length+' thẻ</td><td class="num">'+vi(K/1e9,2)+'</td><td class="num">'+vi(Gn/1e9,2)+'</td><td class="num">'+pc(Gn,K)+'</td><td></td></tr></tfoot></table></div><p class="ar-s">Đơn vị: tỷ đồng. Bấm tên dự án để mở thẻ dự án.</p>';
+    var one=f.ma.length===1&&G[f.ma[0]]?G[f.ma[0]].nhom:"";
+    if(!toks.length&&(f.ma.length<=1)&&!f.zero&&filt)h+='<button type="button" class="ar-go" data-f=\''+es(JSON.stringify({khoi:f.ma.length?"":f.khoi,nhom:one,xl:f.xl,cdt:f.cdt}))+'\'>Xem các thẻ này ở mục Dự án ›</button>';
+  }
+  out.innerHTML=h;}
+function open(){back=document.activeElement;box.hidden=false;document.body.classList.add("ask-on");setTimeout(function(){q.focus();q.select();},30);}
+function close(){box.hidden=true;document.body.classList.remove("ask-on");if(back&&back.focus)try{back.focus();}catch(e){}}
+document.querySelectorAll(".ask-btn,.ask-open").forEach(function(b){b.addEventListener("click",open);});
+box.querySelector(".ask-x").addEventListener("click",close);
+box.addEventListener("click",function(e){if(e.target===box){close();return;}
+  var b=e.target.closest("button");if(!b)return;
+  if(b.parentNode===sg){q.value=b.textContent;run(q.value);return;}
+  if(b.dataset.id){close();window.__tile&&window.__tile(b.dataset.id);}
+  else if(b.dataset.goto){close();window.__goto&&window.__goto(b.dataset.goto,{top:1});}
+  else if(b.dataset.f){close();window.__go&&window.__go(JSON.parse(b.dataset.f));}});
+box.querySelector(".ask-f").addEventListener("submit",function(e){e.preventDefault();run(q.value);});
+q.addEventListener("input",function(){clearTimeout(tm);tm=setTimeout(function(){run(q.value);},220);});
+document.addEventListener("keydown",function(e){if(!box.hidden&&e.key==="Escape"){close();return;}
+  if(box.hidden&&e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||"")){e.preventDefault();open();}});
+})();
+(function(){var tb=document.querySelector("#bang table.full tbody");if(!tb)return;var rows=[].slice.call(tb.rows);
+  function lv(r){return r.classList.contains("khoi")?1:r.classList.contains("grp2")?2:r.classList.contains("grp")?3:9;}
+  function sync(){var st=[];rows.forEach(function(r){var l=lv(r);while(st.length&&st[st.length-1].l>=l)st.pop();r.hidden=st.some(function(x){return x.c;});if(l<9){st.push({l:l,c:r.classList.contains("col")});r.setAttribute("aria-expanded",r.classList.contains("col")?"false":"true");}});}
+  rows.forEach(function(r){if(lv(r)>8)return;r.classList.add("tg");r.tabIndex=0;var t=function(){r.classList.toggle("col");sync();};
+    r.addEventListener("click",function(e){if(e.target.closest("a,button"))return;t();});r.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();t();}});});
+  document.querySelectorAll("[data-tree]").forEach(function(b){b.addEventListener("click",function(){var m=b.getAttribute("data-tree");rows.forEach(function(r){if(lv(r)<9)r.classList.toggle("col",m==="nguon"&&lv(r)===3);});sync();});});
+  sync();})();
+(function(){var q=document.getElementById("vb-q"),bs=document.querySelectorAll(".vbf"),it=document.querySelectorAll(".vb-i"),l="";if(!q)return;function f(){var s=q.value.trim().toLowerCase();it.forEach(function(x){x.hidden=!((!l||x.getAttribute("data-loai")===l)&&(!s||x.getAttribute("data-q").indexOf(s)>-1))})}q.addEventListener("input",f);bs.forEach(function(b){b.addEventListener("click",function(){l=b.getAttribute("data-l");bs.forEach(function(c){c.classList.toggle("on",c===b)});f()})})})();
 </script>
 </body>
 </html>
