@@ -660,6 +660,33 @@ main [data-tab] h2,main [id]{scroll-margin-top:112px}
 }
 @media screen and (max-width:760px) and (prefers-color-scheme:dark){.m-brand{background:rgba(18,24,27,.96)}.m-brand b{color:#f3e4d6}.m-brand small{color:#6fd07a}}
 @media print{.m-brand{display:none!important}}
+/* bảng chi tiết: dòng khối, nhóm, nguồn vốn có số cộng; điện thoại giữ cột tên khi kéo ngang */
+.full tr.khoi td,.full tr.grp td,.full tr.grp2 td{vertical-align:middle}
+.full tr.khoi td.num,.full tr.grp td.num,.full tr.grp2 td.num{font-weight:800}
+@media screen and (max-width:760px){
+.full tr:not(.khoi):not(.grp):not(.grp2)>td:first-child,.full th:first-child{position:sticky;left:0;z-index:1;width:34px;min-width:34px;padding-left:6px;padding-right:4px}
+.full tr:not(.khoi):not(.grp):not(.grp2)>td:nth-child(2),.full th:nth-child(2){position:sticky;left:34px;z-index:1;min-width:170px;width:170px;max-width:170px;box-shadow:6px 0 6px -6px rgba(59,42,32,.35)}
+.full td.gl{position:sticky;left:0;z-index:1;min-width:204px;max-width:204px;box-shadow:6px 0 6px -6px rgba(59,42,32,.35)}
+.full tbody tr:not(.khoi):not(.grp):not(.grp2)>td:first-child,.full tbody tr:not(.khoi):not(.grp):not(.grp2)>td:nth-child(2),.full tfoot td:first-child,.full tfoot td:nth-child(2){background:var(--surface)}
+.full th:first-child,.full th:nth-child(2){z-index:2}
+.full tr.grp td.gl{background:var(--surface-muted)}.full tr.grp2 td.gl{background:var(--surface-sunken)}.full tr.khoi td.gl{background:var(--cover)}
+.full{min-width:820px}
+}
+/* in toàn trang: gọn theo từng mục, không in bảng chi tiết (đã có nút in riêng) */
+@media print{
+body.printing:not(.print-table) section[data-tab="bang"],body.printing:not(.print-table) .pager,body.printing:not(.print-table) .ask-open,.kt-chip{display:none!important}
+body.printing:not(.print-table) .bt{display:block!important;border:0}
+body.printing:not(.print-table) .pp{display:none!important}
+body.printing:not(.print-table) #p-w:checked~.pp-w,body.printing:not(.print-table) #p-m:checked~.pp-m,body.printing:not(.print-table) #p-q:checked~.pp-q{display:block!important}
+body.printing:not(.print-table) main section[data-tab]{padding-top:10px}
+.kpi,.src,.tile,.ch-c,.bt-mt,.mxt tr,.vb-i,.card{break-inside:avoid}
+.vb-f{display:none!important}
+.full tr.khoi td{background:#e9e3dd!important;color:#3b2a20!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body.printing:not(.print-table) .tiles{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
+body.printing:not(.print-table) .tile summary{padding:8px 10px}
+body.printing:not(.print-table) .tile-name{font-size:11px;line-height:15px}
+body.printing:not(.print-table) .tile-big{font-size:18px;line-height:22px}
+}
 </style>
 %%vb_an%%
 </head>
@@ -943,9 +970,9 @@ main [data-tab] h2,main [id]{scroll-margin-top:112px}
   var pg=document.createElement("style");document.head.appendChild(pg);
   function pad(n){return (n<10?"0":"")+n;}
   function setFoot(tbl){var d=new Date(),s=(tbl?"UBND phường Tân Lập · Bảng tổng hợp tình hình thực hiện và giải ngân vốn đầu tư công năm 2026":"UBND phường Tân Lập · Tình hình thực hiện và giải ngân vốn đầu tư công năm 2026")+" · Số liệu đến %%upd%% · In lúc "+pad(d.getHours())+":"+pad(d.getMinutes())+" ngày "+pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear();
-    pg.textContent='@page{@bottom-left{content:"'+s+'"}}';}
+    pg.textContent='@page{size:A4 '+(tbl?'landscape':'portrait')+';@bottom-left{content:"'+s+'"}}';}
   var prSt=null;
-  window.addEventListener("beforeprint",function(){setFoot(document.body.classList.contains("print-table"));if(!prSt){prSt=[];document.querySelectorAll("details").forEach(function(d){prSt.push([d,d.open]);d.open=true;});}});
+  window.addEventListener("beforeprint",function(){setFoot(document.body.classList.contains("print-table"));if(!prSt){prSt=[];var tb=document.body.classList.contains("print-table");document.querySelectorAll(tb?"#bang":"details.notes,details.leg").forEach(function(d){prSt.push([d,d.open]);d.open=true;});}});
   window.addEventListener("afterprint",function(){if(prSt){prSt.forEach(function(x){x[0].open=x[1];});prSt=null;}});
   /* chú giải: máy tính luôn mở, điện thoại thu gọn */
   document.querySelectorAll("details.leg").forEach(function(d){if(window.matchMedia("(min-width:761px)").matches)d.open=true;});
@@ -955,7 +982,7 @@ main [data-tab] h2,main [id]{scroll-margin-top:112px}
   document.querySelectorAll(".tool").forEach(function(b){b.addEventListener("click",function(){
     var a=b.dataset.act;
     if(a==="print-table"){document.body.classList.add("print-table");window.print();setTimeout(function(){document.body.classList.remove("print-table");},500);}
-    else if(a==="print-page"){var st=openAll();window.print();setTimeout(function(){st.forEach(function(x){x[0].open=x[1];});},500);}
+    else if(a==="print-page"){window.print();}
     else if(a==="csv"){xlsx();}
   });});
   /* Tải bảng Excel (.xlsx) có định dạng, dòng tổng dùng công thức */
