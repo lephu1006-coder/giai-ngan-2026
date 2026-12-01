@@ -1298,7 +1298,7 @@ def render(groups, projects, t, hist, fetched):
     n_da = len({pkey(p["du_an"]) for p in projects})
     cdt_rows.append(f'<tr class="sub"><td></td><td>Tổng cộng</td><td class="center">{n_da}</td><td class="num">{vi(t["kh"] / 1e6)}</td><td class="num">{vi(t["gn"] / 1e6)}</td><td class="num">{pct(t["gn"] / t["kh"] if t["kh"] else 0)}</td><td class="num">{vi((t["kh"] - t["gn"]) / 1e6)}</td>'
                     f'<td class="num">{vi(blk["A"]["kh"] / 1e6)}</td><td class="num">{vi(blk["A"]["gn"] / 1e6)}</td><td class="num">{vi(blk["B"]["kh"] / 1e6)}</td><td class="num">{vi(blk["B"]["gn"] / 1e6)}</td></tr>')
-    CDT_NGAN = {CDT_TT: "Trung tâm Cung ứng dịch vụ sự nghiệp công", CDT_VH: "Phòng Văn hóa - Xã hội"}
+    CDT_MT = {CDT_TT: "Trung tâm Cung ứng dịch vụ sự nghiệp công", CDT_VH: "Phòng Văn hóa - Xã hội"}
     mx_cols = [c for c, _ in cdt_list]
     mx = {}
     for p in projects:
@@ -1346,7 +1346,7 @@ def render(groups, projects, t, hist, fetched):
     tot_mx = {c: {"kh": sum(v["kh"] for (n, cc), v in mx.items() if cc == c), "gn": sum(v["gn"] for (n, cc), v in mx.items() if cc == c), "n": sum(v["n"] for (n, cc), v in mx.items() if cc == c)} for c in mx_cols}
     mx_rows.append('<tr class="mx-t"><th scope="row">Tổng cộng</th>' + "".join(mx_cell(tot_mx[c], None, f' data-cdt="{CDT_MA.get(c, "")}"') for c in mx_cols)
                    + mx_cell({"kh": t["kh"], "gn": t["gn"], "n": len(projects)}, None) + '</tr>')
-    ma_tran = ('<div class="table-wrap"><table class="mxt"><thead><tr><th>Nguồn vốn</th>' + "".join(f'<th>{e(CDT_NGAN.get(c, c))}</th>' for c in mx_cols)
+    ma_tran = ('<div class="table-wrap"><table class="mxt"><thead><tr><th>Nguồn vốn</th>' + "".join(f'<th>{e(CDT_MT.get(c, c))}</th>' for c in mx_cols)
                + '<th>Cộng</th></tr></thead><tbody>' + "".join(mx_rows) + '</tbody></table></div>')
     chips_cdt = "".join(f'<button type="button" class="chip" data-f="cdt" data-v="{CDT_MA[c]}">{e(c)}</button>' for c, _ in cdt_list if c in CDT_MA)
 
