@@ -646,6 +646,20 @@ body.t-sub .lockup .sl{font-size:10px;line-height:14px}
 .full td.num,.full th.num{white-space:nowrap;width:1%}
 .full td:nth-child(8){width:1%}
 .full tr.khoi td,.full tr.grp td,.full tr.grp2 td{text-align:left}
+/* điện thoại: biểu trưng phường giữ trên đầu khi kéo xuống */
+.m-brand{display:none}
+@media screen and (max-width:760px){
+.m-brand{position:fixed;top:0;left:0;right:0;z-index:31;display:flex;align-items:center;justify-content:center;gap:10px;height:46px;padding:0 12px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);transform:translateY(-100%);transition:transform .2s ease;pointer-events:none}
+.m-brand img{display:block;width:30px;height:auto}
+.m-brand span{display:flex;flex-direction:column;line-height:1.15}
+.m-brand b{font-size:14px;font-weight:800;letter-spacing:.03em;color:var(--brand-brown)}
+.m-brand small{font-size:9px;font-weight:700;letter-spacing:.06em;color:#2e9e47}
+body.sc .m-brand{transform:none}
+body.sc .toc{top:46px}
+main [data-tab] h2,main [id]{scroll-margin-top:112px}
+}
+@media screen and (max-width:760px) and (prefers-color-scheme:dark){.m-brand{background:rgba(18,24,27,.96)}.m-brand b{color:#f3e4d6}.m-brand small{color:#6fd07a}}
+@media print{.m-brand{display:none!important}}
 </style>
 %%vb_an%%
 </head>
@@ -672,6 +686,7 @@ body.t-sub .lockup .sl{font-size:10px;line-height:14px}
   </div>
   <div class="rule" role="presentation"></div>
 </header>
+<div class="m-brand" aria-hidden="true"><img src="emblem.webp" alt="" width="30" height="31"><span><b>UBND PHƯỜNG TÂN LẬP</b><small>XANH - SINH THÁI - THÔNG MINH - BẢN SẮC</small></span></div>
 <nav class="toc" aria-label="Các mục của trang">
   <div class="wrap" role="tablist">
     <a href="#tong-quan" class="toc-home" data-t="tong-quan"><img src="emblem.webp" alt="" width="22" height="23">Tổng quan</a>
@@ -1067,7 +1082,9 @@ body.t-sub .lockup .sl{font-size:10px;line-height:14px}
     return new Blob(parts.concat(cd,[end]),{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});}
   /* thẻ (tab): mỗi lần chỉ hiện các mục của một thẻ */
   var top=document.querySelector(".totop");
-  window.addEventListener("scroll",function(){if(top)top.classList.toggle("show",window.scrollY>600);},{passive:true});
+  var mh=document.querySelector(".masthead");
+  function brand(){var b=mh?mh.getBoundingClientRect().bottom:0;document.body.classList.toggle("sc",b<0);}
+  window.addEventListener("scroll",function(){if(top)top.classList.toggle("show",window.scrollY>600);brand();},{passive:true});
   if(top)top.addEventListener("click",function(){window.scrollTo({top:0});});
   if(tbP)tbP.addEventListener("click",function(){step(-1);});
   if(tbN)tbN.addEventListener("click",function(){step(1);});
