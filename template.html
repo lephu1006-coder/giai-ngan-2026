@@ -610,6 +610,7 @@ body.ask-on{overflow:hidden}
 @media (max-width:640px){.ask{padding:4vh 8px 8px}.ask-sg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ask-sg::-webkit-scrollbar{display:none}.ask-sg button{flex:none}
 .ar-t th:nth-child(5),.ar-t td:nth-child(5){display:none}.ar-t td:first-child{min-width:150px}.ar-t th,.ar-t td{padding:6px 4px}}
 </style>
+%%vb_an%%
 </head>
 <body>
 %%nhap_bar%%
@@ -655,7 +656,7 @@ body.ask-on{overflow:hidden}
   <section class="bt" id="tong-quan" data-tab="tong-quan" aria-label="Tổng quan">
     <button type="button" class="ask-open" aria-haspopup="dialog" aria-controls="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Hỏi nhanh: tiến độ dự án Cao Đạt, vốn tỉnh giao chậm tiến độ, tuần này cần giải ngân bao nhiêu...</span></button>
     %%ban_tin%%
-    <div class="nd"><p class="nd-k">Nhận định</p><p class="lead">%%take%%</p><a class="kt-chip" href="#kiem-tra"><i></i>Kiểm tra số liệu: %%kt_sum%% đạt</a></div>
+    <div class="nd"><p class="nd-k">Nhận định</p><p class="lead">%%take%%</p><a class="kt-chip" href="#kiem-tra"><i></i>Kiểm tra số liệu: %%kt_sum%% nội dung đạt</a></div>
   </section>
 
   <section data-tab="theo-nguon" aria-labelledby="cap-giao">
@@ -785,7 +786,7 @@ body.ask-on{overflow:hidden}
 
   <section data-tab="van-ban" aria-labelledby="van-ban">
     <h2 id="van-ban">Văn bản</h2>
-    <p class="sub">Nghị quyết của HĐND phường và quyết định giao kế hoạch vốn làm căn cứ cho số liệu trên trang (%%n_vb_tep%%/%%n_vb%% văn bản đã có bản ký). Bấm số văn bản ở mục Theo nguồn vốn để chuyển tới văn bản tương ứng.</p>
+    <p class="sub">Nghị quyết của HĐND phường và quyết định giao kế hoạch vốn làm căn cứ cho số liệu trên trang (%%vb_dem%%). Bấm số văn bản ở mục Theo nguồn vốn để chuyển tới văn bản tương ứng.</p>
     <div class="vb-bar"><div class="seg-f" role="group" aria-label="Lọc loại văn bản"><button type="button" class="vbf on" data-l="">Tất cả</button><button type="button" class="vbf" data-l="nq">Nghị quyết HĐND phường</button><button type="button" class="vbf" data-l="qdt">Quyết định UBND tỉnh</button><button type="button" class="vbf" data-l="qdp">Quyết định UBND phường</button></div><input type="search" id="vb-q" placeholder="Tìm số, trích yếu..." aria-label="Tìm văn bản"></div>
     <ul class="vb-list">
 %%vb_rows%%
@@ -1067,14 +1068,19 @@ sg.innerHTML=SG.map(function(t){return '<button type="button">'+es(t)+'</button>
 function amt(c,f){if(!f.ma.length)return [c.kh,c.gn];var k=0,g=0;c.parts.forEach(function(p){if(f.ma.indexOf(p.ma)>=0){k+=p.kh;g+=p.gn;}});return [k,g];}
 function label(f){var a=[];if(f.ma.length)a.push(f.ma.map(function(m){return G[m]?m+". "+G[m].long:m;}).join("; "));else if(f.khoi)a.push(f.khoi==="A"?"Vốn cấp trên giao":"Vốn HĐND phường giao");
   if(f.cdt)a.push("chủ đầu tư "+CDTN[f.cdt]);if(f.xl)a.push("đánh giá "+f.xl.toLowerCase());if(f.zero)a.push("chưa giải ngân");return a.join(", ");}
-function card(c,f){var v=amt(c,f),k=v[0],g=v[1];
-  return '<div class="ar-c"><p class="ar-g">'+es(c.grp)+' <span class="badge badge-'+c.b+'">'+es(c.xl)+'</span></p><p class="ar-n">'+es(c.ten)+'</p>'+
-  '<p class="ar-v"><b>'+pc(g,k)+'</b>đã giải ngân '+ty(g)+' / '+ty(k)+' kế hoạch vốn</p><ul class="ar-l">'+
-  '<li>'+(c.du?'Vốn dư đề nghị giảm':'Còn phải giải ngân')+': <b>'+ty(k-g)+'</b></li>'+(c.chua?'<li>Chờ UBND giao chi tiết: <b>'+ty(c.chua)+'</b></li>':'')+
-  '<li>'+(c.pb?'Ngày phân bổ':'Ngày giao vốn')+': <b>'+c.giao+'</b></li><li>Hạn giải ngân: <b>'+c.due+'</b></li>'+(c.od?'<li>Tiến độ thời gian: <b>'+c.od+'</b></li>':'')+
-  (c.cdtn?'<li class="w">Chủ đầu tư: <b>'+es(c.cdtn)+'</b></li>':'')+'</ul>'+
-  (c.note?'<p class="ar-note"><b>Tình hình thực hiện:</b> '+es(c.note.length>360?c.note.slice(0,360).replace(/\s+\S*$/,"")+"…":c.note)+'</p>':'')+
-  '<button type="button" class="ar-go" data-id="'+c.id+'">Mở thẻ dự án ›</button></div>';}
+function grp(cs,f){var m={},o=[];cs.forEach(function(c){var k=c.nt.join(" ");if(!m[k]){m[k]={ten:c.ten,cdtn:c.cdtn,cs:[],kh:0,gn:0,du:0};o.push(m[k]);}var v=amt(c,f);m[k].cs.push(c);m[k].kh+=v[0];m[k].gn+=v[1];m[k].du+=(c.parts.length===1||!f.ma.length)?(c.du||0):0;});return o;}
+function srcs(P,f){var rs=[];P.cs.forEach(function(c){c.parts.forEach(function(p){if(f.ma.length&&f.ma.indexOf(p.ma)<0)return;rs.push({ma:p.ma,sh:G[p.ma]?G[p.ma].short:"",kh:p.kh,gn:p.gn,due:p.due||c.due,xl:c.xl,b:c.b,od:c.parts.length===1?c.od:""});});});return rs;}
+function proj(P,f){var rs=srcs(P,f),n=rs.length,K=P.kh,g=P.gn,con=Math.max(K-g-P.du,0);
+  var s='<div class="ar-c"><p class="ar-n">'+es(P.ten)+'</p><p class="ar-v"><b>'+pc(g,K)+'</b>đã giải ngân '+ty(g)+' / '+ty(K)+' kế hoạch vốn</p>';
+  s+='<p class="ar-a">'+(n>1?'Dự án được bố trí <b>'+ty(K)+'</b> từ '+n+' nguồn vốn ('+rs.map(function(r){return r.ma+' '+es(r.sh)+' '+ty(r.kh);}).join('; ')+')':'Dự án được bố trí <b>'+ty(K)+'</b> từ nguồn '+rs[0].ma+' '+es(rs[0].sh))+
+     '; đã giải ngân <b>'+ty(g)+'</b>, đạt <b>'+pc(g,K)+'</b>; còn phải giải ngân <b>'+ty(con)+'</b>'+(P.du?' (vốn dư '+ty(P.du)+' đã đề nghị điều chỉnh giảm)':'')+'.</p>';
+  s+='<p class="ar-s">'+rs.map(function(r){return (n>1?'Nguồn '+r.ma+': ':'')+'đạt '+pc(r.gn,r.kh)+', hạn giải ngân '+r.due+(r.od?', tiến độ thời gian '+r.od:'')+', '+r.xl.toLowerCase();}).join('; ').replace(/^./,function(x){return x.toUpperCase();})+'.'+(P.cdtn?' Chủ đầu tư: '+es(P.cdtn)+'.':'')+'</p>';
+  if(n>1)s+='<div class="ar-w"><table class="ar-t"><thead><tr><th>Nguồn vốn</th><th class="num">Kế hoạch</th><th class="num">Đã giải ngân</th><th class="num">Tỷ lệ</th><th>Đánh giá</th></tr></thead><tbody>'+
+     rs.map(function(r){return '<tr><td>'+r.ma+'<small>'+es(r.sh)+' · hạn '+r.due+'</small></td><td class="num">'+vi(r.kh/1e9,2)+'</td><td class="num">'+vi(r.gn/1e9,2)+'</td><td class="num">'+pc(r.gn,r.kh)+'</td><td><span class="badge badge-'+r.b+'">'+es(r.xl)+'</span></td></tr>';}).join('')+
+     '</tbody><tfoot><tr><td>Cộng</td><td class="num">'+vi(K/1e9,2)+'</td><td class="num">'+vi(g/1e9,2)+'</td><td class="num">'+pc(g,K)+'</td><td></td></tr></tfoot></table></div><p class="ar-s">Đơn vị: tỷ đồng.</p>';
+  var ns=[];P.cs.forEach(function(c){if(c.note&&ns.indexOf(c.note)<0)ns.push(c.note);});var nt=ns.join(" ");
+  if(nt)s+='<p class="ar-note"><b>Tình hình thực hiện:</b> '+es(nt.length>480?nt.slice(0,480).replace(/\s+\S*$/,"")+"…":nt)+'</p>';
+  return s+'<button type="button" class="ar-go" data-id="'+P.cs[0].id+'">Mở thẻ dự án ›</button></div>';}
 function run(raw){var qn=nd(raw),f={ma:[],khoi:"",xl:"",cdt:"",week:0,zero:0},rest=qn;
   if(!qn.trim()){out.innerHTML="";return;}
   rest=rest.replace(/ ([ab]) ?([1-9]) /g,function(m,a,b){f.ma.push((a+b).toUpperCase());return " ";});
@@ -1096,14 +1102,15 @@ function run(raw){var qn=nd(raw),f={ma:[],khoi:"",xl:"",cdt:"",week:0,zero:0},re
   var K=0,Gn=0,cnt={};cs.forEach(function(c){var v=amt(c,f);K+=v[0];Gn+=v[1];cnt[c.xl]=(cnt[c.xl]||0)+1;});
   var lab=label(f)||(toks.length?"":"Toàn phường");if(lab)lab=lab.charAt(0).toUpperCase()+lab.slice(1);
   var xlTxt=Object.keys(BD).filter(function(k){return cnt[k];}).map(function(k){return cnt[k]+" "+k.toLowerCase();}).join(", ");
-  if(toks.length&&cs.length<=4){
-    h=(cs.length>1?'<p class="ar-a">Có '+cs.length+' thẻ dự án khớp'+(lab?' ('+es(lab)+')':'')+'. Cộng: đã giải ngân <b>'+ty(Gn)+'</b> / '+ty(K)+', đạt <b>'+pc(Gn,K)+'</b>.</p>':'')+cs.map(function(c){return card(c,f);}).join("");
+  var PG=grp(cs,f);
+  if(toks.length&&PG.length<=3){
+    h=(PG.length>1?'<p class="ar-s">Có '+PG.length+' dự án khớp'+(lab?' ('+es(lab)+')':'')+'; cộng đã giải ngân '+ty(Gn)+' / '+ty(K)+', đạt '+pc(Gn,K)+'.</p>':'')+PG.map(function(P){return proj(P,f);}).join("");
   }else{
-    h='<p class="ar-a"><b>'+es(lab||"Các dự án khớp")+'</b>: '+cs.length+' thẻ dự án, kế hoạch vốn <b>'+ty(K)+'</b>, đã giải ngân <b>'+ty(Gn)+'</b>, đạt <b>'+pc(Gn,K)+'</b>; còn phải giải ngân '+ty(K-Gn)+'.</p>'+
-      '<p class="ar-s">Đánh giá: '+es(xlTxt)+'. Tiến độ thời gian chung đến hạn 31/01/2027: '+es(D.tg)+' (còn '+D.con_ngay+' ngày).</p>'+
+    h='<p class="ar-a"><b>'+es(lab||"Các dự án khớp")+'</b>: '+PG.length+' dự án, kế hoạch vốn <b>'+ty(K)+'</b>, đã giải ngân <b>'+ty(Gn)+'</b>, đạt <b>'+pc(Gn,K)+'</b>; còn phải giải ngân '+ty(Math.max(K-Gn,0))+'.</p>'+
+      '<p class="ar-s">Đánh giá theo nguồn vốn: '+es(xlTxt)+'. Tiến độ thời gian chung đến hạn 31/01/2027: '+es(D.tg)+' (còn '+D.con_ngay+' ngày).</p>'+
       '<div class="ar-w"><table class="ar-t"><thead><tr><th>Dự án</th><th class="num">Kế hoạch</th><th class="num">Đã giải ngân</th><th class="num">Tỷ lệ</th><th>Đánh giá</th></tr></thead><tbody>'+
-      cs.map(function(c){var v=amt(c,f);return '<tr><td><button type="button" data-id="'+c.id+'">'+es(c.ten)+'</button><small>'+es(c.grp)+'</small></td><td class="num">'+vi(v[0]/1e9,2)+'</td><td class="num">'+vi(v[1]/1e9,2)+'</td><td class="num">'+pc(v[1],v[0])+'</td><td><span class="badge badge-'+c.b+'">'+es(c.xl)+'</span></td></tr>';}).join("")+
-      '</tbody><tfoot><tr><td>Cộng '+cs.length+' thẻ</td><td class="num">'+vi(K/1e9,2)+'</td><td class="num">'+vi(Gn/1e9,2)+'</td><td class="num">'+pc(Gn,K)+'</td><td></td></tr></tfoot></table></div><p class="ar-s">Đơn vị: tỷ đồng. Bấm tên dự án để mở thẻ dự án.</p>';
+      PG.map(function(P){var rs=srcs(P,f),bs={};rs.forEach(function(r){bs[r.xl]=r.b;});return '<tr><td><button type="button" data-id="'+P.cs[0].id+'">'+es(P.ten)+'</button><small>'+rs.map(function(r){return r.ma+' · '+es(r.sh);}).join('; ')+'</small></td><td class="num">'+vi(P.kh/1e9,2)+'</td><td class="num">'+vi(P.gn/1e9,2)+'</td><td class="num">'+pc(P.gn,P.kh)+'</td><td>'+Object.keys(bs).map(function(x){return '<span class="badge badge-'+bs[x]+'">'+es(x)+'</span>';}).join(' ')+'</td></tr>';}).join("")+
+      '</tbody><tfoot><tr><td>Cộng '+PG.length+' dự án</td><td class="num">'+vi(K/1e9,2)+'</td><td class="num">'+vi(Gn/1e9,2)+'</td><td class="num">'+pc(Gn,K)+'</td><td></td></tr></tfoot></table></div><p class="ar-s">Đơn vị: tỷ đồng. Dự án được bố trí từ nhiều nguồn vốn gộp thành một dòng. Bấm tên dự án để mở thẻ dự án.</p>';
     var one=f.ma.length===1&&G[f.ma[0]]?G[f.ma[0]].nhom:"";
     if(!toks.length&&(f.ma.length<=1)&&!f.zero&&filt)h+='<button type="button" class="ar-go" data-f=\''+es(JSON.stringify({khoi:f.ma.length?"":f.khoi,nhom:one,xl:f.xl,cdt:f.cdt}))+'\'>Xem các thẻ này ở mục Dự án ›</button>';
   }
