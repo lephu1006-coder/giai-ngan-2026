@@ -1511,7 +1511,10 @@ def render(groups, projects, t, hist, fetched):
                        f'<div class="vb-m"><span class="vb-t vb-{v["loai"]}">{e(VB_LOAI[v["loai"]])}</span><b>Số {e(v["so"])}</b> ngày {v["ngay"]:%d/%m/%Y}{tags}</div>'
                        + (f'<p class="vb-y">{e(v["ty"])}</p>' if v["ty"] else '<p class="vb-y vb-yx">Trích yếu cập nhật khi đính bản ký.</p>')+f'<div class="vb-f">{btn}</div></li>')
     n_vb, n_vb_tep = len(VAN_BAN), sum(1 for v in VAN_BAN if vb_co_tep(v))
-    vb_an = "" if (n_vb_tep or nhap) else '<style>.toc a[data-t="van-ban"],section[data-tab="van-ban"]{display:none!important}</style>'
+    an = [] if nhap else ['.toc a[data-t="kiem-tra"]', 'section[data-tab="kiem-tra"]', '.kt-chip']
+    if not (n_vb_tep or nhap):
+        an += ['.toc a[data-t="van-ban"]', 'section[data-tab="van-ban"]']
+    vb_an = ('<style>' + ",".join(an) + '{display:none!important}</style>') if an else ""
     vb_dem = f"{n_vb_tep}/{n_vb} văn bản đã có bản ký" if nhap else f"{n_vb_tep} văn bản"
     ban_nhap = os.environ.get("BAN_NHAP", "") == "1"
 
