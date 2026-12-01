@@ -609,6 +609,43 @@ body.ask-on{overflow:hidden}
 @media screen and (prefers-color-scheme:dark){.mt-all{--mt:#4cc35d}.mt-a{--mt:#d8a933}.mt-b{--mt:#d39a6a}}
 @media (max-width:640px){.ask{padding:4vh 8px 8px}.ask-sg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ask-sg::-webkit-scrollbar{display:none}.ask-sg button{flex:none}
 .ar-t th:nth-child(5),.ar-t td:nth-child(5){display:none}.ar-t td:first-child{min-width:150px}.ar-t th,.ar-t td{padding:6px 4px}}
+/* thanh mục: nút chuyển mục, mờ dần ở mép khi còn mục bị khuất; nút chuyển ở cuối mỗi mục */
+.toc .wrap{overflow:visible;gap:0}
+.toc a.toc-home{position:static;box-shadow:none;background:none}
+.tabs-sc{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth}
+.tabs-sc::-webkit-scrollbar{display:none}
+.tabs-sc.f-l.f-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tabs-sc.f-l:not(.f-r){-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px);mask-image:linear-gradient(90deg,transparent,#000 28px)}
+.tabs-sc.f-r:not(.f-l){-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.tb-ar{flex:none;display:grid;place-items:center;width:30px;height:30px;margin:0 2px;padding:0 0 3px;border:1px solid var(--line);border-radius:50%;background:var(--surface);font:inherit;font-size:22px;line-height:1;font-weight:700;color:var(--brand-red);cursor:pointer}
+.tb-ar:hover:not(:disabled){border-color:var(--brand-red)}
+.tb-ar:disabled{color:var(--line-strong);cursor:default;opacity:.5}
+.ask-btn{position:static;box-shadow:none;margin-left:6px}
+@media (max-width:640px){.toc a.toc-home{padding-left:12px;padding-right:8px}.toc a{padding-left:9px;padding-right:9px}.tb-ar{width:28px;height:28px}}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:var(--s7) 0 0}
+.pager button{max-width:48%;padding:10px 16px;border:1px solid var(--line);border-radius:9999px;background:var(--surface);font:inherit;font-size:14px;font-weight:700;color:var(--ink-strong);cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pager button:hover{border-color:var(--brand-red);color:var(--brand-red)}
+.pager .pg-n{margin-left:auto}
+.pager button[hidden]{display:none}
+@media print{.pager,.tb-ar{display:none!important}}
+/* điện thoại, các mục sau Tổng quan: giữ biểu trưng phường, bỏ tiêu đề và dòng cập nhật cho gọn */
+@media screen and (max-width:760px){
+body.t-sub .hero-main,body.t-sub .mh-meta{display:none}
+body.t-sub .masthead{justify-content:center;padding-bottom:0;border-bottom:0}
+body.t-sub .hero-in{padding-top:10px;padding-bottom:12px}
+body.t-sub .lockup{padding:6px 14px 6px 8px}
+body.t-sub .lockup img{width:42px}
+body.t-sub .lockup .wm{font-size:17px;line-height:22px}
+body.t-sub .lockup .sl{font-size:10px;line-height:14px}
+}
+/* bảng chi tiết: dòng, cột gọn và đều */
+.full td,.full th{vertical-align:middle}
+.full td:first-child{width:44px;text-align:center}
+.full td:nth-child(2){min-width:300px;width:42%}
+.full td.cdt{width:1%;white-space:nowrap}
+.full td.num,.full th.num{white-space:nowrap;width:1%}
+.full td:nth-child(8){width:1%}
+.full tr.khoi td,.full tr.grp td,.full tr.grp2 td{text-align:left}
 </style>
 %%vb_an%%
 </head>
@@ -638,6 +675,8 @@ body.ask-on{overflow:hidden}
 <nav class="toc" aria-label="Các mục của trang">
   <div class="wrap" role="tablist">
     <a href="#tong-quan" class="toc-home" data-t="tong-quan"><img src="emblem.webp" alt="" width="22" height="23">Tổng quan</a>
+    <button type="button" class="tb-ar tb-prev" aria-label="Mục trước" title="Mục trước">&#8249;</button>
+    <div class="tabs-sc">
     <a href="#luy-ke" data-t="luy-ke">Theo kỳ</a>
     <a href="#dien-bien" data-t="dien-bien">Diễn biến</a>
     <a href="#moi-ngay" data-t="moi-ngay">Mỗi tuần cần</a>
@@ -647,6 +686,8 @@ body.ask-on{overflow:hidden}
     <a href="#bang-h" data-t="bang">Bảng chi tiết</a>
     <a href="#van-ban" data-t="van-ban">Văn bản</a>
     <a href="#kiem-tra" data-t="kiem-tra">Kiểm tra số liệu</a>
+    </div>
+    <button type="button" class="tb-ar tb-next" aria-label="Mục sau" title="Mục sau">&#8250;</button>
     <button type="button" class="ask-btn" aria-haspopup="dialog" aria-controls="ask" title="Hỏi nhanh về số liệu (phím /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Hỏi nhanh</span></button>
   </div>
 </nav>
@@ -799,6 +840,7 @@ body.ask-on{overflow:hidden}
     <div class="kt">%%kiem_tra%%</div>
   </section>
 
+  <nav class="pager" aria-label="Chuyển mục"><button type="button" class="pg-p"></button><button type="button" class="pg-n"></button></nav>
   <details class="notes fold" aria-label="Ghi chú">
     <summary><span class="f-c">Cách tính và ghi chú</span><span class="f-o">Thu gọn ghi chú</span></summary>
     <p>Đánh giá: so tỷ lệ giải ngân với tiến độ thời gian riêng của từng nguồn, dự án, tính từ ngày giao vốn đến hạn giải ngân. Bằng hoặc cao hơn là đạt tiến độ; thấp hơn là chậm tiến độ. Vốn cấp trên giao chưa đủ %%urgent_days%% ngày kể từ ngày giao mà chưa giải ngân hết được xếp cấp bách (mới giao, không đánh giá chậm, nhưng phải giải ngân hết trong năm 2026). Vốn ngân sách phường tính theo các nghị quyết HĐND phường đã phân bổ chi tiết cho dự án; phần UBND phường chưa giao chi tiết vẫn tính vào kế hoạch và tỷ lệ, được đánh dấu chờ UBND giao chi tiết; phần UBND phường đã giao chi tiết (như vốn chuẩn bị đầu tư) được đánh giá trên số đã giao, trong %%urgent_days%% ngày đầu ghi là mới giao chi tiết. Dự án đã phê duyệt quyết toán được đánh dấu đã quyết toán; số vốn dư sau quyết toán mà UBND phường đã đề nghị cấp có thẩm quyền điều chỉnh giảm vẫn giữ trong kế hoạch vốn cho đến khi có quyết định điều chỉnh, nhưng không tính vào số vốn còn phải giải ngân và mức cần giải ngân mỗi ngày. Hạn giải ngân: vốn năm 2025 kéo dài đến 31/12/2026; kế hoạch năm 2026 đến 31/01/2027; vốn bổ sung theo Nghị quyết số 27/NQ-HĐND và số 31/NQ-HĐND đến 31/12/2027 (khoản 1 Điều 72 Luật Đầu tư công số 58/2024/QH15).</p>
@@ -835,19 +877,31 @@ body.ask-on{overflow:hidden}
   var fcl=document.querySelector(".fclear");if(fcl)fcl.addEventListener("click",function(){f={khoi:"",nhom:"",xl:"",cdt:""};sync();apply();});
   apply();
   function go(o){f={khoi:o.khoi||"",nhom:o.nhom||"",xl:o.xl||"",cdt:o.cdt||""};sync();apply();goto("du-an",{top:1});}
-  var tlinks=[].slice.call(document.querySelectorAll(".toc a[data-t]")),tbar=document.querySelector(".toc .wrap"),hero=document.querySelector(".hero");
+  var tlinks=[].slice.call(document.querySelectorAll(".toc a[data-t]")),tbar=document.querySelector(".toc .tabs-sc"),hero=document.querySelector(".hero");
   var panes=[].slice.call(document.querySelectorAll("main [data-tab]"));
   function tabOf(el){var s=el&&el.closest?el.closest("[data-tab]"):null;return s?s.getAttribute("data-tab"):null;}
   function navTop(){return hero?hero.offsetTop+hero.offsetHeight:0;}
-  function show(t){document.body.classList.add("tabbed");
+  function show(t){document.body.classList.add("tabbed");document.body.classList.toggle("t-sub",t!=="tong-quan");
     panes.forEach(function(p){p.classList.toggle("act",p.getAttribute("data-tab")===t);});
     tlinks.forEach(function(a){var on=a.getAttribute("data-t")===t;a.classList.toggle("on",on);a.setAttribute("aria-selected",on?"true":"false");
-      if(on&&tbar&&!a.classList.contains("toc-home")){var hm=tbar.querySelector(".toc-home"),hw=hm?hm.offsetWidth:0,L=a.offsetLeft-hw-16,R=a.offsetLeft+a.offsetWidth-tbar.clientWidth+16;
+      if(on&&tbar&&!a.classList.contains("toc-home")){var L=a.offsetLeft-24,R=a.offsetLeft+a.offsetWidth-tbar.clientWidth+24;
         if(tbar.scrollLeft>L)tbar.scrollTo({left:Math.max(0,L),behavior:"smooth"});else if(tbar.scrollLeft<R)tbar.scrollTo({left:R,behavior:"smooth"});}});
-    if(t==="bang"){var d=document.getElementById("bang");if(d)d.open=true;}}
+    if(t==="bang"){var d=document.getElementById("bang");if(d)d.open=true;}
+    curT=t;navUi();}
+  var curT="tong-quan",pgP=document.querySelector(".pg-p"),pgN=document.querySelector(".pg-n"),tbP=document.querySelector(".tb-prev"),tbN=document.querySelector(".tb-next");
+  function order(){return tlinks.filter(function(a){return a.offsetParent!==null||a.classList.contains("toc-home");});}
+  function nb(d){var o=order(),i=o.map(function(a){return a.getAttribute("data-t");}).indexOf(curT);return o[i+d]||null;}
+  function navUi(){var p=nb(-1),n=nb(1);
+    if(tbP)tbP.disabled=!p;if(tbN)tbN.disabled=!n;
+    if(pgP){pgP.hidden=!p;if(p)pgP.textContent="‹ "+p.textContent.trim();}
+    if(pgN){pgN.hidden=!n;if(n)pgN.textContent=n.textContent.trim()+" ›";}
+    edge();}
+  function edge(){if(!tbar)return;var w=tbar.scrollWidth-tbar.clientWidth;tbar.classList.toggle("f-l",tbar.scrollLeft>4);tbar.classList.toggle("f-r",tbar.scrollLeft<w-4);}
+  function step(d){var a=nb(d);if(a)goto(a.getAttribute("href").slice(1),{top:1});}
+  var mob=window.matchMedia("(max-width:760px)");
   function goto(id,o){o=o||{};var el=document.getElementById(id);if(!el)return false;var t=tabOf(el);if(!t)return false;show(t);
     var pane=el.closest("[data-tab]"),head=el===pane||el===pane.querySelector("h2");
-    if(head){var y=navTop();if(!o.load&&(window.scrollY>y||o.top))window.scrollTo({top:y});}
+    if(head){var y=(mob.matches&&t!=="tong-quan")?0:navTop();if(!o.load&&(window.scrollY>y||o.top))window.scrollTo({top:y});}
     else{if(el.tagName==="DETAILS")el.open=true;el.scrollIntoView({block:o.center?"center":"start"});}
     if(!o.nohash){try{history.replaceState(null,"","#"+id);}catch(x){}}
     return true;}
@@ -856,7 +910,7 @@ body.ask-on{overflow:hidden}
   function drill(el,fn,label){if(!el)return;el.classList.add("drill");el.setAttribute("tabindex","0");el.setAttribute("role","link");if(label)el.setAttribute("title",label);
     el.addEventListener("click",function(e){if(e.target.closest("a,button:not(.go)"))return;fn();});
     el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();fn();}});}
-  function addGo(el,text){var b=document.createElement("button");b.type="button";b.className="go";b.tabIndex=-1;b.textContent=text+" \u203A";el.appendChild(b);}
+  function addGo(el,text){var b=document.createElement("button");b.type="button";b.className="go";b.tabIndex=-1;b.textContent=text+" ›";el.appendChild(b);}
   var nhomOf={};document.querySelectorAll('.fpanel select[data-f="nhom"] option').forEach(function(c){var m=(c.textContent||"").match(/^([AB]\d+)\./);if(m)nhomOf[m[1]]=c.value;});
   function nTiles(o){return tiles.filter(function(t){return(!o.khoi||t.dataset.khoi===o.khoi)&&(!o.nhom||(" "+t.dataset.nhom+" ").indexOf(" "+o.nhom+" ")>=0)&&(!o.cdt||t.dataset.cdt===o.cdt);}).length;}
   // thẻ theo cấp giao vốn
@@ -1015,6 +1069,18 @@ body.ask-on{overflow:hidden}
   var top=document.querySelector(".totop");
   window.addEventListener("scroll",function(){if(top)top.classList.toggle("show",window.scrollY>600);},{passive:true});
   if(top)top.addEventListener("click",function(){window.scrollTo({top:0});});
+  if(tbP)tbP.addEventListener("click",function(){step(-1);});
+  if(tbN)tbN.addEventListener("click",function(){step(1);});
+  if(pgP)pgP.addEventListener("click",function(){step(-1);});
+  if(pgN)pgN.addEventListener("click",function(){step(1);});
+  if(tbar){tbar.addEventListener("scroll",edge,{passive:true});window.addEventListener("resize",edge);}
+  /* điện thoại: vuốt ngang trên nội dung để chuyển mục */
+  (function(){var x0=0,y0=0,t0=0,ok=false,m=document.querySelector("main");if(!m)return;
+    m.addEventListener("touchstart",function(e){if(e.touches.length!==1){ok=false;return;}var el=e.target;
+      ok=!(el.closest&&el.closest(".table-wrap,.ar-w,.tabs-sc,.chart,svg,input,select,textarea,.ask,.vx,[data-noswipe]"));
+      x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();},{passive:true});
+    m.addEventListener("touchend",function(e){if(!ok)return;ok=false;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;
+      if(Date.now()-t0<700&&Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8){step(dx<0?1:-1);}},{passive:true});})();
   window.addEventListener("beforeprint",function(){document.body.classList.add("printing");});
   window.addEventListener("afterprint",function(){document.body.classList.remove("printing");});
   var h0=decodeURIComponent(location.hash.slice(1));
