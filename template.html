@@ -500,6 +500,9 @@ a.ch-go .ch-n::after{content:" \203A";font-weight:800;color:var(--brand-red)}
 .nd-k{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
 .nd .lead{padding:0 0 var(--s3);font-size:15px;line-height:25px;max-width:none}
 .nd .kt-chip{margin:0}
+.nd-l{margin:0 0 var(--s3);padding-left:20px;display:grid;gap:6px;font-size:15px;line-height:24px;color:var(--ink-strong)}
+.nd-l li::marker{color:var(--ink-muted)}
+.kn-ul{margin:6px 0 6px;padding-left:18px;display:grid;gap:3px;list-style:disc}
 .kn{padding:var(--s4) var(--s6) var(--s5);border-top:1px solid var(--line)}
 .kn ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14.5px;line-height:23px}
 .kn li::marker{font-weight:800;color:var(--ink-muted)}
@@ -749,7 +752,7 @@ body.printing:not(.print-table) .tile-big{font-size:18px;line-height:22px}
   <section class="bt" id="tong-quan" data-tab="tong-quan" aria-label="Tổng quan">
     <button type="button" class="ask-open" aria-haspopup="dialog" aria-controls="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Hỏi nhanh: tiến độ dự án Cao Đạt, vốn tỉnh giao chậm tiến độ, tuần này cần giải ngân bao nhiêu...</span></button>
     %%ban_tin%%
-    <div class="nd"><p class="nd-k">Nhận định</p><p class="lead">%%take%%</p><a class="kt-chip" href="#kiem-tra"><i></i>Kiểm tra số liệu: %%kt_sum%% nội dung đạt</a></div>
+    <div class="nd"><p class="nd-k">Nhận định</p><ul class="nd-l">%%take%%</ul><a class="kt-chip" href="#kiem-tra"><i></i>Kiểm tra số liệu: %%kt_sum%% nội dung đạt</a></div>
     %%kien_nghi%%
   </section>
 
@@ -782,10 +785,10 @@ body.printing:not(.print-table) .tile-big{font-size:18px;line-height:22px}
 
   <section data-tab="dien-bien" aria-labelledby="dien-bien">
     <h2 id="dien-bien">Diễn biến lũy kế</h2>
-    <p class="sub">Đường xanh là số đã giải ngân cộng dồn theo ngày. Đường vàng là mức cần đạt: mỗi nguồn vốn tính từ ngày được giao (Tỉnh, HĐND phường giao) và giải ngân đều đến hạn của nguồn đó, nên đường gãy khúc, dốc lên tại các ngày giao vốn (chấm vàng nhỏ). Đường đỏ chấm là quãng còn lại phải đi để hết kế hoạch đúng hạn 31/01/2027. Biểu đồ tính trên %%kh_ref%% kế hoạch vốn có hạn giải ngân đến 31/01/2027; vốn HĐND phường bổ sung sau ngày %%b_cut%% có hạn đến 31/12/2027 nên không đưa vào.</p>
+    <p class="sub">Đường xanh là số đã giải ngân cộng dồn theo ngày. Đường vàng là số phải đạt: mỗi nguồn vốn được chia đều theo thời gian, từ ngày Tỉnh hoặc HĐND phường giao vốn đến hạn giải ngân, nên đường dốc lên tại các ngày giao vốn (chấm vàng nhỏ). Đường đỏ chấm là quãng còn lại phải đi để hết kế hoạch đúng hạn 31/01/2027. Biểu đồ tính trên %%kh_ref%% kế hoạch vốn có hạn giải ngân đến 31/01/2027; vốn HĐND phường bổ sung sau ngày %%b_cut%% có hạn đến 31/12/2027 nên không đưa vào.</p>
     <div class="card">
       %%trend%%
-      <div class="legend"><span><i class="lg-gn"></i>Đã giải ngân lũy kế</span><span><i class="lg-time"></i>Cần đạt tính từ ngày giao vốn</span><span><i class="lg-need"></i>Cần đạt đến hạn</span><span><i class="lg-plan"></i>Kế hoạch vốn có hạn đến 31/01/2027</span></div>
+      <div class="legend"><span><i class="lg-gn"></i>Đã giải ngân lũy kế</span><span><i class="lg-time"></i>Phải đạt (tính từ ngày giao vốn)</span><span><i class="lg-need"></i>Cần đạt đến hạn</span><span><i class="lg-plan"></i>Kế hoạch vốn có hạn đến 31/01/2027</span></div>
     </div>
   </section>
 
@@ -805,7 +808,7 @@ body.printing:not(.print-table) .tile-big{font-size:18px;line-height:22px}
   <section data-tab="theo-nguon" aria-labelledby="theo-nguon">
     <h2 id="theo-nguon">Theo nguồn vốn</h2>
     <details class="leg"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Chú giải màu thanh và vạch tiến độ</summary>
-      <div class="blegend"><span><i class="fill-ok"></i>Đạt tiến độ</span><span><i class="fill-warn"></i>Chậm tiến độ</span><span><i class="fill-late"></i>Cấp bách (vốn cấp trên giao chưa đủ %%urgent_days%% ngày)</span><span><i class="fill-new"></i>Mới giao chi tiết (vốn HĐND phường, UBND phường giao chưa đủ %%urgent_days%% ngày)</span><span><i class="fill-neutral"></i>Chờ UBND giao chi tiết</span><span><i class="fill-done"></i>Đã quyết toán (vốn dư đã đề nghị điều chỉnh giảm)</span><span><em></em>Tiến độ thời gian tính từ ngày giao vốn đến hạn</span></div>
+      <div class="blegend"><span><i class="fill-ok"></i>Đạt tiến độ</span><span><i class="fill-warn"></i>Chậm tiến độ</span><span><i class="fill-late"></i>Cấp bách (vốn cấp trên giao chưa đủ %%urgent_days%% ngày)</span><span><i class="fill-new"></i>Mới giao chi tiết (vốn HĐND phường, UBND phường giao chưa đủ %%urgent_days%% ngày)</span><span><i class="fill-neutral"></i>Chờ UBND giao chi tiết</span><span><i class="fill-done"></i>Đã quyết toán (vốn dư đã đề nghị điều chỉnh giảm)</span><span><em></em>Vạch đỏ: mức phải đạt đến nay (tính từ ngày giao vốn)</span></div>
     </details>
     <div class="sources">
 %%sources%%
@@ -896,7 +899,7 @@ body.printing:not(.print-table) .tile-big{font-size:18px;line-height:22px}
   <nav class="pager" aria-label="Chuyển mục"><button type="button" class="pg-p"></button><button type="button" class="pg-n"></button></nav>
   <details class="notes fold" aria-label="Ghi chú">
     <summary><span class="f-c">Cách tính và ghi chú</span><span class="f-o">Thu gọn ghi chú</span></summary>
-    <p>Đánh giá: so tỷ lệ giải ngân với tiến độ thời gian riêng của từng nguồn, dự án, tính từ ngày giao vốn đến hạn giải ngân. Bằng hoặc cao hơn là đạt tiến độ; thấp hơn là chậm tiến độ. Vốn cấp trên giao chưa đủ %%urgent_days%% ngày kể từ ngày giao mà chưa giải ngân hết được xếp cấp bách (mới giao, không đánh giá chậm, nhưng phải giải ngân hết trong năm 2026). Vốn ngân sách phường tính theo các nghị quyết HĐND phường đã phân bổ chi tiết cho dự án; phần UBND phường chưa giao chi tiết vẫn tính vào kế hoạch và tỷ lệ, được đánh dấu chờ UBND giao chi tiết; phần UBND phường đã giao chi tiết (như vốn chuẩn bị đầu tư) được đánh giá trên số đã giao, trong %%urgent_days%% ngày đầu ghi là mới giao chi tiết. Dự án đã phê duyệt quyết toán được đánh dấu đã quyết toán; số vốn dư sau quyết toán mà UBND phường đã đề nghị cấp có thẩm quyền điều chỉnh giảm vẫn giữ trong kế hoạch vốn cho đến khi có quyết định điều chỉnh, nhưng không tính vào số vốn còn phải giải ngân và mức cần giải ngân mỗi ngày. Hạn giải ngân: vốn năm 2025 kéo dài đến 31/12/2026; kế hoạch năm 2026 đến 31/01/2027; vốn bổ sung theo Nghị quyết số 27/NQ-HĐND và số 31/NQ-HĐND đến 31/12/2027 (khoản 1 Điều 72 Luật Đầu tư công số 58/2024/QH15).</p>
+    <p>Đánh giá: so tỷ lệ đã giải ngân với mức phải đạt đến nay của từng nguồn, dự án. Mức phải đạt tính bằng cách chia đều số vốn theo thời gian, từ ngày được giao vốn đến hạn giải ngân. Bằng hoặc cao hơn là đạt tiến độ; thấp hơn là chậm tiến độ. Vốn cấp trên giao chưa đủ %%urgent_days%% ngày kể từ ngày giao mà chưa giải ngân hết được xếp cấp bách (mới giao, không đánh giá chậm, nhưng phải giải ngân hết trong năm 2026). Vốn ngân sách phường tính theo các nghị quyết HĐND phường đã phân bổ chi tiết cho dự án; phần UBND phường chưa giao chi tiết vẫn tính vào kế hoạch và tỷ lệ, được đánh dấu chờ UBND giao chi tiết; phần UBND phường đã giao chi tiết (như vốn chuẩn bị đầu tư) được đánh giá trên số đã giao, trong %%urgent_days%% ngày đầu ghi là mới giao chi tiết. Dự án đã phê duyệt quyết toán được đánh dấu đã quyết toán; số vốn dư sau quyết toán mà UBND phường đã đề nghị cấp có thẩm quyền điều chỉnh giảm vẫn giữ trong kế hoạch vốn cho đến khi có quyết định điều chỉnh, nhưng không tính vào số vốn còn phải giải ngân và mức cần giải ngân mỗi ngày. Hạn giải ngân: vốn năm 2025 kéo dài đến 31/12/2026; kế hoạch năm 2026 đến 31/01/2027; vốn bổ sung theo Nghị quyết số 27/NQ-HĐND và số 31/NQ-HĐND đến 31/12/2027 (khoản 1 Điều 72 Luật Đầu tư công số 58/2024/QH15).</p>
     <p>Số giải ngân theo kỳ: đến ngày 30/11/2026 tính theo ngày hoàn thành thanh toán; từ ngày 01/12/2026 tính theo ngày số liệu được cập nhật trên bảng theo dõi. Tỷ lệ lũy kế tính trên tổng kế hoạch vốn hiện hành. Danh mục 10 dự án bổ sung theo Biểu 02 kèm theo Nghị quyết số 27/NQ-HĐND ngày 06/10/2026; 06 dự án phân bổ vốn ngân sách phường và kế hoạch vốn năm 2026 của 02 dự án nhà văn hóa cộng đồng theo Biểu 02 kèm theo Nghị quyết số 31/NQ-HĐND ngày 10/11/2026 của HĐND phường.</p>
     <p>Vốn chuyển đổi số và chương trình mục tiêu quốc gia chỉ gồm các dự án đầu tư; các khoản chi thường xuyên không đưa vào trang này. Tổng mức đầu tư, chủ đầu tư theo quyết định phê duyệt dự án, quyết định chủ trương đầu tư hoặc quyết định phê duyệt quyết toán của UBND phường.</p>
   </details>
@@ -1195,7 +1198,7 @@ function proj(P,f){var rs=srcs(P,f),n=rs.length,K=P.kh,g=P.gn,con=Math.max(K-g-P
   var s='<div class="ar-c"><p class="ar-n">'+es(P.ten)+'</p><p class="ar-v"><b>'+pc(g,K)+'</b>đã giải ngân '+ty(g)+' / '+ty(K)+' kế hoạch vốn</p>';
   s+='<p class="ar-a">'+(n>1?'Dự án được bố trí <b>'+ty(K)+'</b> từ '+n+' nguồn vốn ('+rs.map(function(r){return r.ma+' '+es(r.sh)+' '+ty(r.kh);}).join('; ')+')':'Dự án được bố trí <b>'+ty(K)+'</b> từ nguồn '+rs[0].ma+' '+es(rs[0].sh))+
      '; đã giải ngân <b>'+ty(g)+'</b>, đạt <b>'+pc(g,K)+'</b>; còn phải giải ngân <b>'+ty(con)+'</b>'+(P.du?' (vốn dư '+ty(P.du)+' đã đề nghị điều chỉnh giảm)':'')+'.</p>';
-  s+='<p class="ar-s">'+rs.map(function(r){return (n>1?'Nguồn '+r.ma+': ':'')+'đạt '+pc(r.gn,r.kh)+', hạn giải ngân '+r.due+(r.od?', mức cần đạt tính từ ngày giao vốn '+r.od:'')+', '+r.xl.toLowerCase();}).join('; ').replace(/^./,function(x){return x.toUpperCase();})+'.'+(P.cdtn?' Chủ đầu tư: '+es(P.cdtn)+'.':'')+'</p>';
+  s+='<p class="ar-s">'+rs.map(function(r){return (n>1?'Nguồn '+r.ma+': ':'')+'đạt '+pc(r.gn,r.kh)+', hạn giải ngân '+r.due+(r.od?', đến nay phải đạt '+r.od:'')+', '+r.xl.toLowerCase();}).join('; ').replace(/^./,function(x){return x.toUpperCase();})+'.'+(P.cdtn?' Chủ đầu tư: '+es(P.cdtn)+'.':'')+'</p>';
   if(n>1)s+='<div class="ar-w"><table class="ar-t"><thead><tr><th>Nguồn vốn</th><th class="num">Kế hoạch</th><th class="num">Đã giải ngân</th><th class="num">Tỷ lệ</th><th>Đánh giá</th></tr></thead><tbody>'+
      rs.map(function(r){return '<tr><td>'+r.ma+'<small>'+es(r.sh)+' · hạn '+r.due+'</small></td><td class="num">'+vi(r.kh/1e9,2)+'</td><td class="num">'+vi(r.gn/1e9,2)+'</td><td class="num">'+pc(r.gn,r.kh)+'</td><td><span class="badge badge-'+r.b+'">'+es(r.xl)+'</span></td></tr>';}).join('')+
      '</tbody><tfoot><tr><td>Cộng</td><td class="num">'+vi(K/1e9,2)+'</td><td class="num">'+vi(g/1e9,2)+'</td><td class="num">'+pc(g,K)+'</td><td></td></tr></tfoot></table></div><p class="ar-s">Đơn vị: tỷ đồng.</p>';
@@ -1213,7 +1216,7 @@ function run(raw){var qn=nd(raw),f={ma:[],khoi:"",xl:"",cdt:"",week:0,zero:0},re
   var filt=f.ma.length||f.khoi||f.xl||f.cdt||f.zero,h="";
   if(f.week&&!filt&&!toks.length){
     h='<p class="ar-a">Tuần này ('+es(D.tuan)+') cần giải ngân <b>'+ty(D.can_tuan)+'</b>; đã giải ngân <b>'+ty(D.tuan_gn)+'</b>, đạt <b>'+pc(D.tuan_gn,D.can_tuan)+'</b> mức cần.</p>'+
-      '<p class="ar-s">Mức cần của tuần là số vốn còn lại của từng nguồn chia cho số tuần còn đến hạn giải ngân của nguồn đó. Lũy kế đến '+es(D.upd)+': đã giải ngân '+ty(D.gn)+' / '+ty(D.kh)+', đạt '+pc(D.gn,D.kh)+'; mức cần đạt tính từ ngày giao vốn '+es(D.tg)+'.</p>'+
+      '<p class="ar-s">Mức cần của tuần là số vốn còn lại của từng nguồn chia cho số tuần còn đến hạn giải ngân của nguồn đó. Lũy kế đến '+es(D.upd)+': đã giải ngân '+ty(D.gn)+' / '+ty(D.kh)+', đạt '+pc(D.gn,D.kh)+'; đến nay phải đạt '+es(D.tg)+'.</p>'+
       '<button type="button" class="ar-go" data-goto="moi-ngay">Xem chi tiết theo từng nguồn ›</button>';
     out.innerHTML=h;return;}
   var cs=D.cards.filter(function(c){if(f.khoi&&c.khoi!==f.khoi)return false;if(f.ma.length&&!c.parts.some(function(p){return f.ma.indexOf(p.ma)>=0;}))return false;
@@ -1230,7 +1233,7 @@ function run(raw){var qn=nd(raw),f={ma:[],khoi:"",xl:"",cdt:"",week:0,zero:0},re
     h=(PG.length>1?'<p class="ar-s">Có '+PG.length+' dự án khớp'+(lab?' ('+es(lab)+')':'')+'; cộng đã giải ngân '+ty(Gn)+' / '+ty(K)+', đạt '+pc(Gn,K)+'.</p>':'')+PG.map(function(P){return proj(P,f);}).join("");
   }else{
     h='<p class="ar-a"><b>'+es(lab||"Các dự án khớp")+'</b>: '+PG.length+' dự án, kế hoạch vốn <b>'+ty(K)+'</b>, đã giải ngân <b>'+ty(Gn)+'</b>, đạt <b>'+pc(Gn,K)+'</b>; còn phải giải ngân '+ty(Math.max(K-Gn,0))+'.</p>'+
-      '<p class="ar-s">Đánh giá theo nguồn vốn: '+es(xlTxt)+'. Mức cần đạt chung'+(f.khoi?' của khối '+f.khoi:'')+' tính từ ngày giao vốn: '+es(f.khoi==="A"?D.tgA:f.khoi==="B"?D.tgB:D.tg)+' (còn '+D.con_ngay+' ngày đến hạn 31/01/2027).</p>'+knG(cs)+
+      '<p class="ar-s">Đánh giá theo nguồn vốn: '+es(xlTxt)+'. Đến nay phải đạt'+(f.khoi?' (khối '+f.khoi+')':'')+': '+es(f.khoi==="A"?D.tgA:f.khoi==="B"?D.tgB:D.tg)+' (còn '+D.con_ngay+' ngày đến hạn 31/01/2027).</p>'+knG(cs)+
       '<div class="ar-w"><table class="ar-t"><thead><tr><th>Dự án</th><th class="num">Kế hoạch</th><th class="num">Đã giải ngân</th><th class="num">Tỷ lệ</th><th>Đánh giá</th></tr></thead><tbody>'+
       PG.map(function(P){var rs=srcs(P,f),bs={};rs.forEach(function(r){bs[r.xl]=r.b;});return '<tr><td><button type="button" data-id="'+P.cs[0].id+'">'+es(P.ten)+'</button><small>'+rs.map(function(r){return r.ma+' · '+es(r.sh);}).join('; ')+'</small></td><td class="num">'+vi(P.kh/1e9,2)+'</td><td class="num">'+vi(P.gn/1e9,2)+'</td><td class="num">'+pc(P.gn,P.kh)+'</td><td>'+Object.keys(bs).map(function(x){return '<span class="badge badge-'+bs[x]+'">'+es(x)+'</span>';}).join(' ')+'</td></tr>';}).join("")+
       '</tbody><tfoot><tr><td>Cộng '+PG.length+' dự án</td><td class="num">'+vi(K/1e9,2)+'</td><td class="num">'+vi(Gn/1e9,2)+'</td><td class="num">'+pc(Gn,K)+'</td><td></td></tr></tfoot></table></div><p class="ar-s">Đơn vị: tỷ đồng. Dự án được bố trí từ nhiều nguồn vốn gộp thành một dòng. Bấm tên dự án để mở thẻ dự án.</p>';
@@ -1239,7 +1242,7 @@ function run(raw){var qn=nd(raw),f={ma:[],khoi:"",xl:"",cdt:"",week:0,zero:0},re
   }
   out.innerHTML=h;}
 function knG(cs){var n=0,g=0,m=0,c0=0;cs.forEach(function(c){if(c.gap>0){n++;g+=c.gap;}if(c.moi)m++;if(c.cho)c0++;});
-  var a=[];if(n)a.push(n+' dự án chậm tiến độ cần giải ngân thêm '+ty(g)+' để bắt kịp mức cần đạt');if(m)a.push(m+' dự án mới giao vốn chưa giải ngân cần khẩn trương ký hợp đồng, tạm ứng');if(c0)a.push(c0+' dự án có vốn chờ giao chi tiết cần hoàn thiện hồ sơ để UBND phường giao sớm');
+  var a=[];if(n)a.push(n+' dự án chậm, cần giải ngân thêm '+ty(g)+' cho kịp mức phải đạt');if(m)a.push(m+' dự án mới giao vốn chưa giải ngân cần khẩn trương ký hợp đồng, tạm ứng');if(c0)a.push(c0+' dự án còn vốn chưa được giao, cần hoàn thiện hồ sơ để UBND phường giao sớm');
   return a.length?'<p class="ar-note ar-kn"><b>Kiến nghị, đôn đốc:</b> '+es(a.join('; '))+'.</p>':'';}
 function open(){back=document.activeElement;box.hidden=false;document.body.classList.add("ask-on");setTimeout(function(){q.focus();q.select();},30);}
 function close(){box.hidden=true;document.body.classList.remove("ask-on");if(back&&back.focus)try{back.focus();}catch(e){}}
