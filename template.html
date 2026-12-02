@@ -551,6 +551,21 @@ a.ch-go .ch-n::after{content:" \203A";font-weight:800;color:var(--brand-red)}
 .full tr.tg.col>td:first-child::before{content:"\25B8"}
 .notes>summary{cursor:pointer;font-weight:700;color:var(--ink-strong)}
 .notes[open]>summary{margin-bottom:var(--s3)}
+/* bảng chi tiết: cột tên dự án nhận phần rộng dư; cố định dòng tiêu đề, dòng khối, nguồn vốn khi cuộn */
+@media screen{
+.full td.cdt,.full th:nth-child(3){padding-right:var(--s2)}
+.full thead th{position:sticky;top:var(--st-h,0px);z-index:4}
+.full thead th:first-child,.full thead th:nth-child(2){z-index:5}
+.full tr.khoi>td,.full tr.grp>td,.full tr.grp2>td{position:sticky;z-index:3}
+.full tr.khoi>td.gl,.full tr.grp>td.gl,.full tr.grp2>td.gl{z-index:4}
+.full tr.grp>td{background:var(--surface-muted)}.full tr.grp2>td{background:var(--surface-sunken)}
+}
+@media screen and (min-width:901px){#bang .table-wrap{overflow:visible}
+#bang table.full{table-layout:fixed;width:100%;min-width:0}
+#bang .full thead th:nth-child(1){width:48px}#bang .full thead th:nth-child(2){width:auto}#bang .full thead th:nth-child(3){width:168px}
+#bang .full thead th:nth-child(4){width:92px}#bang .full thead th:nth-child(5),#bang .full thead th:nth-child(6){width:84px}#bang .full thead th:nth-child(7){width:64px}#bang .full thead th:nth-child(8){width:150px}
+#bang .full td:nth-child(2){min-width:0;width:auto}#bang .full td.cdt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media screen and (max-width:900px){#bang .table-wrap{overflow:auto;max-height:calc(100vh - 150px);overscroll-behavior:contain}}
 @media print{.full tr[hidden]{display:table-row!important}.full tr.tg>td:first-child::before{content:none}.tree-t{display:none!important}}
 @media screen and (prefers-color-scheme:dark){.toc a.toc-home{background:#12181b}.sp-a{fill:rgba(111,208,122,.16)}.sp-l{stroke:#6fd07a}}
 .ask-btn{position:sticky;right:0;flex:none;display:inline-flex;align-items:center;gap:6px;margin:0 0 0 auto;padding:7px 14px;border:1px solid var(--line);border-radius:9999px;background:#fff;font:inherit;font-size:13px;font-weight:700;color:var(--brand-red);cursor:pointer;box-shadow:-14px 0 12px -8px rgba(255,255,255,.95)}
@@ -918,6 +933,23 @@ body.printing:not(.print-table) .tile-big{font-size:18px;line-height:22px}
     <p class="ask-ft">Trả lời tự động từ số liệu trên trang (đến %%upd%%), không dùng trí tuệ nhân tạo. Tìm theo tên dự án, nguồn vốn (vốn tỉnh giao, kéo dài, chuyển đổi số, NQ 27...), chủ đầu tư, đánh giá (chậm tiến độ, cấp bách...).</p>
   </div>
 </div>
+<script>
+(function(){var t=document.querySelector("#bang table.full");if(!t)return;var w=t.closest(".table-wrap"),toc=document.querySelector(".toc");
+function fix(){if(window.matchMedia("print").matches)return;
+  var inner=getComputedStyle(w).overflowY!=="visible",base=0;
+  if(!inner&&toc){var cs=getComputedStyle(toc);base=(parseFloat(cs.top)||0)+toc.offsetHeight;}
+  var th=t.tHead?t.tHead.rows[0].offsetHeight:0;t.style.setProperty("--st-h",base+"px");
+  var y1=base+th,kh=0,g2=0;
+  [].forEach.call(t.tBodies[0].rows,function(r){var c=r.classList,top=null;
+    if(c.contains("khoi")){kh=r.offsetHeight||kh;g2=0;top=y1;}
+    else if(c.contains("grp2")){top=y1+kh;g2=r.offsetHeight||g2;}
+    else if(c.contains("grp")){top=y1+kh+g2;}
+    if(top!==null)[].forEach.call(r.cells,function(td){td.style.top=top+"px";});});}
+fix();window.addEventListener("resize",fix);document.addEventListener("click",function(e){if(e.target.closest("#bang,.toc"))setTimeout(fix,60);});
+window.addEventListener("afterprint",fix);
+w.addEventListener("scroll",function(){if(getComputedStyle(w).overflowY==="visible"||!toc)return;var tb=toc.getBoundingClientRect().bottom,wt=w.getBoundingClientRect().top;if(wt<tb-1||wt>tb+40)window.scrollBy(0,wt-tb);},{passive:true});new MutationObserver(function(){fix();}).observe(document.body,{attributes:true,attributeFilter:["class"]});
+})();
+</script>
 <script type="application/json" id="hoi-data">%%hoi_json%%</script>
 <script>
 (function(){
