@@ -223,8 +223,8 @@ CAP_NHAT = [
     ("1994", "Nguyễn Đình Thi", 'UBND phường giao chi tiết kế hoạch vốn chuẩn bị đầu tư tại Quyết định số 1994/QĐ-UBND ngày 03/11/2026. Ngày 26/10/2026 chủ đầu tư phê duyệt dự toán và kế hoạch lựa chọn nhà thầu. Ngày 04/12/2026, chủ đầu tư trình thẩm định, phê duyệt dự án (Tờ trình số 126/TTr-CUDVSN); kết quả thẩm định tổng mức đầu tư 4.884.692.000 đồng (Công văn số 74/CV-CUDVSN).'),
     ("1994", "Tăng Bạt Hổ", 'UBND phường giao chi tiết kế hoạch vốn chuẩn bị đầu tư tại Quyết định số 1994/QĐ-UBND ngày 03/11/2026. Ngày 26/10/2026 chủ đầu tư phê duyệt dự toán và kế hoạch lựa chọn nhà thầu. Ngày 04/12/2026, chủ đầu tư trình thẩm định, phê duyệt dự án (Tờ trình số 125/TTr-CUDVSN); kết quả thẩm định tổng mức đầu tư 5.117.649.000 đồng (Công văn số 73/CV-CUDVSN).'),
     ("1994", "Phạm Văn Đồng", 'UBND phường giao chi tiết kế hoạch vốn chuẩn bị đầu tư tại Quyết định số 1994/QĐ-UBND ngày 03/11/2026. Ngày 26/10/2026 chủ đầu tư phê duyệt dự toán và kế hoạch lựa chọn nhà thầu. Ngày 06/12/2026, chủ đầu tư trình thẩm định, phê duyệt dự án (Tờ trình số 143/TTr-CUDVSN); kết quả thẩm định tổng mức đầu tư 5.555.000.000 đồng (Công văn số 76/CV-CUDVSN).'),
-    ("1994", "Hoàng Minh Giám", 'UBND phường giao chi tiết kế hoạch vốn chuẩn bị đầu tư tại Quyết định số 1994/QĐ-UBND ngày 03/11/2026. Dự án đã được phê duyệt tại Quyết định số 2206/QĐ-UBND ngày 03/12/2026 của UBND phường, tổng mức đầu tư 1.800.000.000 đồng; ngày 06/12/2026, chủ đầu tư phê duyệt kế hoạch lựa chọn nhà thầu (Quyết định số 246/QĐ-CUDVSN). UBND phường đã giao chi tiết kế hoạch vốn (đợt 6) để thực hiện dự án; số vốn đã giao chi tiết cập nhật theo bảng theo dõi.'),
-    ("1994", "Ama Khê", 'UBND phường giao chi tiết kế hoạch vốn chuẩn bị đầu tư tại Quyết định số 1994/QĐ-UBND ngày 03/11/2026. Dự án đã được phê duyệt tại Quyết định số 2198/QĐ-UBND ngày 03/12/2026 của UBND phường, tổng mức đầu tư 5.600.000.000 đồng; ngày 06/12/2026, chủ đầu tư phê duyệt kế hoạch lựa chọn nhà thầu (Quyết định số 245/QĐ-CUDVSN). UBND phường đã giao chi tiết kế hoạch vốn (đợt 6) để thực hiện dự án; số vốn đã giao chi tiết cập nhật theo bảng theo dõi.'),
+    ("1994", "Hoàng Minh Giám", 'UBND phường giao chi tiết kế hoạch vốn chuẩn bị đầu tư tại Quyết định số 1994/QĐ-UBND ngày 03/11/2026. Dự án đã được phê duyệt tại Quyết định số 2206/QĐ-UBND ngày 03/12/2026 của UBND phường, tổng mức đầu tư 1.800.000.000 đồng; ngày 06/12/2026, chủ đầu tư phê duyệt kế hoạch lựa chọn nhà thầu (Quyết định số 246/QĐ-CUDVSN).'),
+    ("1994", "Ama Khê", 'UBND phường giao chi tiết kế hoạch vốn chuẩn bị đầu tư tại Quyết định số 1994/QĐ-UBND ngày 03/11/2026. Dự án đã được phê duyệt tại Quyết định số 2198/QĐ-UBND ngày 03/12/2026 của UBND phường, tổng mức đầu tư 5.600.000.000 đồng; ngày 06/12/2026, chủ đầu tư phê duyệt kế hoạch lựa chọn nhà thầu (Quyết định số 245/QĐ-CUDVSN).'),
     ("1994", "hội nghị truyền hình", 'UBND phường giao chi tiết kế hoạch vốn chuẩn bị đầu tư tại Quyết định số 1994/QĐ-UBND ngày 03/11/2026. Ngày 02/12/2026, Sở Khoa học và Công nghệ có ý kiến về dự án (Công văn số 6606/SKHCN-CĐS); ngày 06/12/2026, chủ đầu tư trình Hội đồng thẩm định dự án đầu tư chuyển đổi số phường thẩm định dự án (Tờ trình số 142/TTr-CUDVSN), tổng mức đầu tư 8.152.000.000 đồng.'),
     ("1994", "phòng họp không giấy", 'UBND phường giao chi tiết kế hoạch vốn chuẩn bị đầu tư tại Quyết định số 1994/QĐ-UBND ngày 03/11/2026. Ngày 26/10/2026 chủ đầu tư phê duyệt dự toán và kế hoạch lựa chọn nhà thầu; ngày 01/12/2026 phê duyệt điều chỉnh dự toán và kế hoạch lựa chọn nhà thầu các gói thầu tư vấn chuẩn bị dự án (Quyết định số 232/QĐ-CUDVSN), giá trị 84.130.000 đồng. Theo báo cáo của chủ đầu tư ngày 07/12/2026, đang thẩm tra Báo cáo nghiên cứu khả thi.'),
     ("1994", "Rạp chiếu bóng", 'UBND phường giao chi tiết kế hoạch vốn chuẩn bị đầu tư tại Quyết định số 1994/QĐ-UBND ngày 03/11/2026. Ngày 11/11/2026 chủ đầu tư phê duyệt kết quả chỉ định thầu gói thầu thẩm tra thiết kế bản vẽ thi công, dự toán; ngày 23/11/2026 trình thẩm định, phê duyệt Báo cáo kinh tế - kỹ thuật (Tờ trình số 117/TTr-CUDVSN). Ngày 04/12/2026, Phòng Kinh tế, Hạ tầng và Đô thị thông báo kết quả thẩm định Báo cáo kinh tế - kỹ thuật (Công văn số 268/CV-KTHT&ĐT), tổng mức đầu tư 1.000.000.000 đồng. Theo báo cáo của chủ đầu tư ngày 07/12/2026, đã trình phê duyệt dự án.'),
@@ -252,8 +252,9 @@ NEW = "Mới giao chi tiết"
 QD1994 = ("Quyết định số 1994/QĐ-UBND ngày 03/11/2026 của UBND phường (đợt 1, chuẩn bị đầu tư)", dt.date(2026, 11, 3))
 GIAO_CT = [
     ("27/NQ", "Nguyễn Văn Cừ", 392e6, *QD1994, "Trường TH - THCS Nguyễn Văn Cừ"),
-    ("27/NQ", "Hoàng Minh Giám", 88e6, *QD1994, "Đầu tư xây dựng đường Hoàng Minh Giám (đoạn khu dân cư TDP 4 đến đường Trương Quang Tuân)"),
-    ("27/NQ", "Hùng Vương", 251e6, *QD1994, "Cải tạo các đường hẻm Hùng Vương – Ama Khê"),
+    ("27/NQ", "Hoàng Minh Giám", 600e6, "Quyết định số 1994/QĐ-UBND ngày 03/11/2026 (đợt 1, chuẩn bị đầu tư) và số 2218/QĐ-UBND ngày 04/12/2026 (đợt 06, thực hiện dự án) của UBND phường", dt.date(2026, 11, 3), "Đầu tư xây dựng đường Hoàng Minh Giám (đoạn khu dân cư TDP 4 đến đường Trương Quang Tuân)"),
+    ("27/NQ", "Hùng Vương", 1_000e6, "Quyết định số 1994/QĐ-UBND ngày 03/11/2026 (đợt 1, chuẩn bị đầu tư) và số 2218/QĐ-UBND ngày 04/12/2026 (đợt 06, thực hiện dự án) của UBND phường", dt.date(2026, 11, 3), "Cải tạo các đường hẻm Hùng Vương – Ama Khê"),
+    ("31/NQ", "Hùng Vương", 1_500e6, "Quyết định số 2218/QĐ-UBND ngày 04/12/2026 của UBND phường (đợt 06, phần vốn bổ sung theo Nghị quyết số 31/NQ-HĐND)", dt.date(2026, 12, 4), "Cải tạo các đường hẻm Hùng Vương – Ama Khê"),
     ("27/NQ", "Phạm Văn Đồng", 221e6, *QD1994, "Cải tạo 02 trục đường hẻm Phạm Văn Đồng"),
     ("27/NQ", "Má Hai", 152e6, *QD1994, "Cải tạo đường Má Hai"),
     ("27/NQ", "Nguyễn Đình Thi", 200e6, *QD1994, "Cải tạo đường Nguyễn Đình Thi"),
@@ -644,8 +645,11 @@ def model(th, nq, cds=None, today=None):
                 p["kh_gct"], p["gct_basis"] = float(amt), basis
                 if ten_qd:
                     p["du_an"] = ten_qd
-                con_lai = "" if "(đợt 6)" in (p.get("note") or "") else "; phần còn lại giao khi dự án được phê duyệt"
-                gct = f"UBND phường đã giao chi tiết {vi(amt)} đồng để thực hiện chuẩn bị đầu tư tại {basis}{con_lai}."
+                if "2218/QĐ-UBND" in basis:  # đợt 06: giao đủ kế hoạch vốn để thực hiện dự án
+                    gct = f"UBND phường đã giao chi tiết {vi(amt)} đồng{' (lũy kế)' if '1994' in basis else ''} tại {basis}."
+                else:
+                    gct = (f"UBND phường đã giao chi tiết {vi(amt)} đồng để thực hiện chuẩn bị đầu tư tại {basis}; "
+                           f"phần còn lại giao khi dự án được phê duyệt.")
                 p["note"] = (p["note"] + " " + gct) if p.get("note") else gct
                 if p["chua_giao"]:
                     p["chua_giao"], p["giao"] = False, ngay
