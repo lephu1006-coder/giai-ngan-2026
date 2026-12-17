@@ -205,6 +205,13 @@
 "II": 4612133000,
 "III": 21598847000,
 "IV": 56678267000
+},
+"2026-12-17": {
+"I": 12095346000,
+"II": 4612133000,
+"III": 21598847000,
+"IV": 56678267000,
+"VII": 1799000000
 }
 },
 "du_an": {
@@ -686,6 +693,24 @@
 "IV|8217889": 9208609000,
 "I|8060901": 11877032000,
 "I|8128240": 218314000
+},
+"2026-12-17": {
+"III|8208608": 2271198000,
+"III|8208609": 2105260000,
+"III|8208610": 581233000,
+"III|8208611": 8191722000,
+"III|8208612": 8449434000,
+"II|8060901": 4612133000,
+"IV|8217755": 6660900000,
+"IV|8217756": 13276355000,
+"IV|8217757": 16546817000,
+"IV|8217759": 5509273000,
+"IV|8217888": 5476313000,
+"IV|8217889": 9208609000,
+"I|8060901": 11877032000,
+"I|8128240": 218314000,
+"VII|cải tạo, sửa chữa nhà văn hóa cộng đồng buôn cuôr kap": 672000000,
+"VII|cải tạo, sửa chữa nhà văn hóa cộng đồng buôn kõ mliâo": 1127000000
 }
 },
 "note": "Giải ngân lũy kế (đồng) theo nhóm nguồn vốn (daily) và theo dự án (du_an, khóa nhóm|mã dự án). Đến 30/11/2026 dựng từ ngày hoàn thành thanh toán trong các tab chi tiết; sau đó ghi theo ngày cập nhật số liệu của tab Tổng hợp.",
@@ -711,6 +736,7 @@
 "VIII|trường thcs nguyễn văn cừ; hạng mục: nhà lớp học 18 phòng và hạ tầng kỹ thuật khác": "Trường THCS Nguyễn Văn Cừ; Hạng mục: Nhà lớp học 18 phòng và Hạ tầng kỹ thuật khác",
 "VIII|trường tiểu học nguyễn du; hạng mục: nhà lớp học kết hợp nhà bộ môn và hạ tầng kỹ thuật khác": "Trường tiểu học Nguyễn Du; Hạng mục: Nhà lớp học kết hợp nhà bộ môn và Hạ tầng kỹ thuật khác",
 "VIII|xây dựng cơ sở hạ tầng khu dân cư c5-c6-c7 thuộc quy hoạch km7, phường tân lập, tỉnh đắk lắk": "Xây dựng cơ sở hạ tầng khu dân cư C5-C6-C7 thuộc Quy hoạch Km7, phường Tân Lập, tỉnh Đắk Lắk",
+"VII|cải tạo, sửa chữa nhà văn hóa cộng đồng buôn cuôr kap": "Cải tạo, sửa chữa Nhà văn hóa cộng đồng buôn Cuôr Kap",
 "VII|cải tạo, sửa chữa nhà văn hóa cộng đồng buôn ea cuôr kap": "Cải tạo, sửa chữa Nhà văn hóa cộng đồng buôn Ea Cuôr Kap",
 "VII|cải tạo, sửa chữa nhà văn hóa cộng đồng buôn kõ mliâo": "Cải tạo, sửa chữa Nhà văn hóa cộng đồng buôn Kõ Mliâo",
 "VI|đầu tư nâng cấp hạ tầng chuyển đổi số tại trung tâm phục vụ hành chính công phường tân lập": "Dự án Đầu tư nâng cấp hạ tầng chuyển đổi số tại Trung tâm Phục vụ hành chính công phường Tân Lập",
