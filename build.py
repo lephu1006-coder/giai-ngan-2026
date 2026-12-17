@@ -207,8 +207,8 @@ TIEN_DO = [
 CAP_NHAT = [
     ("CĐS", "trang thiết bị công nghệ thông tin", "UBND phường phê duyệt nhiệm vụ và dự toán chuẩn bị đầu tư tại Quyết định số 1993/QĐ-UBND ngày 03/11/2026; ngày 12/11/2026 chủ đầu tư phê duyệt kết quả chỉ định thầu các gói thầu tư vấn lập báo cáo nghiên cứu khả thi, thẩm định giá. Ngày 21/11/2026, chủ đầu tư trình UBND phường thẩm định, phê duyệt Báo cáo nghiên cứu khả thi (Tờ trình số 155); đã có chứng thư thẩm định giá. Ngày 02/12/2026, chủ đầu tư trình thẩm định dự án (Tờ trình số 168). Ngày 07/12/2026, UBND phường phê duyệt dự án tại Quyết định số 2227/QĐ-UBND, tổng mức đầu tư 1.528.000.000 đồng. Ngày 08/12/2026, chủ đầu tư phê duyệt kế hoạch lựa chọn nhà thầu (Quyết định số 0106); ngày 10/12/2026, chỉ định thầu gói mua sắm, lắp đặt thiết bị công nghệ thông tin và phần mềm bản quyền, nhà thầu là Tập đoàn Công nghiệp - Viễn thông Quân đội, giá trị 1.377.540.000 đồng, thời gian thực hiện 20 ngày (Quyết định số 0108); ngày 11/12/2026, chỉ định thầu tư vấn giám sát (Quyết định số 0114)."),
     ("CĐS", "hạ tầng chuyển đổi số", "UBND phường phê duyệt nhiệm vụ và dự toán chuẩn bị đầu tư tại Quyết định số 2048/QĐ-UBND ngày 11/11/2026; chủ đầu tư phê duyệt kế hoạch lựa chọn nhà thầu tư vấn chuẩn bị đầu tư tại Quyết định số 088 ngày 16/11/2026. Đã hoàn thành hồ sơ Báo cáo kinh tế - kỹ thuật; ngày 18/11/2026, UBND phường xin ý kiến Sở Khoa học và Công nghệ, Công an tỉnh (Công văn số 1944/UBND-VHXH) trước khi trình thẩm định, phê duyệt. Đã có ý kiến của Sở Khoa học và Công nghệ (Công văn số 6361/SKHCN-CĐS ngày 21/11/2026) và Công an tỉnh (Công văn số 7019/CAT-PA05 ngày 21/11/2026); ngày 26/11/2026, chủ đầu tư trình thẩm định, phê duyệt dự án (Tờ trình số 156). Ngày 01/12/2026, chủ đầu tư trình thẩm định dự án và thiết kế chi tiết (Tờ trình số 166). Ngày 07/12/2026, UBND phường phê duyệt dự án tại Quyết định số 2226/QĐ-UBND, tổng mức đầu tư 2.758.000.000 đồng; cùng ngày, chủ đầu tư phê duyệt kế hoạch lựa chọn nhà thầu (Quyết định số 0105). Ngày 10/12/2026, chủ đầu tư phê duyệt kết quả lựa chọn nhà thầu gói mua sắm, lắp đặt trang thiết bị và bản quyền phần mềm (Quyết định số 0107), nhà thầu là Tập đoàn Bưu chính Viễn thông Việt Nam, giá trúng thầu 2.445.732.200 đồng, thời gian thực hiện hợp đồng 15 ngày. Ngày 11/12/2026, chủ đầu tư đề nghị UBND phường giao chi tiết kế hoạch vốn đợt 02 để thực hiện dự án (Tờ trình số 176)."),
-    ("MTQG", "Kõ Mliâo", 'UBND phường phê duyệt chủ trương đầu tư tại Quyết định số 1999/QĐ-UBND ngày 04/11/2026 và phê duyệt dự án tại Quyết định số 2142/QĐ-UBND ngày 30/11/2026, tổng mức đầu tư 3.200.000.000 đồng. Khởi công ngày 03/12/2026 (Thông báo số 28 của Phòng Văn hóa - Xã hội); nhà thầu thi công là Công ty TNHH xây dựng Hoàng Tân Ban Mê. Ngày 10/12/2026, UBND phường giao chi tiết phần kế hoạch vốn còn lại (chưa giao tại Quyết định số 2122/QĐ-UBND ngày 25/11/2026) để thực hiện dự án tại Quyết định số 2247/QĐ-UBND, 971.000.000 đồng (ngân sách trung ương 783 triệu đồng, ngân sách tỉnh 188 triệu đồng).'),
-    ("MTQG", "Ea Cuôr Kap", 'UBND phường phê duyệt chủ trương đầu tư tại Quyết định số 2000/QĐ-UBND ngày 04/11/2026 và phê duyệt dự án tại Quyết định số 2143/QĐ-UBND ngày 30/11/2026, tổng mức đầu tư 1.730.000.000 đồng. Khởi công ngày 03/12/2026, thời gian thi công 90 ngày, dự kiến hoàn thành ngày 02/3/2027 (Thông báo số 27 của Phòng Văn hóa - Xã hội). Ngày 10/12/2026, UBND phường giao chi tiết phần kế hoạch vốn còn lại (chưa giao tại Quyết định số 2122/QĐ-UBND ngày 25/11/2026) để thực hiện dự án tại Quyết định số 2247/QĐ-UBND, 572.000.000 đồng (ngân sách tỉnh 511 triệu đồng, ngân sách phường đối ứng 61 triệu đồng).'),
+    ("MTQG", "Kõ Mliâo", 'UBND phường phê duyệt chủ trương đầu tư tại Quyết định số 1999/QĐ-UBND ngày 04/11/2026 và phê duyệt dự án tại Quyết định số 2142/QĐ-UBND ngày 30/11/2026, tổng mức đầu tư 3.200.000.000 đồng. Khởi công ngày 03/12/2026 (Thông báo số 28 của Phòng Văn hóa - Xã hội); nhà thầu thi công là Công ty TNHH xây dựng Hoàng Tân Ban Mê. Ngày 10/12/2026, UBND phường giao chi tiết phần kế hoạch vốn còn lại (chưa giao tại Quyết định số 2122/QĐ-UBND ngày 25/11/2026) để thực hiện dự án tại Quyết định số 2247/QĐ-UBND, 971.000.000 đồng (ngân sách trung ương 783 triệu đồng, ngân sách tỉnh 188 triệu đồng). Theo số liệu của chủ đầu tư ngày 16/12/2026, đã tạm ứng hợp đồng thi công xây dựng và thanh toán chi phí tư vấn, bảo hiểm công trình, giải ngân hết kế hoạch vốn năm 2026 của dự án.'),
+    ("MTQG", "Cuôr Kap", 'UBND phường phê duyệt chủ trương đầu tư tại Quyết định số 2000/QĐ-UBND ngày 04/11/2026 và phê duyệt dự án tại Quyết định số 2143/QĐ-UBND ngày 30/11/2026, tổng mức đầu tư 1.730.000.000 đồng. Khởi công ngày 03/12/2026, thời gian thi công 90 ngày, dự kiến hoàn thành ngày 02/3/2027 (Thông báo số 27 của Phòng Văn hóa - Xã hội). Ngày 10/12/2026, UBND phường giao chi tiết phần kế hoạch vốn còn lại (chưa giao tại Quyết định số 2122/QĐ-UBND ngày 25/11/2026) để thực hiện dự án tại Quyết định số 2247/QĐ-UBND, 572.000.000 đồng (ngân sách tỉnh 511 triệu đồng, ngân sách phường đối ứng 61 triệu đồng). Theo số liệu của chủ đầu tư ngày 16/12/2026, đã tạm ứng hợp đồng thi công xây dựng và thanh toán chi phí tư vấn, bảo hiểm công trình, giải ngân hết kế hoạch vốn năm 2026 của dự án.'),
     # Báo cáo tiến độ của Trung tâm Cung ứng DVSNC ngày 23/11/2026 và báo cáo tại nhóm Zalo Đầu tư công cùng ngày, anh Phú duyệt ngày 23/11/2026; chỉ cập nhật trình tự, thủ tục và thi công thực tế, số giải ngân theo bảng theo dõi chính thức.
     ("kéo dài", "Cao Đạt", "Thời hạn giải ngân vốn năm 2025 kéo dài được điều chỉnh đến hết ngày 31/12/2026 tại Quyết định số 3598/QĐ-UBND ngày 09/11/2026 của UBND tỉnh. Ngày 06/8/2026 và 29/9/2026 UBND phường phê duyệt phương án bồi thường, hỗ trợ đợt 1, đợt 2; ngày 13/11/2026 UBND phường phê duyệt phương án bồi thường, hỗ trợ đợt 3 (Quyết định số 2060/QĐ-UBND) và điều chỉnh, bổ sung phương án bồi thường, hỗ trợ (Quyết định số 2066/QĐ-UBND). Theo báo cáo của chủ đầu tư ngày 23/11/2026, đã chi trả bồi thường, hỗ trợ đợt 1 (phê duyệt ngày 06/8/2026) và đợt 2 (phê duyệt ngày 29/9/2026); hộ còn lại đã nhận tiền và bàn giao mặt bằng. Đơn vị thi công đang thi công nền đường, lắp đặt hệ thống thoát nước và tiếp tục triển khai các hạng mục còn lại. Ngày 08/12/2026, chủ đầu tư báo cáo khó khăn, vướng mắc (Báo cáo số 108/BC-CUDVSN): đoạn khoảng 100 m đầu tuyến đường Y Som Niê thi công theo mặt bằng hiện hữu, phía bên phải tuyến còn 16 hộ chưa bàn giao mặt bằng vỉa hè (chưa bảo đảm kinh phí bồi thường theo chỉ giới, đang vận động tự nguyện tháo dỡ); chủ đầu tư đề nghị cho thi công theo mặt bằng hiện có, cắt giảm khối lượng tại phạm vi chưa giải phóng mặt bằng (ước khoảng 800 triệu đồng), điều chỉnh giảm vốn tương ứng và đầu tư phần cắt giảm ở giai đoạn sau. Ngày 10/12/2026, UBND phường chấp thuận vị trí di dời tạm trụ điện hạ thế trên đường Y Som Niê (Công văn số 2120/UBND-KTHT). Sau nghiệm thu khối lượng lần 3 ngày 07/12/2026, số dư tạm ứng quá hạn của hợp đồng thi công còn 670.097.000 đồng; ngày 11/12/2026, chủ đầu tư đôn đốc nhà thầu thanh toán, hoàn trả (Công văn số 79/CV-CUDVSN)."),
     ("02558", "Cao Đạt", "Ngày 06/8/2026 và 29/9/2026 UBND phường phê duyệt phương án bồi thường, hỗ trợ đợt 1, đợt 2; ngày 13/11/2026 UBND phường phê duyệt phương án bồi thường, hỗ trợ đợt 3 (Quyết định số 2060/QĐ-UBND) và điều chỉnh, bổ sung phương án bồi thường, hỗ trợ (Quyết định số 2066/QĐ-UBND). Theo báo cáo của chủ đầu tư ngày 23/11/2026, đã chi trả bồi thường, hỗ trợ đợt 1 (phê duyệt ngày 06/8/2026) và đợt 2 (phê duyệt ngày 29/9/2026); hộ còn lại đã nhận tiền và bàn giao mặt bằng. Đơn vị thi công đang thi công nền đường, lắp đặt hệ thống thoát nước và tiếp tục triển khai các hạng mục còn lại. Ngày 08/12/2026, chủ đầu tư báo cáo khó khăn, vướng mắc (Báo cáo số 108/BC-CUDVSN): đoạn khoảng 100 m đầu tuyến đường Y Som Niê thi công theo mặt bằng hiện hữu, phía bên phải tuyến còn 16 hộ chưa bàn giao mặt bằng vỉa hè (chưa bảo đảm kinh phí bồi thường theo chỉ giới, đang vận động tự nguyện tháo dỡ); chủ đầu tư đề nghị cho thi công theo mặt bằng hiện có, cắt giảm khối lượng tại phạm vi chưa giải phóng mặt bằng (ước khoảng 800 triệu đồng), điều chỉnh giảm vốn tương ứng và đầu tư phần cắt giảm ở giai đoạn sau. Ngày 10/12/2026, UBND phường chấp thuận vị trí di dời tạm trụ điện hạ thế trên đường Y Som Niê (Công văn số 2120/UBND-KTHT). Sau nghiệm thu khối lượng lần 3 ngày 07/12/2026, số dư tạm ứng quá hạn của hợp đồng thi công còn 670.097.000 đồng; ngày 11/12/2026, chủ đầu tư đôn đốc nhà thầu thanh toán, hoàn trả (Công văn số 79/CV-CUDVSN)."),
@@ -331,7 +331,7 @@ THONG_TIN_DA = [
     ("trang thiết bị công nghệ thông tin", 1_528_000_000, CDT_VH, "pd", "Quyết định số 2227/QĐ-UBND ngày 07/12/2026 của UBND phường phê duyệt dự án"),
     ("hạ tầng chuyển đổi số tại trung tâm phục vụ", 2_758_000_000, CDT_VH, "pd", "Quyết định số 2226/QĐ-UBND ngày 07/12/2026 của UBND phường phê duyệt dự án"),
     ("kõ mliâo", 3_200_000_000, CDT_VH, "pd", "Quyết định số 2142/QĐ-UBND ngày 30/11/2026 của UBND phường phê duyệt dự án"),
-    ("ea cuôr kap", 1_730_000_000, CDT_VH, "pd", "Quyết định số 2143/QĐ-UBND ngày 30/11/2026 của UBND phường phê duyệt dự án"),
+    ("cuôr kap", 1_730_000_000, CDT_VH, "pd", "Quyết định số 2143/QĐ-UBND ngày 30/11/2026 của UBND phường phê duyệt dự án"),
     ("th - thcs nguyễn văn cừ", 55_955_000_000, CDT_TT, "ct", "Quyết định số 1652/QĐ-UBND ngày 29/9/2026 của UBND phường về chủ trương đầu tư"),
     ("tiểu học nguyễn du", 17_400_000_000, CDT_TT, "pd", "Quyết định số 1449/QĐ-UBND ngày 26/8/2026 của UBND phường phê duyệt dự án"),
     ("thcs nguyễn văn cừ", 20_000_000_000, CDT_TT, "pd", "Quyết định số 1450/QĐ-UBND ngày 26/8/2026 của UBND phường phê duyệt dự án"),
@@ -468,13 +468,13 @@ def status(tl, khoi, giao, due, today, chua_giao, done=False):
 NQ31_MTQG = [
     (("mliâo", "mlâo"), "Cải tạo, sửa chữa Nhà văn hóa cộng đồng buôn Kõ Mliâo", 1_127e6,
      "Quyết định số 1999/QĐ-UBND ngày 04/11/2026"),
-    (("cuôr",), "Cải tạo, sửa chữa Nhà văn hóa cộng đồng buôn Ea Cuôr Kap", 672e6,
+    (("cuôr",), "Cải tạo, sửa chữa Nhà văn hóa cộng đồng buôn Cuôr Kap", 672e6,
      "Quyết định số 2000/QĐ-UBND ngày 04/11/2026"),
 ]
 
 
 # Biểu 02 kèm theo Nghị quyết số 31/NQ-HĐND: phần vốn ngân sách phường (tiền sử dụng đất), UBND phường giao chi tiết
-# khi bảo đảm điều kiện. 61 triệu đồng vốn đối ứng của dự án nhà văn hóa buôn Ea Cuôr Kap đã tính trong nhóm MTQG.
+# khi bảo đảm điều kiện. 61 triệu đồng vốn đối ứng của dự án nhà văn hóa buôn Cuôr Kap đã tính trong nhóm MTQG.
 NQ31_NSP = [
     ("Xây dựng cơ sở hạ tầng khu dân cư C5-C6-C7 thuộc Quy hoạch Km7, phường Tân Lập, tỉnh Đắk Lắk", 1_000e6),
     ("Trường tiểu học Nguyễn Du; Hạng mục: Nhà lớp học kết hợp nhà bộ môn và Hạ tầng kỹ thuật khác", 2_800e6),
@@ -504,6 +504,12 @@ def nq31_da_giao(ten, k, rows_1133):
     return False
 
 
+# Số đã giải ngân theo tab chi tiết từng dự án trong bảng số liệu của Phòng Văn hóa - Xã hội (chủ đầu tư), cập nhật
+# ngày 16/12/2026 (tạm ứng hợp đồng thi công xây dựng, thanh toán chi phí tư vấn, bảo hiểm công trình), khi tab TỔNG QUAN
+# chưa ghi. Trang lấy số lớn hơn giữa tab TỔNG QUAN và số này.
+MTQG_GN_CHITIET = {"mliâo": 1_127_000_000, "cuôr": 672_000_000}
+
+
 def apply_nq31(rs):
     errs = []
     for r in rs:
@@ -512,7 +518,8 @@ def apply_nq31(rs):
         if len(hit) != 1:
             errs.append(f"{r['du_an']}: không đối chiếu được với Nghị quyết số 31/NQ-HĐND")
             continue
-        _, ten, kh, qd = hit[0]
+        keys, ten, kh, qd = hit[0]
+        r["gn"] = max(r["gn"], MTQG_GN_CHITIET.get(keys[0], 0))
         if r["gn"] > kh + 1e3:
             errs.append(f"{ten}: số đã giải ngân lớn hơn kế hoạch vốn năm 2026")
         r.update(du_an=ten, kh=kh, basis=qd)
