@@ -310,6 +310,13 @@ RANK = {"chua": 0, "pv": 1, "cb": 2, "tham": 3}
 
 
 
+def slug(name):
+    """Đường dẫn ổn định cho thẻ dự án (không dấu, nối bằng gạch), để gửi link riêng từng dự án."""
+    s = unicodedata.normalize("NFD", pkey(name).replace("đ", "d"))
+    s = re.sub(r"[^a-z0-9]+", "-", "".join(c for c in s if unicodedata.category(c) != "Mn")).strip("-")
+    return s if len(s) <= 64 else s[:64].rsplit("-", 1)[0]
+
+
 def pkey(name):
     n = unicodedata.normalize("NFC", name).lower().replace("–", "-").replace("—", "-")
     return re.sub(r"^dự án:?\s+", "", " ".join(n.split()))
@@ -1153,6 +1160,13 @@ def render(groups, projects, t, hist, fetched):
 
     # nhận định: các câu ngắn, mỗi ý một dòng, dễ hiểu với người không làm chuyên môn
     nd = [f'Đến ngày {upd}, phường đã giải ngân <b>{ty(gn_now)}</b> trên tổng kế hoạch {ty(kh_all)}, đạt <b>{pct(rate)}</b>.']
+    if kh_all:
+        a100 = round(blk["A"]["kh"] / kh_all * 100)
+        c100 = round(gn_now / kh_all * 100)
+        ca100 = min(round(blk["A"]["gn"] / kh_all * 100), a100, c100)
+        nd.append(f'Cứ <b>100 đồng</b> kế hoạch vốn năm 2026 của phường thì có <b>{a100} đồng</b> vốn cấp trên giao (tính vào KPI, phải giải ngân hết trong năm 2026) '
+                  f'và <b>{100 - a100} đồng</b> vốn HĐND phường giao. Đến nay đã giải ngân được <b>{c100} đồng</b>, '
+                  f'trong đó {ca100} đồng vốn cấp trên giao và {c100 - ca100} đồng vốn HĐND phường giao.')
     if cd_all - gn_now >= 1e6:
         nd.append(f'Theo thời gian đã qua (mỗi nguồn tính từ ngày được giao vốn đến hạn giải ngân), đến nay phải đạt khoảng <b>{pct(m_all)}</b> '
                   f'({ty(cd_all)}). Như vậy phường còn chậm khoảng <b>{ty(cd_all - gn_now)}</b>.')
@@ -1271,11 +1285,13 @@ def render(groups, projects, t, hist, fetched):
     tiles = []
     gmap = {g["nhom"]: g for g in groups}
 
-    tid, seen = {}, {}
+    tid, seen = {}, set()
     for p in cards:
-        ma = gmap[p["nhom"]]["ma"]
-        seen[ma] = seen.get(ma, 0) + 1
-        tid[id(p)] = f"da-{ma.lower()}-{seen[ma]}"
+        k = "da-" + slug(p["du_an"])
+        if k in seen:
+            k += "-" + gmap[p["nhom"]]["ma"].lower()
+        seen.add(k)
+        tid[id(p)] = k
     same = {}
     for p in cards:
         same.setdefault(pkey(p["du_an"]), []).append(p)
@@ -1311,6 +1327,23 @@ def render(groups, projects, t, hist, fetched):
         return grp, f'<span class="tile-multi">{e(tag)}</span>', dd
     da_hist = hist.get("du_an", {})
     da_days = sorted(da_hist)
+    d7 = today - dt.timedelta(days=7)
+
+    def gn_on(p, d):
+        row = row_on(da_hist, d)
+        return float(sum(row.get(pid(q), 0) for q in p["parts"]))
+
+    def tang7(p):
+        """Số giải ngân tăng trong 7 ngày qua của thẻ dự án (đồng, không âm) và mức tăng tỷ lệ (theo kế hoạch vốn hiện nay)."""
+        if p["chua_giao"] or not p["kh"]:
+            return 0.0, 0.0
+        dg = max(p["gn"] - gn_on(p, d7), 0.0)
+        return dg, dg / p["kh"]
+
+    def d_chip(dg, dp, cls="tile-d"):
+        if dg >= 1e6:
+            return f'<span class="{cls} up" title="So với ngày {d7:%d/%m/%Y}">▲ {vi(dp * 100, 1)} điểm % · 7 ngày qua</span>'
+        return f'<span class="{cls} flat" title="So với ngày {d7:%d/%m/%Y}">Không đổi trong 7 ngày qua</span>'
 
     def ho_so(p):
         keys = [pid(q) for q in p["parts"]]
@@ -1364,6 +1397,8 @@ def render(groups, projects, t, hist, fetched):
         od_bar = od * base_g / p["kh"] if (len(p["parts"]) > 1 and p.get("chua") and p["kh"]) else od
         mark = "" if p["chua_giao"] or p["done"] else f'<em style="left:calc({od_bar*100:.2f}% - 1px)"></em>'
         big = pct(p["tl"])
+        p["d7g"], p["d7p"] = tang7(p)
+        dchip = "" if p["chua_giao"] else d_chip(p["d7g"], p["d7p"])
         th = " tile-th th-cds" if "CĐS" in g["nguon"] else (" tile-th th-mtqg" if "MTQG" in g["nguon"] else "")
         ti = thong_tin(p["du_an"])
         tt_dd = (f'<div class="wide"><dt>Chủ đầu tư</dt><dd>{e(ti["cdt"])}</dd></div><div class="wide"><dt>{LOAI_TM[ti["loai"]]}</dt><dd>{vi(ti["tm"])} đ<span class="cc">{e(ti["cc"])}.</span></dd></div>') if ti else ""
@@ -1380,11 +1415,39 @@ def render(groups, projects, t, hist, fetched):
   <summary>
     <span class="tile-top"><span class="tile-grp">{e(grp)}</span><span class="badge badge-{b}">{e(p["xl"])}</span></span>
     <span class="tile-name">{e(p["du_an"])}</span>{multi}
-    <span class="tile-big">{e(big)}</span>{sub}
+    <span class="tile-big">{e(big)}</span>{dchip}{sub}
     <span class="bar bar-sm"><i class="{FILL[b]}" style="width:{min(100,p['tl']*100):.2f}%"></i>{mark}</span>
   </summary>
-  <dl class="tile-dl">{tt_dd}<div><dt>Kế hoạch vốn</dt><dd>{vi(p["kh"])} đ</dd></div><div><dt>Đã giải ngân</dt><dd>{vi(p["gn"])} đ</dd></div><div><dt>{"Vốn dư đề nghị giảm" if p["du"] else "Còn lại"}</dt><dd>{vi(p["kh"]-p["gn"])} đ</dd></div>{('<div><dt>Chờ UBND giao chi tiết</dt><dd>' + vi(p["chua"]) + ' đ</dd></div>') if len(p["parts"]) > 1 and p.get("chua") else ''}{('<div><dt>Đã giao chi tiết</dt><dd>' + vi(p["kh_gct"]) + ' đ</dd></div>') if p["kh_gct"] else ''}<div><dt>{"Ngày phân bổ" if p["chua_giao"] else "Ngày giao vốn"}</dt><dd>{p["giao"]:%d/%m/%Y}</dd></div><div><dt>Hạn giải ngân</dt><dd>{p["due"]:%d/%m/%Y}</dd></div><div><dt>Phải đạt đến nay</dt><dd>{"" if p["chua_giao"] else pct(od)}</dd></div>{xdd}{so_do(p["du_an"])}{('<div class="wide"><dt>Tình hình thực hiện</dt><dd>' + e(p["note"]) + '</dd></div>') if p.get("note") else ''}{('<div class="wide kn-da"><dt>Kiến nghị, đôn đốc</dt><dd>' + e(p["kn"]) + '</dd></div>') if p["kn"] else ''}{ho_so(p)}</dl>
+  <dl class="tile-dl">{tt_dd}<div><dt>Kế hoạch vốn</dt><dd>{vi(p["kh"])} đ</dd></div><div><dt>Đã giải ngân</dt><dd>{vi(p["gn"])} đ</dd></div><div><dt>{"Vốn dư đề nghị giảm" if p["du"] else "Còn lại"}</dt><dd>{vi(p["kh"]-p["gn"])} đ</dd></div>{('<div><dt>Chờ UBND giao chi tiết</dt><dd>' + vi(p["chua"]) + ' đ</dd></div>') if len(p["parts"]) > 1 and p.get("chua") else ''}{('<div><dt>Đã giao chi tiết</dt><dd>' + vi(p["kh_gct"]) + ' đ</dd></div>') if p["kh_gct"] else ''}<div><dt>{"Ngày phân bổ" if p["chua_giao"] else "Ngày giao vốn"}</dt><dd>{p["giao"]:%d/%m/%Y}</dd></div><div><dt>Hạn giải ngân</dt><dd>{p["due"]:%d/%m/%Y}</dd></div><div><dt>Phải đạt đến nay</dt><dd>{"" if p["chua_giao"] else pct(od)}</dd></div>{xdd}{so_do(p["du_an"])}{('<div class="wide"><dt>Tình hình thực hiện</dt><dd>' + e(p["note"]) + '</dd></div>') if p.get("note") else ''}{('<div class="wide kn-da"><dt>Kiến nghị, đôn đốc</dt><dd>' + e(p["kn"]) + '</dd></div>') if p["kn"] else ''}{ho_so(p)}<div class="wide cp-w"><dd><button type="button" class="cp-ln" data-id="{tid[id(p)]}">Sao chép liên kết dự án</button></dd></div></dl>
 </details>''')
+
+    # toàn cảnh dự án: lũy kế từng thẻ theo ngày để xem lại số liệu đến một ngày đã qua (biểu đồ chấm)
+    tc_cards = []
+    for p in cards:
+        if not p["kh"]:
+            continue
+        pts, last = [], None
+        for d in da_days:
+            v = round(sum(da_hist[d].get(pid(q), 0) for q in p["parts"]))
+            if v != last:
+                pts.append([d, v])
+                last = v
+        if not pts or pts[-1][1] != round(p["gn"]):
+            pts.append([today.isoformat(), round(p["gn"])])
+        pp = [[round(max(q["kh"] - (q.get("chua") or 0) - (q.get("du") or 0), 0)), q["giao"].isoformat(), q["due"].isoformat()]
+              for q in p["parts"] if not q["chua_giao"]]
+        nguon = (" (nguồn " + gmap[p["nhom"]]["ma"] + ")") if len(same[pkey(p["du_an"])]) > 1 else ""
+        tc_cards.append({"id": tid[id(p)], "ten": p["du_an"] + nguon, "khoi": p["khoi"], "kh": round(p["kh"]), "pp": pp,
+                         "base": round(max(p["kh"] - (p.get("chua") or 0) - (p.get("du") or 0), 0)),
+                         "giao": p["giao"].isoformat(), "due": p["due"].isoformat(), "cg": bool(p["chua_giao"]), "done": bool(p.get("done")), "s": pts})
+    tc_dates, d = [], today - dt.timedelta(days=today.weekday() + 1)
+    while d >= dt.date(2026, 10, 1) and len(tc_dates) < 12:
+        tc_dates.append(d.isoformat())
+        d -= dt.timedelta(days=7)
+    tc_g = [[round(max(g["kh"] - (g.get("chua") or 0) - (g.get("du") or 0), 0)), g["giao"].isoformat(), g["due"].isoformat()] for g in groups]
+    toan_canh = json.dumps({"today": today.isoformat(), "dates": [today.isoformat()] + tc_dates, "urg": URGENT_DAYS, "cards": tc_cards,
+                            "gg": tc_g, "kh": round(kh_all)},
+                           ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
     chips_khoi = "".join(f'<button type="button" class="chip" data-f="khoi" data-v="{k}">{k}. {e(KHOI[k][0])}</button>' for k in ("A", "B"))
     chips_nhom = "".join(f'<button type="button" class="chip" data-f="nhom" data-v="{e(g["nhom"])}">{e(g["ma"])}. {e(g["short"])}</button>' for g in groups)
@@ -1578,17 +1641,45 @@ def render(groups, projects, t, hist, fetched):
             cells.append('<span class="ch-ar" aria-hidden="true">→</span>')
         tag, attr = ("a", ' href="#moi-ngay" title="Xem mức cần giải ngân theo từng nguồn"') if grp == "TUẦN NÀY" else ("div", "")
         cells.append(f'<{tag} class="ch-c{" ch-go" if tag == "a" else ""}"{attr}><p class="ch-l">{e(lab)}</p><p class="ch-v">{val}<small>{unit}</small></p>{bar}<p class="ch-n">{e(note)}</p></{tag}>')
-    def meter(cls, lab, frac, sub, go, mk):
+    def d_khoi(gs, kh):
+        """Mức tăng 7 ngày qua của một khối (hoặc toàn bộ), tính trên kế hoạch vốn hiện nay."""
+        ns = {g["nhom"] for g in gs}
+        dg = max(sum(g["gn"] for g in gs) - cum_on(daily, d7, ns), 0.0)
+        if dg < 1e6:
+            return f'<span class="mt-d flat">Không đổi so với ngày {d7:%d/%m}</span>'
+        return f'<span class="mt-d up">▲ {vi(dg / kh * 100 if kh else 0, 1)} điểm % so với ngày {d7:%d/%m} · tăng {ty(dg)}</span>'
+
+    def meter(cls, lab, frac, sub, go, mk, dl=""):
         return (f'<a class="bt-mt {cls}" href="{go}"><span class="mt-l">{e(lab)}</span><span class="mt-v">{pct(frac)}</span>'
                 f'<span class="bt-bar"><i style="width:{min(frac, 1) * 100:.1f}%"></i><em style="left:{min(mk, 1) * 100:.1f}%" title="Phải đạt đến nay (tính từ ngày giao vốn) {pct(mk)}"></em></span>'
-                f'<span class="mt-s">{sub} · phải đạt {pct(mk)}</span></a>')
+                f'<span class="mt-s">{sub} · phải đạt {pct(mk)}</span>{dl}</a>')
+
+    # nhân tố đáng lên: dự án tăng tỷ lệ nhanh nhất, tăng số vốn nhiều nhất trong 7 ngày qua
+    lens = [c for c in cards if not c["chua_giao"] and c["kh"] and c.get("d7g", 0) >= 1e6]
+    dang_len = ""
+    if lens:
+        by_p = sorted(lens, key=lambda c: -c["d7p"])
+        by_g = sorted(lens, key=lambda c: -c["d7g"])
+        c1 = by_p[0]
+        c2 = by_g[0] if by_g[0] is not c1 or len(by_g) < 2 else by_g[1]
+        lab2 = "Tăng số vốn nhiều nhất" if c2 is by_g[0] else "Tăng số vốn nhiều thứ hai"
+        def dl_cell(k, c, big, sm):
+            return (f'<a class="dl-c" href="#{tid[id(c)]}"><span class="dl-k">{k}</span><span class="dl-n">{e(c["du_an"])}</span>'
+                    f'<span class="dl-v">{big}</span><span class="dl-s">{sm}</span></a>')
+        cells_dl = dl_cell("Tăng tỷ lệ nhanh nhất", c1, f'▲ {vi(c1["d7p"] * 100, 1)} điểm %', f'{pct((c1["gn"] - c1["d7g"]) / c1["kh"])} → {pct(c1["tl"])}')
+        cells_dl += dl_cell(lab2, c2, f'▲ {ty(c2["d7g"])}', f'{ty(c2["gn"] - c2["d7g"], False)} → {ty(c2["gn"])}')
+        tong7 = sum(c["d7g"] for c in lens)
+        cells_dl += (f'<a class="dl-c dl-sum" href="#du-an"><span class="dl-k">Có giải ngân mới</span><span class="dl-v">{len(lens)} dự án</span>'
+                     f'<span class="dl-s">cộng {ty(tong7)} trong 7 ngày qua</span></a>')
+        dang_len = (f'<div class="dl"><p class="dl-h"><span class="dl-tag">★ NHÂN TỐ ĐÁNG LÊN</span>7 ngày qua ({d7:%d/%m} đến {today:%d/%m/%Y}), so với kế hoạch vốn hiện nay</p>'
+                    f'<div class="dl-r">{cells_dl}</div></div>')
     ban_tin = (f'<div class="bt-band"><div class="bt-head"><p class="bt-k">BẢN TIN ĐIỀU HÀNH</p>'
                f'<p class="bt-time"><i></i>Đến nay phải đạt <b>{pct(m_all)}</b> (tính từ ngày giao vốn) · còn {max(0, (DUE_2026 - today).days)} ngày đến 31/01/2027</p></div>'
                f'<div class="bt-mts">'
-               + meter("mt-all", "Tổng cộng đã giải ngân", rate, f"{ty(gn_now, False)} / {ty(kh_all, False)} tỷ đồng", "#cap-giao", m_all)
-               + meter("mt-a", "A. Vốn cấp trên giao", blk["A"]["tl"], f'{ty(blk["A"]["gn"], False)} / {ty(blk["A"]["kh"], False)} tỷ đồng', "#du-an?khoi=A", blk["A"]["m"])
-               + meter("mt-b", "B. Vốn HĐND phường giao", blk["B"]["tl"], f'{ty(blk["B"]["gn"], False)} / {ty(blk["B"]["kh"], False)} tỷ đồng', "#du-an?khoi=B", blk["B"]["m"])
-               + '</div></div>'
+               + meter("mt-all", "Tổng cộng đã giải ngân", rate, f"{ty(gn_now, False)} / {ty(kh_all, False)} tỷ đồng", "#cap-giao", m_all, d_khoi(groups, kh_all))
+               + meter("mt-a", "A. Vốn cấp trên giao", blk["A"]["tl"], f'{ty(blk["A"]["gn"], False)} / {ty(blk["A"]["kh"], False)} tỷ đồng', "#du-an?khoi=A", blk["A"]["m"], d_khoi(blk["A"]["gs"], blk["A"]["kh"]))
+               + meter("mt-b", "B. Vốn HĐND phường giao", blk["B"]["tl"], f'{ty(blk["B"]["gn"], False)} / {ty(blk["B"]["kh"], False)} tỷ đồng', "#du-an?khoi=B", blk["B"]["m"], d_khoi(blk["B"]["gs"], blk["B"]["kh"]))
+               + '</div></div>' + dang_len +
                f'<div class="chain"><div class="ch-heads">{"".join(heads)}</div><div class="ch-row">{"".join(cells)}</div>'
                f'<p class="ch-leg"><span><i class="ca"></i>Khối A, vốn cấp trên giao</span><span><i class="cb"></i>Khối B, vốn HĐND phường giao</span><span><i class="cn"></i>Chưa giao chi tiết hoặc chưa giải ngân</span></p></div>')
 
@@ -1726,7 +1817,7 @@ def render(groups, projects, t, hist, fetched):
     hoi_json = json.dumps(hoi, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
     vals = dict(
-        hoi_json=hoi_json,
+        hoi_json=hoi_json, toan_canh=toan_canh,
         vb_an=vb_an, vb_dem=vb_dem,
         ban_tin=ban_tin, ma_tran=ma_tran, kiem_tra=kiem_tra, kt_sum=kt_sum, vb_rows="\n".join(vb_rows), n_vb=n_vb, n_vb_tep=n_vb_tep,
         nhap_bar=('<div class="nhap">BẢN NHÁP · chỉ để xem trước, chưa đưa lên trang chính thức</div>' + nhap_js()) if ban_nhap else "",
