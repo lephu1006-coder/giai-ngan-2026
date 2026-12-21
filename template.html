@@ -758,6 +758,7 @@ body.printing:not(.print-table) .tile-big{font-size:18px;line-height:22px}
 .db-c{margin-top:6px}.db-c .legend{margin-top:8px}
 .db-f{margin:8px 0 0;font-size:13px;color:var(--ink-muted)}.db-f summary{cursor:pointer;font-weight:700;color:var(--ink)}.db-f p{margin:6px 0 0;line-height:21px;max-width:90ch}
 main section[data-tab="luy-ke"]+section[data-tab="luy-ke"]{padding-top:var(--s5)}
+.src-hl{animation:srchl 2.4s ease}@keyframes srchl{0%,40%{box-shadow:0 0 0 3px var(--brand-red)}100%{box-shadow:0 0 0 0 transparent}}
 </style>
 %%vb_an%%
 </head>
@@ -854,7 +855,7 @@ main section[data-tab="luy-ke"]+section[data-tab="luy-ke"]{padding-top:var(--s5)
   </section>
   <section data-tab="theo-nguon" id="chu-dau-tu" aria-labelledby="cap-giao">
     <h2 id="cap-giao">Nguồn vốn, chủ đầu tư</h2>
-    <p class="sub">Mỗi ô là tỷ lệ giải ngân và số đã giải ngân trên kế hoạch vốn (tỷ đồng) của một chủ đầu tư trong một nguồn vốn; màu ô theo đánh giá tiến độ như ở phần Chi tiết từng nguồn vốn bên dưới. Bấm vào ô để xem các dự án.</p>
+    <p class="sub">Mỗi ô là tỷ lệ giải ngân và số đã giải ngân trên kế hoạch vốn (tỷ đồng) của một chủ đầu tư trong một nguồn vốn; màu ô theo đánh giá tiến độ như ở phần Chi tiết từng nguồn vốn bên dưới. Bấm vào ô để xem chi tiết nguồn vốn đó.</p>
     %%ma_tran%%
     <details class="db-f"><summary>Khối A, khối B là gì</summary><p>Kế hoạch năm 2026 gồm nhiều nguồn, giao ở nhiều thời điểm, nên tách theo cấp giao vốn. Khối A là vốn cấp trên giao, tính vào KPI và phải giải ngân hết trong năm 2026. Khối B là ngân sách phường, tính theo các nghị quyết HĐND phường đã phân bổ chi tiết cho dự án, tách phần giao trước và bổ sung sau ngày %%b_cut%%; phần HĐND đã phân bổ nhưng UBND phường chưa giao chi tiết vẫn tính vào kế hoạch, được đánh dấu "Chờ UBND giao chi tiết".</p></details>
   </section>
@@ -1128,7 +1129,11 @@ w.addEventListener("scroll",function(){if(getComputedStyle(w).overflowY==="visib
   // bảng mỗi ngày cần giải ngân
   document.querySelectorAll("#moi-ngay tbody tr").forEach(function(r){var b=r.querySelector("td b"),m=b&&b.textContent.match(/^([AB]\d+)/),v=m&&nhomOf[m[1]];if(v)drill(r,function(){go({nhom:v});},"Xem các dự án của nguồn "+m[1]);});
   // ma trận nguồn vốn × chủ đầu tư
-  document.querySelectorAll(".mxt td[data-nhom],.mxt td[data-cdt]").forEach(function(td){drill(td,function(){go({nhom:td.getAttribute("data-nhom")||"",cdt:td.getAttribute("data-cdt")||""});},"Xem các dự án");});
+  // ô ma trận: dẫn xuống thẻ nguồn vốn chi tiết ngay trong tab (từ thẻ nguồn mới sang các dự án)
+  var srcOf={};document.querySelectorAll(".src").forEach(function(s){var no=s.querySelector(".src-no"),v=no&&nhomOf[no.textContent.trim()];if(v)srcOf[v]=s;});
+  function toSrc(v){var s=v&&srcOf[v],h=s||document.getElementById("theo-nguon");if(!h)return;h.scrollIntoView({behavior:"smooth",block:s?"center":"start"});
+    if(s){s.classList.remove("src-hl");void s.offsetWidth;s.classList.add("src-hl");setTimeout(function(){s.classList.remove("src-hl");},2400);}}
+  document.querySelectorAll(".mxt td[data-nhom],.mxt td[data-cdt]").forEach(function(td){var v=td.getAttribute("data-nhom")||"";drill(td,function(){toSrc(v);},v?"Xem chi tiết nguồn vốn":"Xem chi tiết từng nguồn vốn");});
   /* chân trang bản in: thời điểm in và thông tin biểu */
   var pg=document.createElement("style");document.head.appendChild(pg);
   function pad(n){return (n<10?"0":"")+n;}
