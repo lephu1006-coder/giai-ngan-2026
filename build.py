@@ -251,6 +251,7 @@ NEW = "Mới giao chi tiết"
 
 # Quyết định của UBND phường giao chi tiết kế hoạch vốn (một phần) cho dự án.
 # (khóa nguồn vốn, cụm tên dự án, số vốn giao chi tiết, căn cứ, ngày giao, tên dự án theo quyết định)
+QD02347 = "Quyết định số 02347/QĐ-UBND ngày 14/12/2026 của UBND phường"
 QD1994 = ("Quyết định số 1994/QĐ-UBND ngày 03/11/2026 của UBND phường (đợt 1, chuẩn bị đầu tư)", dt.date(2026, 11, 3))
 GIAO_CT = [
     ("27/NQ", "Nguyễn Văn Cừ", 4_000e6, "Quyết định số 1994/QĐ-UBND ngày 03/11/2026 (đợt 1, chuẩn bị đầu tư) và số 2334/QĐ-UBND ngày 11/12/2026 (đợt 07, thực hiện dự án) của UBND phường", dt.date(2026, 11, 3), "Trường TH - THCS Nguyễn Văn Cừ"),
@@ -581,8 +582,27 @@ def model(th, nq, cds=None, today=None):
         for g in keep:
             if not ("27/NQ" in g["nguon"] or "10 dự án mới" in g["nguon"]):
                 continue
-            g["nguon"] = "27/NQ-HĐND; " + g["nguon"]
+            # bỏ cụm "QĐ số 02347/QĐ-UBND" (quyết định điều chỉnh của phường) để không nhầm với Quyết định số 2347/QĐ-UBND của UBND tỉnh
+            g["nguon"] = "27/NQ-HĐND; " + re.sub(r",?\s*QĐ số 0*2347/QĐ-UBND[^,;(]*", "", g["nguon"])
             ps = [p for p in projects if p["nhom"] == g["nhom"]]
+            # Từ đợt 07 (Quyết định số 2334/QĐ-UBND) và điều chỉnh (Quyết định số 02347/QĐ-UBND), UBND phường đã giao chi tiết
+            # đủ vốn bổ sung; bảng theo dõi ghi kế hoạch đã giao, gồm cả phần vốn Nghị quyết số 31/NQ-HĐND của dự án đường
+            # hẻm Hùng Vương – Ama Khê và dự án C5-C6-C7. Khi đó trang lấy kế hoạch theo bảng theo dõi.
+            nq_tong = sum(float(x["ke_hoach"]) for x in nq)
+            ten31 = {pkey(t) for t, _ in NQ31_NSP}
+            def khop27(p):
+                k = [c for c in keys27 if c in p["du_an"].lower()]
+                hit = [x for x in nq if k and k[0] in x["du_an"].lower()]
+                return hit[0] if len(k) == 1 and len(hit) == 1 else None
+            if g["kh"] >= nq_tong - 1e3 and all(khop27(p) or pkey(p["du_an"]) in ten31 for p in ps):
+                g["du_giao"] = True
+                for p in ps:
+                    h = khop27(p)
+                    p["kh_nq"] = float(h["ke_hoach"]) if h else 0.0
+                    if not h or pkey(p["du_an"]) in ten31:
+                        g["nq31"] = True
+                MODEL_INFO["nq27_du"] = (nq_tong, g["kh"], len(ps))
+                continue
             for p in ps:
                 k = [c for c in keys27 if c in p["du_an"].lower()]
                 hit = [x for x in nq if k and k[0] in x["du_an"].lower()]
@@ -614,8 +634,20 @@ def model(th, nq, cds=None, today=None):
         used = {g["nhom"] for g in keep}
         nh = [r for r in "I II III IV V VI VII VIII IX X XI XII".split() if r not in used][0]
         g1133 = [g["nhom"] for g in keep if "1133" in g["nguon"]]
+        gmap0 = {g["nhom"]: g for g in keep}
         rows_1133 = [p for p in projects if p["nhom"] in g1133]
-        con = [(ten, k) for ten, k in NQ31_NSP if not nq31_da_giao(ten, k, rows_1133)]
+        rows_du = [p for p in projects if gmap0.get(p["nhom"], {}).get("du_giao")]
+        con = []
+        for ten, k in NQ31_NSP:
+            if nq31_da_giao(ten, k, rows_1133):
+                continue
+            hit = [p for p in rows_du if pkey(p["du_an"]) == pkey(ten)]
+            if hit:  # đã giao chi tiết trong nhóm vốn bổ sung; phần còn lại (nếu có) chờ giao chi tiết
+                con_lai = k + hit[0].get("kh_nq", 0.0) - hit[0]["kh"]
+                if con_lai > 1e3:
+                    con.append((ten, con_lai))
+                continue
+            con.append((ten, k))
         MODEL_INFO["nq31_gop"] = len(NQ31_NSP) - len(con)
         MODEL_INFO["nq31_con"] = len(con)
         if len(con) < len(NQ31_NSP):
@@ -625,7 +657,8 @@ def model(th, nq, cds=None, today=None):
         if con:
             keep.append({"nhom": nh, "nguon": "31/NQ-HĐND", "kh": sum(k for _, k in con), "gn": 0.0, "co_von": True, "chua_giao": True})
             for i, (ten, k) in enumerate(con, 1):
-                projects.append({"nhom": nh, "stt": i, "du_an": ten, "kh": k, "gn": 0.0, "chua_giao": True})
+                projects.append({"nhom": nh, "stt": i, "du_an": ten, "kh": k, "gn": 0.0, "chua_giao": True,
+                                 "nq31_con": any(pkey(p["du_an"]) == pkey(ten) for p in rows_du)})
     giao = [p for p in projects if not p["chua_giao"]]
     kh_g, gn_g = sum(p["kh"] for p in giao), sum(p["gn"] for p in giao)
     for g in keep:
@@ -656,8 +689,26 @@ def model(th, nq, cds=None, today=None):
             if key in g["nguon"] and ten.lower() in p["du_an"].lower():
                 p["note"] = note
         p["done"] = done
+        if p.get("nq31_con"):  # phần còn chờ giao của dự án đã có thẻ ở nhóm vốn bổ sung: ghi chú để ở phần đã giao
+            p["note"] = ""
         p["kh_gct"] = 0.0
-        for key, ten, amt, basis, ngay, ten_qd in GIAO_CT:
+        hits = [x for x in GIAO_CT if x[0] in ("27/NQ", "31/NQ") and x[1].lower() in p["du_an"].lower()] if g.get("du_giao") else []
+        if hits:
+            p["kh_gct"] = p["kh"]
+            bases = []
+            for x in hits:
+                if x[3] not in bases:
+                    bases.append(x[3])
+            p["gct_basis"] = "; ".join(bases)
+            ten_qd = next((x[5] for x in hits if x[5]), None)
+            if ten_qd:
+                p["du_an"] = ten_qd
+            dc = abs(sum(x[2] for x in hits) - p["kh"]) > 1e3
+            gct = (f"UBND phường đã giao chi tiết {vi(p['kh'])} đồng (lũy kế) tại {p['gct_basis']}"
+                   + (f"; điều chỉnh tại {QD02347}" if dc else "") + ".")
+            p["note"] = (p["note"] + " " + gct) if p.get("note") else gct
+            p["giao"] = min(x[4] for x in hits)
+        for key, ten, amt, basis, ngay, ten_qd in ([] if hits or p.get("nq31_con") else GIAO_CT):
             if key in g["nguon"] and ten.lower() in p["du_an"].lower():
                 p["kh_gct"], p["gct_basis"] = float(amt), basis
                 if ten_qd:
@@ -1758,6 +1809,10 @@ def render(groups, projects, t, hist, fetched):
     if MODEL_INFO.get("nq31_gop") is not None:
         checks.append((True, "Không tính trùng vốn bổ sung Nghị quyết 31", f'{MODEL_INFO["nq31_gop"]} dự án',
                        f'Phần vốn bổ sung của {MODEL_INFO["nq31_gop"]} dự án đã giao chi tiết, đã gộp vào nguồn ngân sách phường; {MODEL_INFO["nq31_con"]} dự án còn chờ giao chi tiết.'))
+    if MODEL_INFO.get("nq27_du"):
+        a, b, n27 = MODEL_INFO["nq27_du"]
+        checks.append((True, "Vốn bổ sung Nghị quyết 27 đã giao chi tiết", "Đã giao đủ",
+                       f"{vi(a / 1e6)} triệu đồng theo Nghị quyết; bảng theo dõi ghi {vi(b / 1e6)} triệu đồng đã giao chi tiết cho {n27} dự án (gồm phần vốn Nghị quyết 31 và số đã điều chỉnh)."))
     if MODEL_INFO.get("nq27"):
         a, b, c, n27 = MODEL_INFO["nq27"]
         ok27 = abs(a - b) < 1
