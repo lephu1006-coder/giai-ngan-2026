@@ -219,6 +219,14 @@
 "III": 36530058000,
 "IV": 66013816000,
 "VII": 1799000000
+},
+"2026-12-22": {
+"I": 12095346000,
+"II": 4612133000,
+"III": 36629058000,
+"IV": 68640962000,
+"V": 3666883000,
+"VII": 1799000000
 }
 },
 "du_an": {
@@ -736,6 +744,26 @@
 "I|8128240": 218314000,
 "VII|cải tạo, sửa chữa nhà văn hóa cộng đồng buôn cuôr kap": 672000000,
 "VII|cải tạo, sửa chữa nhà văn hóa cộng đồng buôn kõ mliâo": 1127000000
+},
+"2026-12-22": {
+"III|8208608": 2271198000,
+"III|8208609": 2169260000,
+"III|8208610": 15547444000,
+"III|8208611": 8191722000,
+"III|8208612": 8449434000,
+"II|8060901": 4612133000,
+"IV|8217755": 12334582000,
+"IV|8217756": 13786355000,
+"IV|8217757": 16681004000,
+"IV|8217759": 6773083000,
+"IV|8217888": 8326123000,
+"IV|8217889": 10739815000,
+"I|8060901": 11877032000,
+"I|8128240": 218314000,
+"VII|cải tạo, sửa chữa nhà văn hóa cộng đồng buôn cuôr kap": 672000000,
+"VII|cải tạo, sửa chữa nhà văn hóa cộng đồng buôn kõ mliâo": 1127000000,
+"V|8226764": 2800000000,
+"V|8226765": 866883000
 }
 },
 "note": "Giải ngân lũy kế (đồng) theo nhóm nguồn vốn (daily) và theo dự án (du_an, khóa nhóm|mã dự án). Đến 30/11/2026 dựng từ ngày hoàn thành thanh toán trong các tab chi tiết; sau đó ghi theo ngày cập nhật số liệu của tab Tổng hợp.",
@@ -775,6 +803,7 @@
 "V|8226762": "Cải tạo đường Má Hai",
 "V|8226763": "Cải tạo 02 trục đường hẻm Phạm Văn Đồng",
 "V|8226764": "Cải tạo các đường hẻm Hùng Vương – Ama Khê",
-"V|8226765": "Đầu tư xây dựng đường Hoàng Minh Giám (đoạn khu dân cư TDP 4 đến đường Trương Quang Tuân)"
+"V|8226765": "Đầu tư xây dựng đường Hoàng Minh Giám (đoạn khu dân cư TDP 4 đến đường Trương Quang Tuân)",
+"V|8239611": "Xây dựng cơ sở hạ tầng khu dân cư C5-C6-C7 thuộc Quy hoạch Km7, phường Tân Lập, tỉnh Đắk Lắk"
 }
 }
