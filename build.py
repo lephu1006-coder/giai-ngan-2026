@@ -286,6 +286,7 @@ KH_GN = {
              "chủ đầu tư đánh giá tiến độ hiện nay ổn định."),
 }
 DONE = "Đã quyết toán"
+MOVED = "Đã điều chuyển vốn"  # kế hoạch vốn năm 2026 đã điều chuyển hết sang dự án khác: không đánh giá tiến độ
 NEW = "Mới giao chi tiết"
 
 # Quyết định của UBND phường giao chi tiết kế hoạch vốn (một phần) cho dự án.
@@ -768,6 +769,8 @@ def model(th, nq, cds=None, today=None):
         base = p["kh_gct"] if (g["khoi"] == "B" and p["kh_gct"]) else p["kh"] - p["du"]
         tl_eff = p["gn"] / base if base > 0 else 1
         p["xl"] = status(tl_eff, p["khoi"], p["giao"], p["due"], today, p["chua_giao"], done)
+        if p["kh"] < 1 and p["gn"] < 1 and not done and not p["chua_giao"]:
+            p["xl"] = MOVED
     for g in keep:
         ps = [p for p in projects if p["nhom"] == g["nhom"]]
         g["chua_giao"] = bool(ps) and all(p["chua_giao"] for p in ps)
@@ -915,7 +918,7 @@ def progress(today, due):
     return max(0.0, min(1.0, (today - YEAR_START).days / (due - YEAR_START).days))
 
 
-BADGE = {"Đạt tiến độ": "ok", "Chậm tiến độ": "warn", "Cấp bách": "late", "Mới giao chi tiết": "new", "Chờ UBND giao chi tiết": "neutral", "Đã quyết toán": "done"}
+BADGE = {"Đạt tiến độ": "ok", "Chậm tiến độ": "warn", "Cấp bách": "late", "Mới giao chi tiết": "new", "Chờ UBND giao chi tiết": "neutral", "Đã quyết toán": "done", MOVED: "neutral"}
 FILL = {"new": "fill-new", "ok": "fill-ok", "warn": "fill-warn", "late": "fill-late", "neutral": "fill-neutral", "done": "fill-done"}
 
 
@@ -998,6 +1001,83 @@ def trend_svg(daily, today, kh_ref, gs):
     return "".join(out)
 
 
+def trend_m(daily, today, kh_ref, gs):
+    """Biểu đồ lũy kế cho điện thoại: các tháng gần đây, chữ cỡ thật, chạm để xem số của từng ngày."""
+    nhoms = {g["nhom"] for g in gs}
+    W, H, L, R, T, B = 360, 250, 34, 12, 26, 28
+    m0 = today.year * 12 + today.month - 1 - 3
+    x0, x1 = max(YEAR_START, dt.date(m0 // 12, m0 % 12 + 1, 1)), DUE_2026
+    span = (x1 - x0).days
+    step = 50e9 if kh_ref > 120e9 else 20e9
+    ymax = kh_ref * 1.04
+    X = lambda d: L + (W - L - R) * (d - x0).days / span
+    Y = lambda v: T + (H - T - B) * (1 - v / ymax)
+    luy, v = {}, 0.0
+    days = {dt.date.fromisoformat(k): sum(val for n, val in dd.items() if n in nhoms) for k, dd in daily.items()}
+    dau = max([d for d in days if d <= x0], default=None)
+    v = float(days[dau]) if dau else 0.0
+    ds = []
+    for i in range((today - x0).days + 1):
+        d = x0 + dt.timedelta(days=i)
+        v = float(days.get(d, v))
+        ds.append((d, v, can_dat(gs, d)))
+    out = [f'<svg viewBox="0 0 {W} {H}" class="chart" role="img" aria-label="Giải ngân lũy kế các tháng gần đây so với mức phải đạt">']
+    g_ = 0.0
+    while g_ < ymax:
+        out.append(f'<line x1="{L}" x2="{W-R}" y1="{Y(g_):.1f}" y2="{Y(g_):.1f}" class="grid"/>'
+                   f'<text x="{L-6}" y="{Y(g_)+4:.1f}" text-anchor="end" class="tick">{vi(g_/1e9,0)}</text>')
+        g_ += step
+    m = x0
+    while m <= x1:
+        nx = dt.date(m.year + (m.month == 12), m.month % 12 + 1, 1)
+        xm = (X(m) + X(min(nx, x1))) / 2
+        out.append(f'<text x="{xm:.1f}" y="{H-8}" text-anchor="middle" class="tick">{"T" + str(m.month) if m.year == 2026 else "T1/27"}</text>'
+                   f'<line x1="{X(m):.1f}" x2="{X(m):.1f}" y1="{H-B}" y2="{H-B+5}" class="axis"/>')
+        m = nx
+    out.append(f'<line x1="{L}" x2="{W-R}" y1="{Y(kh_ref):.1f}" y2="{Y(kh_ref):.1f}" class="line-plan"/>'
+               f'<text x="{L}" y="{Y(kh_ref)-7:.1f}" class="tick">Kế hoạch vốn hạn 31/01/2027: {ty(kh_ref)}</text>')
+    mocs = sorted({x0, x1, today} | {min(max(g["giao"], x0), x1) for g in gs} | {min(max(g["due"], x0), x1) for g in gs})
+    out.append(f'<polyline points="{" ".join(f"{X(d):.1f},{Y(can_dat(gs, d)):.1f}" for d in mocs)}" class="line-time"/>')
+    pts, pv = [], None
+    for d, a, _ in ds:
+        if pv is not None and a != pv:
+            pts.append((X(d), Y(pv)))
+        if pv is None or a != pv or d == today:
+            pts.append((X(d), Y(a)))
+        pv = a
+    path = " ".join(f"{a:.1f},{b:.1f}" for a, b in pts)
+    out.append(f'<polygon points="{X(x0):.1f},{Y(0):.1f} {path} {X(today):.1f},{Y(0):.1f}" class="area-gn"/><polyline points="{path}" class="line-gn"/>')
+    out.append(f'<line x1="{X(today):.1f}" y1="{Y(v):.1f}" x2="{X(x1):.1f}" y2="{Y(kh_ref):.1f}" class="line-need"/>')
+    tp = ds[-1][2]
+    out.append(f'<line class="tm-x" x1="{X(today):.1f}" x2="{X(today):.1f}" y1="{Y(kh_ref):.1f}" y2="{H-B}"/>'
+               f'<circle class="dot-time tm-b" cx="{X(today):.1f}" cy="{Y(tp):.1f}" r="4.5"/><circle class="dot-gn tm-a" cx="{X(today):.1f}" cy="{Y(v):.1f}" r="5.5"/></svg>')
+    data = json.dumps({"x0": x0.isoformat(), "L": L, "k": round((W - L - R) / span, 5), "T": T, "h": H - T - B, "ym": round(ymax / 1e9, 4),
+                       "a": [round(a / 1e9, 3) for _, a, _ in ds], "b": [round(b / 1e9, 3) for _, _, b in ds]}, separators=(",", ":"))
+    return (f'<div class="tm" data-noswipe data-tm=\'{data}\'><p class="tm-r" aria-live="polite"><span class="tm-d">Đến ngày {today:%d/%m/%Y}</span>'
+            f'<span><i class="lg-gn"></i>Đã giải ngân <b class="tm-va">{vi(v/1e9,2)}</b></span><span><i class="lg-time"></i>Phải đạt <b class="tm-vb">{vi(tp/1e9,2)}</b></span></p>'
+            f'{"".join(out)}<p class="tm-n">Đơn vị: tỷ đồng. Chạm hoặc kéo trên biểu đồ để xem số từng ngày.</p></div>')
+
+
+def bars_m(items, aria):
+    """Biểu đồ cột cho điện thoại: tối đa 6 kỳ gần nhất, chữ cỡ thật; giữ số thứ tự kỳ để bấm xem dự án."""
+    W, H, T, B = 340, 190, 26, 26
+    it = list(enumerate(items))[-6:]
+    vmax = max([p["in"] for _, p in it] + [1])
+    bw = W / max(len(it), 4)
+    out = [f'<svg viewBox="0 0 {W} {H}" class="chart" role="img" aria-label="{e(aria)}">'
+           f'<line x1="0" x2="{W}" y1="{H-B}" y2="{H-B}" class="axis"/>']
+    for j, (i, p) in enumerate(it):
+        h = max((H - T - B) * max(p["in"], 0) / vmax, 0)
+        x = j * bw + bw * 0.16
+        short = p["label"].split(" (")[0].replace("Tháng ", "T").replace("Tuần ", "Tuần\u00a0")
+        cls = "col col-now col-sel" if i == len(items) - 1 else "col"
+        out.append(f'<g class="bar" data-i="{i}" tabindex="0" role="button" aria-label="{e(p["label"])}: {e(ty(p["in"]))}"><rect x="{j*bw:.1f}" y="0" width="{bw:.1f}" height="{H}" class="hit"/>'
+                   f'<rect x="{x:.1f}" y="{H-B-h:.1f}" width="{bw*0.68:.1f}" height="{h:.1f}" rx="4" class="{cls}"/></g>'
+                   f'<text x="{x+bw*0.34:.1f}" y="{H-B-h-7:.1f}" text-anchor="middle" class="val">{vi(p["in"]/1e9,1)}</text>'
+                   f'<text x="{x+bw*0.34:.1f}" y="{H-7}" text-anchor="middle" class="tick">{e(short)}</text>')
+    return "".join(out) + "</svg>"
+
+
 def bars_svg(items, aria):
     W, H, L, R, T, B = 960, 220, 64, 12, 24, 44
     vmax = max([p["in"] for p in items] + [1])
@@ -1022,6 +1102,10 @@ def bars_svg(items, aria):
         out.append(f'<text x="{x+bw*0.32:.1f}" y="{H-B+18}" text-anchor="middle" class="tick">{e(short)}</text>')
     out.append(f'<text x="{L-8}" y="12" text-anchor="end" class="tick">tỷ đồng</text></svg>')
     return "".join(out)
+
+
+def bars_dm(items, aria):
+    return f'<div class="o-d">{bars_svg(items, aria)}</div><div class="o-m" data-noswipe>{bars_m(items, aria)}<p class="tm-n">Đơn vị: tỷ đồng. Chạm vào cột để xem dự án của kỳ đó.</p></div>'
 
 
 def proj_panels(items, hist, gmap, kind):
@@ -1272,7 +1356,7 @@ def render(groups, projects, t, hist, fetched):
         nd.append(f'{ty(kh_chua)} vốn HĐND phường bổ sung sau ngày 30/9/2026 đang chờ UBND phường giao cho từng dự án.')
     n_done = [p for p in projects if p["done"]]
     if n_done:
-        nd.append(f'{len(n_done)} dự án đã hoàn thành, quyết toán; {vi(sum(p["du"] for p in n_done))} đồng còn dư đã đề nghị giảm, không tính vào số phải giải ngân.')
+        nd.append(f'{len(n_done)} dự án đã hoàn thành, quyết toán; {vi(sum(p["du"] for p in n_done))} đồng còn dư đã được UBND tỉnh điều chỉnh giảm tại Quyết định số 3598/QĐ-UBND ngày 09/11/2026, không tính vào số phải giải ngân.')
     take = "".join(f"<li>{x}</li>" for x in nd)
 
     delta = f'Tuần trước {ty(prev_wk["in"])}' if prev_wk is not None else ""
@@ -1355,7 +1439,7 @@ def render(groups, projects, t, hist, fetched):
                 if g["chua"]:
                     val += f"; UBND phường đã giao chi tiết {ty(g['kh_gct'])} để chuẩn bị đầu tư, còn {ty(g['chua'])} chờ giao chi tiết"
                 if g["du"]:
-                    val += f"; {vi(g['du'])} đồng vốn dư sau quyết toán đã đề nghị điều chỉnh giảm, không tính vào số còn phải giải ngân"
+                    val += f"; {vi(g['du'])} đồng vốn dư sau quyết toán đã được UBND tỉnh điều chỉnh giảm, không tính vào số còn phải giải ngân"
                 mark = f'<em style="left:calc({od*100:.2f}% - 1px)" title="Phải đạt đến nay (tính từ ngày giao vốn) {pct(od)}"></em>'
             plan = ""
             for key, (mocs, txt) in KH_GN.items():
@@ -1368,7 +1452,7 @@ def render(groups, projects, t, hist, fetched):
             src.append(f'''<div class="src">
   <div class="src-top"><span class="src-name"><span class="src-no">{e(g["ma"])}</span>{e(g["long"])}</span><span class="src-right"><span class="badge badge-{b}">{e(g["xl"])}</span><span class="src-pct">{pct(g["tl"])}</span></span></div>
   <div class="bar" role="img" aria-label="{e(g['long'])}: {pct(g['tl'])}"><i class="{FILL[b]}" style="width:{min(100, g['tl']*100):.2f}%"></i>{mark}</div>
-  <p class="src-meta">{e(val)} · {n} dự án · {vb_link(e(g["basis"]))}</p>{plan}
+  <p class="src-meta">{e(val)} · {n} dự án<span class="src-cc"> · {vb_link(e(g["basis"]))}</span></p>{plan}
 </div>''')
 
     # thẻ dự án
@@ -1485,30 +1569,32 @@ def render(groups, projects, t, hist, fetched):
         b = BADGE[p["xl"]]
         od = own_progress(today, p["giao"], p["due"])
         od_bar = od * base_g / p["kh"] if (len(p["parts"]) > 1 and p.get("chua") and p["kh"]) else od
-        mark = "" if p["chua_giao"] or p["done"] else f'<em style="left:calc({od_bar*100:.2f}% - 1px)"></em>'
+        mark = "" if p["chua_giao"] or p["done"] or p["xl"] == MOVED else f'<em style="left:calc({od_bar*100:.2f}% - 1px)"></em>'
         big = pct(p["tl"])
         p["d7g"], p["d7p"] = tang7(p)
-        dchip = "" if p["chua_giao"] else d_chip(p["d7g"], p["d7p"])
+        dchip = "" if p["chua_giao"] or p["xl"] == MOVED else d_chip(p["d7g"], p["d7p"])
         th = " tile-th th-cds" if "CĐS" in g["nguon"] else (" tile-th th-mtqg" if "MTQG" in g["nguon"] else "")
         ti = thong_tin(p["du_an"])
         tt_dd = (f'<div class="wide"><dt>Chủ đầu tư</dt><dd>{e(ti["cdt"])}</dd></div><div class="wide"><dt>{LOAI_TM[ti["loai"]]}</dt><dd>{vi(ti["tm"])} đ<span class="cc">{e(ti["cc"])}.</span></dd></div>') if ti else ""
         hoi_cards.append({"id": tid[id(p)], "ten": p["du_an"], "khoi": p["khoi"], "grp": grp, "xl": p["xl"], "b": b,
                           "cdt": CDT_MA.get((ti or {}).get("cdt"), ""), "cdtn": (ti or {}).get("cdt", ""),
                           "kh": round(p["kh"]), "gn": round(p["gn"]), "tl": pct(p["tl"]), "chua": round(p.get("chua", 0) or 0), "du": round(p.get("du", 0) or 0),
-                          "giao": f'{p["giao"]:%d/%m/%Y}', "due": f'{p["due"]:%d/%m/%Y}', "od": "" if p["chua_giao"] else pct(od), "pb": p["chua_giao"],
+                          "giao": f'{p["giao"]:%d/%m/%Y}', "due": f'{p["due"]:%d/%m/%Y}', "od": "" if p["chua_giao"] or p["xl"] == MOVED else pct(od), "pb": p["chua_giao"],
                           "note": p.get("note") or "", "kn": p["kn"],
                           "gap": round(p["so"]["gap"]) if p["xl"] == "Chậm tiến độ" and p["so"]["gap"] >= 1e6 else 0,
                           "moi": p["xl"] in ("Cấp bách", "Mới giao chi tiết") and p["so"]["gn"] < 1e6 and p["so"]["left"] >= 1e6 and (p.get("chua") or 0) < 1e6,
                           "cho": bool(p["chua_giao"] or (p.get("chua") or 0) >= 1e6),
                           "parts": [{"ma": gmap[q["nhom"]]["ma"], "kh": round(q["kh"]), "gn": round(q["gn"]), "due": f'{q["due"]:%d/%m/%Y}'} for q in p["parts"]]})
+        cl_ = max(p["kh"] - p["gn"] - p["du"], 0)
+        conlai = f'<span class="tile-con">{"không còn kế hoạch vốn" if p["kh"] < 1 else "đã quyết toán" if p["done"] else "còn " + ty(cl_) if cl_ >= 1e6 else "đã giải ngân hết"}</span>'
         tiles.append(f'''<details class="tile tile-{b}{th}" id="{tid[id(p)]}" data-khoi="{p["khoi"]}" data-nhom="{e(" ".join(p["nhoms"]))}" data-xl="{e(p["xl"])}" data-cdt="{CDT_MA.get((thong_tin(p["du_an"]) or {}).get("cdt"), "")}">
   <summary>
     <span class="tile-top"><span class="tile-grp">{e(grp)}</span><span class="badge badge-{b}">{e(p["xl"])}</span></span>
     <span class="tile-name">{e(p["du_an"])}</span>{multi}
-    <span class="tile-big">{e(big)}</span>{dchip}{sub}
+    <span class="tile-big">{e(big)}</span>{dchip}{sub}{conlai}
     <span class="bar bar-sm"><i class="{FILL[b]}" style="width:{min(100,p['tl']*100):.2f}%"></i>{mark}</span>
   </summary>
-  <dl class="tile-dl">{tt_dd}<div><dt>Kế hoạch vốn</dt><dd>{vi(p["kh"])} đ</dd></div><div><dt>Đã giải ngân</dt><dd>{vi(p["gn"])} đ</dd></div><div><dt>{"Vốn dư đề nghị giảm" if p["du"] else "Còn lại"}</dt><dd>{vi(p["kh"]-p["gn"])} đ</dd></div>{('<div><dt>Chờ UBND giao chi tiết</dt><dd>' + vi(p["chua"]) + ' đ</dd></div>') if len(p["parts"]) > 1 and p.get("chua") else ''}{('<div><dt>Đã giao chi tiết</dt><dd>' + vi(p["kh_gct"]) + ' đ</dd></div>') if p["kh_gct"] else ''}<div><dt>{"Ngày phân bổ" if p["chua_giao"] else "Ngày giao vốn"}</dt><dd>{p["giao"]:%d/%m/%Y}</dd></div><div><dt>Hạn giải ngân</dt><dd>{p["due"]:%d/%m/%Y}</dd></div><div><dt>Phải đạt đến nay</dt><dd>{"" if p["chua_giao"] else pct(od)}</dd></div>{xdd}{so_do(p["du_an"])}{('<div class="wide"><dt>Tình hình thực hiện</dt><dd>' + e(p["note"]) + '</dd></div>') if p.get("note") else ''}{('<div class="wide kn-da"><dt>Kiến nghị, đôn đốc</dt><dd>' + e(p["kn"]) + '</dd></div>') if p["kn"] else ''}{ho_so(p)}<div class="wide cp-w"><dd><button type="button" class="cp-ln" data-id="{tid[id(p)]}">Sao chép liên kết dự án</button></dd></div></dl>
+  <dl class="tile-dl">{tt_dd}<div><dt>Kế hoạch vốn</dt><dd>{vi(p["kh"])} đ</dd></div><div><dt>Đã giải ngân</dt><dd>{vi(p["gn"])} đ</dd></div><div><dt>{"Vốn dư đã điều chỉnh giảm" if p["du"] else "Còn lại"}</dt><dd>{vi(p["kh"]-p["gn"])} đ</dd></div>{('<div><dt>Chờ UBND giao chi tiết</dt><dd>' + vi(p["chua"]) + ' đ</dd></div>') if len(p["parts"]) > 1 and p.get("chua") else ''}{('<div><dt>Đã giao chi tiết</dt><dd>' + vi(p["kh_gct"]) + ' đ</dd></div>') if p["kh_gct"] else ''}<div><dt>{"Ngày phân bổ" if p["chua_giao"] else "Ngày giao vốn"}</dt><dd>{p["giao"]:%d/%m/%Y}</dd></div><div><dt>Hạn giải ngân</dt><dd>{p["due"]:%d/%m/%Y}</dd></div>{"" if p["xl"] == MOVED else "<div><dt>Phải đạt đến nay</dt><dd>" + ("" if p["chua_giao"] else pct(od)) + "</dd></div>"}{xdd}{so_do(p["du_an"])}{('<div class="wide"><dt>Tình hình thực hiện</dt><dd>' + e(p["note"]) + '</dd></div>') if p.get("note") else ''}{('<div class="wide kn-da"><dt>Kiến nghị, đôn đốc</dt><dd>' + e(p["kn"]) + '</dd></div>') if p["kn"] else ''}{ho_so(p)}<div class="wide cp-w"><dd><button type="button" class="cp-ln" data-id="{tid[id(p)]}">Sao chép liên kết dự án</button></dd></div></dl>
 </details>''')
 
     # toàn cảnh dự án: lũy kế từng thẻ theo ngày để xem lại số liệu đến một ngày đã qua (biểu đồ chấm)
@@ -1638,7 +1724,7 @@ def render(groups, projects, t, hist, fetched):
     tot_mx = {c: {"kh": sum(v["kh"] for (n, cc), v in mx.items() if cc == c), "gn": sum(v["gn"] for (n, cc), v in mx.items() if cc == c), "n": sum(v["n"] for (n, cc), v in mx.items() if cc == c)} for c in mx_cols}
     mx_rows.append('<tr class="mx-t"><th scope="row">Tổng cộng</th>' + "".join(mx_cell(tot_mx[c], None, f' data-cdt="{CDT_MA.get(c, "")}"') for c in mx_cols)
                    + mx_cell({"kh": t["kh"], "gn": t["gn"], "n": len(projects)}, None) + '</tr>')
-    ma_tran = ('<div class="table-wrap"><table class="mxt"><thead><tr><th>Nguồn vốn</th>' + "".join(f'<th>{e(CDT_MT.get(c, c))}</th>' for c in mx_cols)
+    ma_tran = ('<div class="table-wrap"><table class="mxt"><thead><tr><th>Nguồn vốn</th>' + "".join(f'<th><span class="o-d">{e(CDT_MT.get(c, c))}</span><span class="o-m">{e({"tt": "Trung tâm CƯDVSNC", "vh": "Phòng VH-XH"}.get(CDT_MA.get(c), c))}</span></th>' for c in mx_cols)
                + '<th>Cộng</th></tr></thead><tbody>' + "".join(mx_rows) + '</tbody></table></div>')
     chips_cdt = "".join(f'<button type="button" class="chip" data-f="cdt" data-v="{CDT_MA[c]}">{e(c)}</button>' for c, _ in cdt_list if c in CDT_MA)
 
@@ -1793,13 +1879,18 @@ def render(groups, projects, t, hist, fetched):
         kn.append(f'<li><b>Các nguồn vốn đang chậm.</b><ul class="kn-ul">{ds}</ul>'
                   f'Đề nghị chủ đầu tư <a href="#du-an?xl={quote("Chậm tiến độ")}">{n_cham} dự án chậm</a> đẩy nhanh thực hiện, '
                   f'nghiệm thu và làm hồ sơ thanh toán ngay khi có khối lượng, không để dồn đến cuối năm.</li>')
+    het = []
     for g in sorted(groups, key=lambda g: g["due"]):
         left = max(g["kh"] - g["chua"] - g["du"] - g["gn"], 0)
         con = (g["due"] - today).days
         if not g["chua_giao"] and 0 <= con <= 45 and left >= 1e6:
-            kn.append(f'<li><b>Sắp hết hạn.</b> <a href="#du-an?nhom={quote(g["nhom"])}">{e(g["ma"])} {e(g["short"])}</a> phải giải ngân xong '
-                      f'trước ngày {g["due"]:%d/%m/%Y} (còn {con} ngày), hiện còn <b>{ty(left)}</b> chưa giải ngân. Quá hạn thì số vốn này bị hủy, '
-                      f'đề nghị ưu tiên thanh toán dứt điểm.</li>')
+            het.append((g, left, con))
+    if het:
+        hr = "".join(f'<tr><td><a href="#du-an?nhom={quote(g["nhom"])}">{e(g["ma"])} {e(g["short"])}</a></td>'
+                     f'<td>{g["due"]:%d/%m/%Y}<small>còn {con} ngày</small></td><td class="num"><b>{vi(left / 1e9, 2)}</b></td></tr>' for g, left, con in het)
+        kn.append(f'<li><b>Sắp hết hạn.</b> {len(het)} nguồn vốn sau phải giải ngân xong trong thời hạn. Quá hạn thì số vốn còn lại bị hủy, '
+                  f'đề nghị ưu tiên thanh toán dứt điểm.<table class="kn-t"><thead><tr><th>Nguồn vốn</th><th>Hạn giải ngân</th>'
+                  f'<th class="num">Chưa giải ngân<br>(tỷ đồng)</th></tr></thead><tbody>{hr}</tbody></table></li>')
     moi = [c for c in cards if c["xl"] in ("Cấp bách", "Mới giao chi tiết") and c["so"]["left"] >= 1e6 and (c.get("chua") or 0) < 1e6]
     if moi:
         chua_gn = sum(1 for c in moi if c["so"]["gn"] < 1e6)
@@ -1884,10 +1975,15 @@ def render(groups, projects, t, hist, fetched):
             if any(k in g["nguon"] for k in v["nguon"]):
                 nmap_k.setdefault(v["id"], []).append(g["ma"])
     nhap = os.environ.get("BAN_NHAP", "") == "1"
+    vb_nh = None
     for v in sorted(VAN_BAN, key=lambda v: (["nq", "qdt", "qdp"].index(v["loai"]), -v["ngay"].toordinal())):
         co = vb_co_tep(v)
         if not co and not nhap:
             continue
+        if v["loai"] != vb_nh:
+            vb_nh = v["loai"]
+            n_nh = sum(1 for x in VAN_BAN if x["loai"] == vb_nh and (vb_co_tep(x) or nhap))
+            vb_rows.append(f'<li class="vb-g" data-g="{vb_nh}"><button type="button" aria-expanded="false">{e(VB_LOAI[vb_nh])}<span>{n_nh} văn bản</span></button></li>')
         btn = (f'<a class="vb-b" href="{VB_DIR}/{v["tep"]}" target="_blank" rel="noopener">Xem văn bản</a>'
                + "".join(f'<a class="vb-b vb-b2" href="{VB_DIR}/{f}" target="_blank" rel="noopener">{e(lb)}</a>' for lb, f in v["pl"] if (ROOT / VB_DIR / f).exists())) if co else '<span class="vb-x">Chưa đính bản ký</span>'
         tags = "".join(f'<span class="mtag">{e(m)}</span>' for m in sorted(set(nmap_k.get(v["id"], []))))
@@ -1928,9 +2024,9 @@ def render(groups, projects, t, hist, fetched):
         m_lbl=e(mo["label"]), m_in=ty(mo["in"]), m_prev=e(f'Tháng trước {ty(months[-2]["in"])}' if len(months) > 1 else ""),
         q_lbl=e(qu["label"]), q_in=ty(qu["in"]), q_prev=e(f'Quý trước {ty(quarters[-2]["in"])}' if len(quarters) > 1 else ""),
         y_in=ty(gn_now), y_pct=pct(rate),
-        cnt_dat=cnt["Đạt tiến độ"], cnt_cham=cnt["Chậm tiến độ"], cnt_cb=cnt["Cấp bách"], cnt_chua=cnt["Chờ UBND giao chi tiết"], cnt_qt=cnt["Đã quyết toán"], cnt_new=cnt["Mới giao chi tiết"], b_cut="30/9/2026",
-        trend=trend_svg(daily, today, kh_ref, g_due26),
-        bars_w=bars_svg(weeks, "Giải ngân theo tuần"), bars_m=bars_svg(months, "Giải ngân theo tháng"), bars_q=bars_svg(quarters, "Giải ngân theo quý"),
+        cnt_dat=cnt["Đạt tiến độ"], cnt_cham=cnt["Chậm tiến độ"], cnt_cb=cnt["Cấp bách"], cnt_chua=cnt["Chờ UBND giao chi tiết"], cnt_qt=cnt["Đã quyết toán"], cnt_dc=f", {cnt[MOVED]} đã điều chuyển vốn sang dự án khác" if cnt[MOVED] else "", cnt_new=cnt["Mới giao chi tiết"], b_cut="30/9/2026",
+        trend='<div class="o-d">' + trend_svg(daily, today, kh_ref, g_due26) + '</div><div class="o-m">' + trend_m(daily, today, kh_ref, g_due26) + '</div>',
+        bars_w=bars_dm(weeks, "Giải ngân theo tuần"), bars_m=bars_dm(months, "Giải ngân theo tháng"), bars_q=bars_dm(quarters, "Giải ngân theo quý"),
         tab_w=period_table(weeks), tab_m=period_table(months), tab_q=period_table(quarters),
         pda_w=proj_panels(weeks, hist, gmap_all, "w"), pda_m=proj_panels(months, hist, gmap_all, "m"), pda_q=proj_panels(quarters, hist, gmap_all, "q"),
         need_rows="\n".join(need_rows), need_left=ty(sum(g["w_left0"] for g in groups), False), need_per=ty(per_day, False), per_day_num=ty(per_day, False), need_in=ty(w_in_all, False), need_pct=wpct(w_in_all, per_day), w_this=f"{monday:%d/%m} đến {monday + dt.timedelta(days=6):%d/%m}", w_in_txt=ty(w_in_all), w_bar=f"{w_bar:.1f}", w_cmp=e(w_cmp),
