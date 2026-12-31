@@ -595,7 +595,8 @@ def parse_cds(values):
         if not kind:
             continue
         kh, gn, cl = num(v[3]) * 1e6, num(v[4]) * 1e6, num(v[6]) * 1e6
-        if str(v[6]).strip() and abs(kh - gn - cl) > 1e3:
+        # cột "Số vốn còn lại" hiển thị làm tròn đến triệu đồng (vd 2.758 - 1.107,2 ghi 1.651): cho phép lệch do làm tròn, tối đa 0,5 triệu đồng
+        if str(v[6]).strip() and abs(kh - gn - cl) > 0.5e6 + 1e3:
             errs.append(f"{name}: vốn giao trừ đã giải ngân khác số còn lại")
         if kind == "cds":
             key = unicodedata.normalize("NFC", name).lower()
