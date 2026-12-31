@@ -883,19 +883,21 @@ def periods(daily, today, kh_ref):
         weeks.append(mk(f"Tuần {iso[1]} ({d:%d/%m}–{(d + dt.timedelta(days=6)):%d/%m})", d, d + dt.timedelta(days=6)))
         d -= dt.timedelta(days=7)
     weeks.reverse()
-    months = []
-    for m in range(1, today.month + 1):
-        s = dt.date(today.year, m, 1)
-        nxt = dt.date(today.year + (m == 12), m % 12 + 1, 1)
-        months.append(mk(f"Tháng {m}", s, nxt - dt.timedelta(days=1)))
+    # tính liên tục từ tháng 01/2026: kế hoạch vốn năm 2026 giải ngân đến 31/01/2027 (và 31/12/2027), sang năm 2027 vẫn giữ các kỳ năm 2026
+    nam = lambda y: "" if y == YEAR_START.year else f"/{y}"
+    months, s = [], YEAR_START
+    while s <= today:
+        nxt = dt.date(s.year + (s.month == 12), s.month % 12 + 1, 1)
+        months.append(mk(f"Tháng {s.month}{nam(s.year)}", s, nxt - dt.timedelta(days=1)))
+        s = nxt
     while len(months) > 1 and months[0]["cum"] == 0 and months[0]["in"] == 0:
         months.pop(0)
-    quarters = []
-    for q in range(1, (today.month - 1) // 3 + 2):
-        s = dt.date(today.year, 3 * q - 2, 1)
-        em = 3 * q
-        nxt = dt.date(today.year + (em == 12), em % 12 + 1, 1)
-        quarters.append(mk("Quý " + "I II III IV".split()[q - 1], s, nxt - dt.timedelta(days=1)))
+    quarters, s = [], YEAR_START
+    while s <= today:
+        em = s.month + 2
+        nxt = dt.date(s.year + (em == 12), em % 12 + 1, 1)
+        quarters.append(mk("Quý " + "I II III IV".split()[em // 3 - 1] + nam(s.year), s, nxt - dt.timedelta(days=1)))
+        s = nxt
     return weeks, months, quarters
 
 
